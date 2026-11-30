@@ -47,6 +47,22 @@ const BOEKEN = {
       "Op opgave 26a na vallen alle opgaven in dit boekje binnen de toetsstof. Die opgave vraagt naar de meeropbrengst: een ondersteunend begrip dat niet in de begrippenlijst staat en niet getoetst wordt.",
     ],
   },
+  "PE-M3": {
+    bestand: "Index_M3_Oefenboekje.docx",
+    titel: "Index oefenboekje 4H Module 3 · Markt en overheid",
+    laatste: 23,
+    secties: [
+      ["herhaling M2", "Herhalingsopgaven M2 · blz. 8", "begrippen"],
+      ["2.1 Volkomen concurrentie", "Hoofdstuk 2 · §2.1 Volkomen concurrentie · blz. 10", "begrippen"],
+      ["2.2 Monopolie", "Hoofdstuk 2 · §2.2 Monopolie · blz. 15", "begrippen"],
+      ["gemengd H2", "Hoofdstuk 2 · Gemengde opgaven · blz. 19", "begrippen"],
+      ["gemengd H3", "Hoofdstuk 3 · Gemengde opgaven · blz. 23", "begrippen"],
+    ],
+    noten: [
+      "Dit boekje heeft geen sectie Basisvaardigheden en geen opgaven bij hoofdstuk 1; de begrippenlijst en het overzicht van de marktvormen (blz. 3 tot en met 7) dekken hoofdstuk 1. Paragraaf 2.3 en de paragrafen van hoofdstuk 3 hebben geen eigen sectie.",
+      "De herhalingsopgaven over module 2 vallen buiten de toetsstof van module 3, op opgave 1, 2 en 5 na: die gaan over de marktvormen en het marktevenwicht bij volkomen concurrentie.",
+    ],
+  },
 };
 
 const BOEK = process.argv[2] || "PE-M1";

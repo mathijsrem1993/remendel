@@ -55,6 +55,26 @@ const BOEKEN = {
     paragraafnoot: {},
     domeinA: "Domein A · basisvaardigheden",
   },
+  "PE-M3": {
+    bestand: "Index_M3_PE.docx",
+    titel: "Index Praktische Economie · Module 3 · Markt en overheid",
+    boekje: "oefenboekje 4H Module 3",
+    hoofdstukken: { 1: "Hoofdstuk 1 · Marktstructuur en marktvormen",
+                    2: "Hoofdstuk 2 · Marktvormen en marktevenwicht",
+                    3: "Hoofdstuk 3 · Overheid" },
+    paragrafen: {
+      "1§1": "§1 Markt en marktstructuur", "1§2": "§2 Marktvormen", "1§3": "§3 Toepassen",
+      "2§1": "§1 Volkomen concurrentie", "2§2": "§2 Monopolie",
+      "2§3": "§3 Oligopolie en monopolistische concurrentie", "2§4": "§4 Toepassen",
+      "3§1": "§1 Ongewenste marktuitkomsten", "3§2": "§2 Geleide marktwerking",
+      "3§3": "§3 Ingrepen in de vrijemarktwerking", "3§4": "§4 Toepassen",
+    },
+    paragraafnoot: {},
+    domeinA: "Domein A · basisvaardigheden",
+    // Rubriek zonder hoofdstuk (hoofdstuk: null in de index), als laatste sectie afgedrukt
+    rubriek: { paragraaf: "Naar het examen", titel: "Naar het examen",
+               noot: "Examenopgaven over de hele module, blz. 148 tot en met 152. De nummering loopt door over de drie examenopgaven; in de kolom Onderwerp staat de titel van de examenopgave." },
+  },
 };
 
 const BOEK = process.argv[2] || "PE-M1";
@@ -209,6 +229,23 @@ function hoofdstukSectie(h) {
   return uit;
 }
 
+// Rubriek zonder hoofdstuk, zoals Naar het examen in M3 (hoofdstuk: null in de index)
+function rubriekSectie() {
+  if (!cfg.rubriek) return [];
+  const rijen = index.rijen.filter((r) => r.bron === "lesboek" && r.hoofdstuk === null
+                                         && r.paragraaf === cfg.rubriek.paragraaf);
+  if (!rijen.length) return [];
+  const uit = [new Paragraph({ children: [new PageBreak()] }),
+    kop(cfg.rubriek.titel, HeadingLevel.HEADING_1)];
+  if (cfg.rubriek.noot) uit.push(alinea(cfg.rubriek.noot));
+  uit.push(tabel(["Vraag", "Onderwerp van de opgave", "Code", "WDS", "Blz.", "Stof"],
+    [800, 4638, 2200, 700, 650, 650],
+    rijen.map((r) => [r.opgave, (r.examenopgave ? r.examenopgave + ": " : "") + r.omschrijving,
+                      r.onderwerpen.join(", ") || "-", wdsTag(r), String(r.blz), r.stof ? "Ja" : "Nee"])));
+  uit.push(...buitenTabel(null), ...welTabel(null));
+  return uit;
+}
+
 // ---------------------------------------------------------------- aandachtspunten
 function aandachtSectie() {
   const punten = ond.aandachtspunten || [];
@@ -218,10 +255,11 @@ function aandachtSectie() {
     alinea("Punten waarop de begrippenlijst, het boek en de afbakening van de stof niet helemaal op elkaar aansluiten."),
     tabel(["Betreft", "Toelichting"], [2400, 7238],
       [...punten].sort((x, y) =>
-        String(x.onderwerp || x.opgave).localeCompare(String(y.onderwerp || y.opgave)))
+        String(x.onderwerp || x.opgave || x.betreft).localeCompare(String(y.onderwerp || y.opgave || y.betreft)))
         .map((a) => {
-          const id = a.onderwerp || a.opgave || "";
-          return [id + (LABEL[id] ? ` · ${LABEL[id]}` : ""), a.punt];
+          // M1 en Pincode gebruiken onderwerp/opgave + punt, M2 en later betreft + toelichting
+          const id = a.onderwerp || a.opgave || a.betreft || "";
+          return [id + (LABEL[id] ? ` · ${LABEL[id]}` : ""), a.punt || a.toelichting || ""];
         }))];
 }
 
@@ -241,6 +279,7 @@ const doc = new Document({
       new Paragraph({ children: [new PageBreak()] }),
       ...onderwerpenSectie(),
       ...Object.keys(cfg.hoofdstukken).map(Number).flatMap(hoofdstukSectie),
+      ...rubriekSectie(),
       ...aandachtSectie(),
     ],
   }],
