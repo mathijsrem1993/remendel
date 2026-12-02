@@ -125,6 +125,7 @@
     {"tekst": "veel aanbieders", "gat": true, "goed": ["veel", "groot aantal"], "fout": ["weinig", "een aanbieder", "1 aanbieder"]},
     {"tekst": "heterogeen product", "gat": true, "goed": ["heteroge", "verschil", "anders", "ander$", "uniek", "differenti"], "fout": ["homoge", "gelijk", "hetzelfde", "identiek"]}
    ],
+   "weetje": "Op lange termijn maakt geen enkele aanbieder winst.",
    "lokkers": ["homogeen product", "één aanbieder", "weinig aanbieders"],
    "opgaven": {"oefenboekje": ["2"], "boek": ["H1 §2 opg. 1", "H2 §3 opg. 1", "H2 §3 opg. 5"]}
   },
@@ -138,6 +139,7 @@
     {"tekst": "moeilijkheid", "gat": true, "goed": ["moeilijk", "drempel", "belemmer", "obstakel", "barriere", "lastig", "hindernis", "moeite", "kosten"], "fout": []},
     {"tekst": "als nieuwe aanbieder", "gat": true, "goed": ["nieuw", "toetre", "beginn", "startend"], "fout": ["consument", "koper"], "chip": "als nieuwe aanbieder de markt in komen"}
    ],
+   "weetje": "Denk aan hoge investeringen of kennis die je nodig hebt. In het boek heet dit een toetredingsbarrière.",
    "lokkers": ["om de markt te verlaten", "voor consumenten om iets te kopen", "de hoogte van de prijs"],
    "opgaven": {"oefenboekje": [], "boek": ["H1 §1 opg. 2", "H1 §1 opg. 4", "H2 §2 opg. 5"]}
   },
@@ -165,6 +167,7 @@
     {"tekst": "totale winst", "gat": true, "goed": ["winst"], "fout": ["omzet", "prijs"]},
     {"tekst": "door andere aanbieders", "gat": true, "goed": ["andere aanbieder", "andere bedrijv", "andere producent", "concurrent", "andere", "elkaar"], "fout": ["overheid", "consument"]}
    ],
+   "weetje": "De concurrentie is sterker als er meer aanbieders zijn en de producten meer op elkaar lijken.",
    "lokkers": ["de omzet van een aanbieder", "beïnvloed wordt door de overheid", "het aantal consumenten"],
    "opgaven": {"oefenboekje": ["15", "19"], "boek": ["H1 §1 opg. 2", "H1 §1 opg. 4", "H1 §2 opg. 6"]}
   },
@@ -179,6 +182,7 @@
     {"tekst": "concurrentie-intensiteit", "gat": true, "goed": ["concurrentie"], "fout": ["winst", "prijs"]},
     {"tekst": "beïnvloedt", "gat": false, "goed": ["beinvloed", "invloed", "bepaal", "effect"], "fout": [], "chip": "beïnvloedt"}
    ],
+   "weetje": "Voorbeelden zijn het aantal aanbieders, de toetredingsbarrières en de productdifferentiatie.",
    "lokkers": ["de evenwichtsprijs bepaalt", "de omzet van een aanbieder", "de vraag van consumenten"],
    "opgaven": {"oefenboekje": [], "boek": ["H1 §1 opg. 2", "H1 §1 opg. 4", "H2 §3 opg. 7"]}
   },
@@ -192,6 +196,7 @@
     {"tekst": "geen invloed heeft op de prijs", "gat": true, "goed": ["geen invloed", "niet beinvloed", "niet bepal", "niet zelf", "kan de prijs niet", "prijs niet", "prijsnemer", "geen macht", "geen marktmacht"], "fout": []},
     {"tekst": "alleen zijn productieomvang kan aanpassen", "gat": true, "goed": ["productie", "hoeveelheid", "omvang", "aanbod", "aantal", "hoeveel", "produceert", "produceren"], "fout": ["prijs aanpas"]}
    ],
+   "weetje": "Dit zie je bij volkomen concurrentie. Daar is de marginale opbrengst gelijk aan de prijs (MO = p).",
    "lokkers": ["zelf de prijs kan bepalen", "marktmacht heeft", "alleen de prijs kan aanpassen"],
    "opgaven": {"oefenboekje": ["9", "11"], "boek": ["H1 §2 opg. 2", "H2 §2 opg. 5"]}
   },
@@ -205,6 +210,7 @@
     {"tekst": "hoogste", "gat": true, "goed": ["hoogst", "grootst", "maxima", "meeste", "max"], "fout": ["laagst", "kleinst", "minst"], "chip": "het hoogste"},
     {"tekst": "totale surplus", "gat": true, "goed": ["surplus", "welvaart", "ts$"], "fout": ["winst", "omzet"]}
    ],
+   "weetje": "Dit is volkomen concurrentie. In het boek heet dit een efficiënt marktevenwicht.",
    "lokkers": ["de hoogste winst voor de aanbieder", "de laagste prijs", "het grootste consumentensurplus"],
    "opgaven": {"oefenboekje": ["20"], "boek": ["H2 §2 opg. 1", "H2 §2 opg. 5", "H2 §4 opg. 7"]}
   },
@@ -231,6 +237,7 @@
     {"tekst": "hoogst mogelijke omzet", "gat": true, "goed": ["hoogst", "grootst", "maxima", "max", "meeste"], "fout": ["winst"]},
     {"tekst": "een monopolist", "gat": true, "goed": ["monopol"], "fout": ["volkomen"]}
    ],
+   "weetje": "De omzet is maximaal als de marginale opbrengst nul is (MO = 0).",
    "lokkers": ["hoogst mogelijke winst", "bij volkomen concurrentie", "waar MO = MK"],
    "opgaven": {"oefenboekje": ["14", "18"], "boek": []}
   },
@@ -285,6 +292,7 @@
     {"tekst": "het aantal aanbieders nog vastligt", "gat": true, "goed": ["vast", "geen toetred", "niet toetred", "geen nieuwe", "nog geen", "nog niet"], "fout": ["toetreding de", "toetreding heeft"]},
     {"tekst": "aanbieders winst kunnen maken", "gat": true, "goed": ["winst"], "fout": ["geen winst", "winst nul", "winst 0", "verlies", "nul$", "0$"]}
    ],
+   "weetje": "Hier geldt p = MO = MK, en de prijs ligt boven de GTK. Aanbieders maken dus winst.",
    "lokkers": ["de winst van iedere aanbieder nul is", "nadat toetreding heeft plaatsgevonden", "bij monopolie"],
    "opgaven": {"oefenboekje": ["5", "11"], "boek": ["H2 §1 opg. 2", "H2 §1 opg. 7"]}
   },
@@ -299,6 +307,7 @@
     {"tekst": "nadat toetreding", "gat": true, "goed": ["toetred", "nieuwe aanbieder", "nieuwe bedrijv", "treden", "bijkomen", "bij komen", "erbij"], "fout": ["geen toetred", "vastligt"], "chip": "nadat toetreding heeft plaatsgevonden"},
     {"tekst": "tot nul heeft gebracht", "gat": true, "goed": ["nul", "0", "geen winst", "break"], "fout": [], "chip": "de winst van iedere aanbieder is nul"}
    ],
+   "weetje": "Hier geldt p = MO = MK = GTK. Dat is het break-evenpunt: aanbieders maken geen winst.",
    "lokkers": ["het aantal aanbieders nog vastligt", "aanbieders winst kunnen maken", "bij monopolie"],
    "opgaven": {"oefenboekje": ["5", "8"], "boek": ["H2 §1 opg. 2", "H2 §1 opg. 3", "H2 §1 opg. 8"]}
   },
@@ -313,6 +322,7 @@
     {"tekst": "gemeenschappelijk kenmerk", "gat": true, "goed": ["gemeenschappelijk", "kenmerk", "eigenschap", "leeftijd", "zelfde", "gelijk"], "fout": []},
     {"tekst": "vergelijkbare betalingsbereidheid", "gat": true, "goed": ["betalingsbereid", "bereid te betalen", "willen betalen", "betaalbereid"], "fout": ["verschillende", "andere", "verschil"]}
    ],
+   "weetje": "Zonder marktsegmenten is prijsdiscriminatie niet mogelijk.",
    "lokkers": ["groep aanbieders", "een verschillende betalingsbereidheid", "die hetzelfde product willen kopen"],
    "opgaven": {"oefenboekje": ["14", "16"], "boek": ["H2 §2 opg. 1", "H2 §2 opg. 6", "H2 §4 opg. 9"]}
   },
@@ -327,6 +337,7 @@
     {"tekst": "goedkope marktsegment", "gat": true, "goed": ["goedkop", "lage prijs", "lagere prijs"], "fout": ["duur$", "dure$"]},
     {"tekst": "dure marktsegment", "gat": true, "goed": ["duur", "dure", "hoge prijs", "hogere prijs"], "fout": ["goedkop"]}
    ],
+   "weetje": "Bij prijsdiscriminatie moet arbitrage onmogelijk zijn.",
    "lokkers": ["verkoop door aanbieders aan consumenten", "van het dure aan het goedkope marktsegment", "verkopen onder de kostprijs"],
    "volgorde": true,
    "opgaven": {"oefenboekje": ["14", "16"], "boek": ["H2 §2 opg. 1", "H2 §2 opg. 6", "H2 §4 opg. 9"]}
@@ -341,6 +352,7 @@
     {"tekst": "niet winstgevend door bedrijven te produceren", "gat": true, "goed": ["niet winstgevend", "geen winst", "verlies", "niet rendabel", "bedrijven niet", "niet te produceren", "niet produceren"], "fout": []},
     {"tekst": "niet-betalende personen niet uitsluitbaar zijn", "gat": true, "goed": ["uitsluit", "uitgesloten", "uit te sluiten", "free rider", "freerider", "meelift"], "fout": []}
    ],
+   "weetje": "Een collectief goed is niet-uitsluitbaar en niet-rivaliserend.",
    "lokkers": ["door de overheid gemaakt wordt", "voor iedereen gratis is", "grote positieve externe effecten heeft"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §1 opg. 8", "H3 §1 opg. 9", "H3 §1 opg. 10"]}
   },
@@ -367,6 +379,7 @@
     {"tekst": "Maatschappelijke kosten / schade", "gat": true, "goed": ["kosten", "schade", "nadeel", "nadelen", "overlast", "vervuil"], "fout": ["voordel", "opbrengst", "baat", "aanbieder zelf", "zelf$", "eigen"]},
     {"tekst": "niet in de kostprijs is opgenomen", "gat": true, "goed": ["niet in de", "niet meegerekend", "niet doorberekend", "niet betaald", "niet in de prijs", "niet opgenomen", "zit niet", "niet verwerkt", "niet mee"], "fout": []}
    ],
+   "weetje": "Het kan ontstaan bij consumptie of bij productie.",
    "lokkers": ["maatschappelijke voordelen", "wel in de kostprijs is opgenomen", "kosten voor de aanbieder zelf"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §1 opg. 4", "H3 §1 opg. 5", "H3 §4 opg. 2"]}
   },
@@ -380,6 +393,7 @@
     {"tekst": "Maatschappelijke opbrengsten / voordelen", "gat": true, "goed": ["opbrengst", "voordel", "voordeel", "baat", "baten", "nut"], "fout": ["kosten", "schade", "nadeel", "koper zelf", "zelf$", "eigen"]},
     {"tekst": "niet in de verkoopprijs / betalingsbereidheid is opgenomen", "gat": true, "goed": ["niet in de", "niet meegerekend", "niet doorberekend", "niet betaald", "niet in de prijs", "niet opgenomen", "zit niet", "niet verwerkt", "niet mee"], "fout": []}
    ],
+   "weetje": "Een voorbeeld bij consumptie: een vaccinatie beschermt ook anderen.",
    "lokkers": ["maatschappelijke kosten / schade", "wel in de verkoopprijs is opgenomen", "voordelen voor de koper zelf"],
    "opgaven": {"oefenboekje": ["17"], "boek": ["H3 §1 opg. 2", "H3 §1 opg. 4", "H3 §4 opg. 6"]}
   },
@@ -393,6 +407,7 @@
     {"tekst": "niet alle externe effecten", "gat": true, "goed": ["extern"], "fout": []},
     {"tekst": "meerekent in het bepalen van de verkoopprijs", "gat": true, "goed": ["meerek", "mee rek", "rekening", "meegerekend", "meegenomen", "prijs"], "fout": []}
    ],
+   "weetje": "Oorzaken zijn marktmacht, externe effecten en (quasi-)collectieve goederen.",
    "lokkers": ["de overheid te veel ingrijpt", "een aanbieder failliet gaat", "er een vraagoverschot is"],
    "opgaven": {"oefenboekje": [], "boek": ["H2 §4 opg. 10", "H3 §3 opg. 3", "H3 §3 opg. 7"]}
   },
@@ -406,6 +421,7 @@
     {"tekst": "Door de overheid vastgestelde", "gat": true, "goed": ["overheid", "staat", "regering", "gemeente"], "fout": ["aanbieders samen", "afspra"]},
     {"tekst": "niet boven mogen", "gat": true, "goed": ["niet boven", "niet hoger", "niet meer", "maximaal", "hoogstens", "niet daarboven", "niet erboven", "niet over", "niet duurder"], "fout": ["onder$", "lager"]}
    ],
+   "weetje": "Ligt onder de evenwichtsprijs. Bedoeld om consumenten te helpen.",
    "lokkers": ["niet onder mogen", "door aanbieders samen afgesproken", "boven de evenwichtsprijs"],
    "opgaven": {"oefenboekje": ["23"], "boek": ["H3 §3 opg. 1", "H3 §3 opg. 2", "H3 §4 opg. 7"]}
   },
@@ -419,6 +435,7 @@
     {"tekst": "Door de overheid vastgestelde", "gat": true, "goed": ["overheid", "staat", "regering", "gemeente"], "fout": ["aanbieders samen", "afspra"]},
     {"tekst": "niet onder mogen", "gat": true, "goed": ["niet onder", "niet lager", "niet minder", "minimaal", "minstens", "niet daaronder", "niet eronder", "niet goedkoper"], "fout": ["boven", "hoger"]}
    ],
+   "weetje": "Ligt boven de evenwichtsprijs. Bedoeld om producenten te helpen.",
    "lokkers": ["niet boven mogen", "door aanbieders samen afgesproken", "onder de evenwichtsprijs"],
    "opgaven": {"oefenboekje": ["23"], "boek": ["H3 §1 opg. 1", "H3 §3 opg. 1"]}
   },
@@ -458,6 +475,7 @@
     {"tekst": "Samenwerking tussen aanbieders", "gat": true, "goed": ["samenwerk", "afspra", "samen"], "fout": ["consument", "samengaan", "een bedrijf", "1 bedrijf", "fusie", "fuseren"]},
     {"tekst": "de onderlinge concurrentie te verminderen", "gat": true, "goed": ["concurrentie", "minder concurrent"], "fout": ["verhog", "meer concurrent", "vergro"]}
    ],
+   "weetje": "Een kartel is nadelig voor de consument en is meestal verboden.",
    "lokkers": ["samengaan tot één bedrijf", "de concurrentie te vergroten", "samenwerking tussen consumenten"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §2 opg. 1", "H3 §2 opg. 2", "H3 §2 opg. 4"]}
   },
@@ -471,6 +489,7 @@
     {"tekst": "Tegemoetkoming van de overheid", "gat": true, "goed": ["overheid", "bijdrage", "geld", "vergoeding", "tegemoetkoming", "korting", "staat"], "fout": ["belasting"]},
     {"tekst": "positieve externe effecten", "gat": true, "goed": ["positie", "voordel"], "fout": ["negatie", "nadel", "schad"]}
    ],
+   "weetje": "Het product wordt goedkoper, dus de gevraagde hoeveelheid stijgt.",
    "lokkers": ["negatieve externe effecten", "extra belasting", "alleen voor producenten"],
    "opgaven": {"oefenboekje": ["17"], "boek": ["H3 §3 opg. 1", "H3 §4 opg. 3", "H3 §4 opg. 6"]}
   },
@@ -484,6 +503,7 @@
     {"tekst": "Extra belasting", "gat": true, "goed": ["belasting", "heffing"], "fout": ["subsidie", "tegemoetkoming"]},
     {"tekst": "negatieve externe effecten", "gat": true, "goed": ["negatie", "schad", "nadel", "ongezond"], "fout": ["positie", "voordel"]}
    ],
+   "weetje": "Het product wordt duurder, dus de gevraagde hoeveelheid daalt.",
    "lokkers": ["positieve externe effecten", "tegemoetkoming van de overheid", "op alle producten"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §4 opg. 5", "H3 §4 opg. 7", "H3 §4 opg. 10"]}
   },
@@ -510,6 +530,7 @@
     {"tekst": "grote positieve externe effecten", "gat": true, "goed": ["positie", "extern", "voordel"], "fout": ["negatie"]},
     {"tekst": "ten dele opgaan", "gat": true, "goed": ["ten dele", "deels", "gedeeltelijk", "beetje", "half", "een deel", "niet helemaal", "niet volledig"], "fout": ["volledig$", "helemaal$"]}
    ],
+   "weetje": "Voorbeelden zijn onderwijs en een bibliotheek.",
    "lokkers": ["de kenmerken volledig opgaan", "negatieve externe effecten", "alleen door de overheid gemaakt"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §1 opg. 10", "H3 §3 opg. 1", "H3 §3 opg. 10"]}
   },
@@ -523,6 +544,7 @@
     {"tekst": "Niemand", "gat": true, "goed": ["niemand", "geen", "niet", "iedereen"], "fout": []},
     {"tekst": "worden uitgesloten", "gat": true, "goed": ["uitsluit", "uitgesloten", "weren", "tegenhouden", "weghouden", "profit", "gebruik"], "fout": []}
    ],
+   "weetje": "Dit is een kenmerk van een collectief goed. Voorbeeld: een dijk.",
    "lokkers": ["consumptie door de één belemmert een ander niet", "het product is gratis", "iedereen moet ervoor betalen"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §1 opg. 2", "H3 §1 opg. 8", "H3 §1 opg. 9"]}
   },
@@ -536,6 +558,7 @@
     {"tekst": "Consumptie van het product door de één", "gat": false, "goed": ["consumptie", "gebruik", "consume"], "fout": []},
     {"tekst": "belemmert de consumptie door een ander niet", "gat": true, "goed": ["belemmer", "niet minder", "geen last", "hinder", "niet ten koste", "tegelijk", "geen invloed", "geen nadeel", "blijft"], "fout": []}
    ],
+   "weetje": "Dit is een kenmerk van een collectief goed.",
    "lokkers": ["niemand kan worden uitgesloten", "het product raakt op", "het product is gratis"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §1 opg. 2", "H3 §1 opg. 8", "H3 §1 opg. 9"]}
   },
@@ -549,6 +572,7 @@
     {"tekst": "tussen aanbieders", "gat": true, "goed": ["aanbieder", "producent", "bedrijf", "bedrijv", "verkoper", "onderneming"], "fout": ["consument", "overheid"]},
     {"tekst": "concurrentie-intensiteit vermindert", "gat": true, "goed": ["concurrentie", "vermind"], "fout": ["verhoog", "vergro"]}
    ],
+   "weetje": "Bijvoorbeeld een afspraak over de prijs of over de hoeveelheid die je aanbiedt.",
    "lokkers": ["tussen consumenten", "die de concurrentie vergroot", "tussen de overheid en een bedrijf"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §2 opg. 1", "H3 §2 opg. 2", "H3 §4 opg. 9"]}
   },
@@ -588,6 +612,7 @@
     {"tekst": "Door de overheid vastgestelde", "gat": false, "goed": ["overheid", "staat", "regering", "gemeente", "eu$", "europese unie"], "fout": []},
     {"tekst": "maximale hoeveelheid", "gat": true, "goed": ["max", "hoogst", "grens", "limiet", "beperk", "plafond", "niet meer"], "fout": ["minim", "prijs"]}
    ],
+   "weetje": "Het quotum werkt als het onder de evenwichtshoeveelheid ligt. De prijs stijgt dan.",
    "lokkers": ["minimale hoeveelheid", "maximale prijs", "door aanbieders afgesproken"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §3 opg. 1", "H3 §3 opg. 6", "H3 §4 opg. 7"]}
   },
@@ -601,6 +626,7 @@
     {"tekst": "gevraagde", "gat": true, "goed": ["gevraag", "vraag"], "fout": ["aangebod", "aanbod"], "chip": "gevraagde hoeveelheid is groter"},
     {"tekst": "aangeboden", "gat": true, "goed": ["aangebod", "aanbod"], "fout": ["gevraag"], "chip": "dan de aangeboden hoeveelheid"}
    ],
+   "weetje": "Dit ontstaat bij een maximumprijs onder de evenwichtsprijs.",
    "lokkers": ["aangeboden hoeveelheid is groter", "dan de gevraagde hoeveelheid", "bij een bindende minimumprijs"],
    "volgorde": true,
    "opgaven": {"oefenboekje": [], "boek": []}
@@ -615,6 +641,7 @@
     {"tekst": "aangeboden", "gat": true, "goed": ["aangebod", "aanbod"], "fout": ["gevraag", "vraag"], "chip": "aangeboden hoeveelheid is groter"},
     {"tekst": "gevraagde", "gat": true, "goed": ["gevraag", "vraag"], "fout": ["aangebod", "aanbod"], "chip": "dan de gevraagde hoeveelheid"}
    ],
+   "weetje": "Dit ontstaat bij een minimumprijs boven de evenwichtsprijs.",
    "lokkers": ["gevraagde hoeveelheid is groter", "dan de aangeboden hoeveelheid", "bij een bindende maximumprijs"],
    "volgorde": true,
    "opgaven": {"oefenboekje": ["23"], "boek": ["H3 §4 opg. 1"]}
@@ -630,6 +657,7 @@
     {"tekst": "zonder hulp van anderen", "gat": true, "goed": ["zonder hulp", "alleen", "zelf", "eentje", "zelfstandig", "eigen kracht", "op eigen"], "fout": ["samen", "afspra"]},
     {"tekst": "concurrentie-intensiteit kan verminderen", "gat": true, "goed": ["concurrentie", "mededinging"], "fout": []}
    ],
+   "weetje": "Een machtspositie hebben mag. Er misbruik van maken mag niet.",
    "lokkers": ["samen met andere aanbieders", "de prijs niet kan beïnvloeden", "door de overheid aangewezen"],
    "opgaven": {"oefenboekje": [], "boek": ["H2 §4 opg. 5", "H3 §2 opg. 1", "H3 §2 opg. 5"]}
   },
@@ -643,6 +671,7 @@
     {"tekst": "Overheidsorganisatie", "gat": true, "goed": ["overheid", "staat", "organisatie", "instantie", "orgaan", "instelling"], "fout": ["bedrijf"]},
     {"tekst": "toeziet op de uitvoering van een wet", "gat": true, "goed": ["toezi", "controle", "controleer", "houdt in de gaten", "handhaa", "let op", "waakhond", "wet"], "fout": ["maakt"]}
    ],
+   "weetje": "Voorbeelden zijn de ACM en de AFM.",
    "lokkers": ["die wetten maakt", "die bedrijven subsidie geeft", "een bedrijf dat de markt bewaakt"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §2 opg. 1", "H3 §2 opg. 10"]}
   }

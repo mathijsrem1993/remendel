@@ -10,7 +10,7 @@ Wat het doet:
   en de hoofdstuktitel die boven elke tabel staat;
 - schrijft begrippen-<MODULE>.json in de hoofdmap van de repo;
 - bestaat dat bestand al, dan blijven per begrip de handmatige velden
-  (elementen, lokkers, volgorde, opgaven) behouden. Begrip, definitie en
+  (elementen, lokkers, volgorde, opgaven, weetje) behouden. Begrip, definitie en
   kenmerken komen opnieuw uit het oefenboekje.
 - controleert of elk element nog letterlijk in de (aangescherpte) definitie staat.
   Is dat niet zo, dan meldt het script dat: pas dan de "tekst" van dat element aan.
@@ -27,6 +27,8 @@ Handmatige velden per begrip:
                chip   (optioneel) andere tekst voor het vakje in het afvinklijstje
   lokkers    foute elementen die in de kiesvraag tussen de goede komen te staan
   volgorde   true: bij overschrijven moeten de elementen in deze volgorde staan
+  weetje     de kenmerken herschreven in leerlingtaal; staat inklapbaar onder de definitie
+             ("Goed om te weten"). Ontbreekt het, dan toont de trainer de kenmerken zelf.
   opgaven    opgaven waarin het begrip terugkomt: {"oefenboekje": ["9", "11"], "boek": ["H2 §1 opg. 4"]}
              (gekozen uit index-PE-<module>.json: opgaven binnen de toetsstof die het begrip noemen
              of bij hetzelfde onderwerp horen, opgegeven opgaven eerst)
@@ -113,6 +115,8 @@ def leesbaar(data) -> str:
         velden = [f'   "{k}": {j(b[k])}' for k in ("id", "hoofdstuk", "begrip", "definitie", "kenmerken")]
         el = ",\n".join(f"    {j(e)}" for e in b["elementen"])
         velden.append('   "elementen": [\n' + el + "\n   ]" if el else '   "elementen": []')
+        if b.get("weetje"):
+            velden.append(f'   "weetje": {j(b["weetje"])}')
         velden.append(f'   "lokkers": {j(b["lokkers"])}')
         if b.get("volgorde"):
             velden.append('   "volgorde": true')
@@ -141,7 +145,7 @@ def main():
     if dubbel:
         raise SystemExit(f"Dubbele begrippen: {', '.join(sorted(dubbel))}")
 
-    zonder, kapot = [], []
+    zonder, kapot, geenweetje = [], [], []
     for b in begrippen:
         oud = bestaand.get(b["id"], {})
         b["elementen"] = oud.get("elementen", [])
@@ -149,6 +153,10 @@ def main():
         if oud.get("volgorde"):
             b["volgorde"] = True
         b["opgaven"] = oud.get("opgaven", {"oefenboekje": [], "boek": []})
+        if oud.get("weetje"):
+            b["weetje"] = oud["weetje"]
+        if b["kenmerken"] and (not oud.get("weetje") or oud.get("kenmerken") != b["kenmerken"]):
+            geenweetje.append(b["begrip"])
         if not b["elementen"]:
             zonder.append(b["begrip"])
         for e in b["elementen"]:
@@ -169,6 +177,8 @@ def main():
         print("Element staat niet meer letterlijk in de definitie, pas de tekst aan:")
         for k in kapot:
             print("  -", k)
+    if geenweetje:
+        print("Kenmerken nieuw of gewijzigd, schrijf (opnieuw) een weetje:", ", ".join(geenweetje))
 
 
 if __name__ == "__main__":
