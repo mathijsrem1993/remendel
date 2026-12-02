@@ -27,7 +27,9 @@ Handmatige velden per begrip:
                chip   (optioneel) andere tekst voor het vakje in het afvinklijstje
   lokkers    foute elementen die in de kiesvraag tussen de goede komen te staan
   volgorde   true: bij overschrijven moeten de elementen in deze volgorde staan
-  opgaven    opgavenummers in het oefenboekje waarin het begrip terugkomt
+  opgaven    opgaven waarin het begrip terugkomt: {"oefenboekje": ["9", "11"], "boek": ["H2 §1 opg. 4"]}
+             (gekozen uit index-PE-<module>.json: opgaven binnen de toetsstof die het begrip noemen
+             of bij hetzelfde onderwerp horen, opgegeven opgaven eerst)
 
 Het id van een begrip is afgeleid van de naam. Hernoem je een begrip in het
 oefenboekje, dan krijgt het een nieuw id: de voortgang van leerlingen voor dat
@@ -114,7 +116,7 @@ def leesbaar(data) -> str:
         velden.append(f'   "lokkers": {j(b["lokkers"])}')
         if b.get("volgorde"):
             velden.append('   "volgorde": true')
-        velden.append(f'   "opgaven": {j(b.get("opgaven", ""))}')
+        velden.append(f'   "opgaven": {j(b.get("opgaven", {"oefenboekje": [], "boek": []}))}')
         blokken.append("  {\n" + ",\n".join(velden) + "\n  }")
     regels += [",\n".join(blokken), " ]", "}"]
     return "\n".join(regels) + "\n"
@@ -146,7 +148,7 @@ def main():
         b["lokkers"] = oud.get("lokkers", [])
         if oud.get("volgorde"):
             b["volgorde"] = True
-        b["opgaven"] = oud.get("opgaven", "")
+        b["opgaven"] = oud.get("opgaven", {"oefenboekje": [], "boek": []})
         if not b["elementen"]:
             zonder.append(b["begrip"])
         for e in b["elementen"]:

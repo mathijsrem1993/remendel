@@ -44,14 +44,31 @@
     return v[n];
   }
   // Staat dit woord (of het begin ervan) in de tekst? "woord$" = precies dat woord.
+  // Tikfouten: een woord van 5 letters of meer mag één letter verschillen (bijv. "homgeen", "konsument").
+  // Zinsdelen van meer woorden mogen tot twee extra woorden ertussen hebben ("niet worden meegerekend").
+  function lijkt(w, a) {
+    if (w.indexOf(a) === 0) return true;
+    if (a.length < 5) return false;
+    for (var L = a.length - 1; L <= a.length + 1; L++) if (w.length >= L && lev(w.slice(0, L), a) <= 1) return true;
+    return false;
+  }
   function vind(t, alt) {
     var heel = String(alt).trim().slice(-1) === "$", a = norm(alt);
     if (!a) return false;
     var tt = " " + t + " ";
     if (heel) return tt.indexOf(" " + a + " ") >= 0;
     if (tt.indexOf(" " + a) >= 0) return true;
-    if (a.indexOf(" ") >= 0 || a.length < 6) return false;
-    return t.split(" ").some(function (w) { return w.length >= a.length - 1 && lev(w.slice(0, a.length), a) <= 1; });
+    var woorden = t.split(" "), delen = a.split(" ");
+    for (var i = 0; i < woorden.length; i++) {
+      if (!lijkt(woorden[i], delen[0])) continue;
+      var pos = i, ok = true;
+      for (var k = 1; k < delen.length && ok; k++) {
+        ok = false;
+        for (var j = pos + 1; j <= pos + 3 && j < woorden.length; j++) if (lijkt(woorden[j], delen[k])) { pos = j; ok = true; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
   }
   function heeftElement(tekst, e) {
     var t = norm(tekst); if (!t) return false;
@@ -276,7 +293,21 @@
   function geenPlakken(el) { ["paste", "drop"].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); }); }); }
 
   /* ---------------- einde ---------------- */
-  function opgaven(b) { return b.opgaven ? "Oefenboekje opgave " + b.opgaven : "Opgaven hoofdstuk " + b.hoofdstuk + " in het boek"; }
+  // "Oefenboekje 9, 11 · Boek H1 §1 opg. 2 en 5" (of een verwijzing naar het hoofdstuk als er niets gekoppeld is)
+  function opgaven(b) {
+    var o = b.opgaven || {}, delen = [];
+    if (o.oefenboekje && o.oefenboekje.length) delen.push("Oefenboekje " + o.oefenboekje.join(", "));
+    if (o.boek && o.boek.length) {
+      var groep = {}, volgorde = [];
+      o.boek.forEach(function (r) {
+        var m = r.match(/^(H\d+ §\d+) opg\. (\d+)$/); if (!m) return;
+        if (!groep[m[1]]) { groep[m[1]] = []; volgorde.push(m[1]); }
+        groep[m[1]].push(m[2]);
+      });
+      delen.push("Boek " + volgorde.map(function (k) { var l = groep[k]; return k + " opg. " + (l.length > 1 ? l.slice(0, -1).join(", ") + " en " + l[l.length - 1] : l[0]); }).join("; "));
+    }
+    return delen.length ? delen.join(" · ") : "Opgaven hoofdstuk " + b.hoofdstuk + " in het boek";
+  }
   function einde() {
     if (!s) return overzicht();
     var h = s.h, lijst = inHoofdstuk(h);
@@ -378,7 +409,7 @@
         doc.setFontSize(10.5);
         var r = regels(doc, b, B);
         doc.setFont("helvetica", "italic"); doc.setFontSize(9.5);
-        var ex = doc.splitTextToSize((b.kenmerken ? "Let op: " + b.kenmerken + ". " : "") + "Oefen: " + (b.opgaven ? "opgave " + b.opgaven + " in het oefenboekje" : "de opgaven van hoofdstuk " + b.hoofdstuk + " in het boek") + ".", B);
+        var ex = doc.splitTextToSize((b.kenmerken ? "Let op: " + b.kenmerken + ". " : "") + "Oefen: " + opgaven(b) + ".", B);
         ruimte(6 + r.length * 4.9 + ex.length * 4.3 + 4);
         doc.setFontSize(10.5); doc.setFont("helvetica", "bold"); doc.text(b.begrip, L, y); y += 5;
         r.forEach(function (regel) {
