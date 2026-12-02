@@ -778,3 +778,104 @@ a { color: inherit; }
   ::view-transition-new(root) { animation: rm-pagina-in .3s ease both; }
   body { animation-duration: .3s !important; animation-iteration-count: 1 !important; }
 }
+
+/* Begrippentrainer --------------------------------------------------------- */
+.bt { padding: 24px 26px 28px; }
+.bt-viewer { scroll-margin-top: 16px; }
+.bt-zacht { color: var(--tekst); font-size: 15px; line-height: 1.55; margin: 0; }
+.bt-zacht.klein { font-size: 14px; }
+.bt-stap1 { margin: 0 0 16px; }
+.bt-balk { flex: 1; height: 8px; border-radius: 8px; background: var(--mist); overflow: hidden; margin-top: 10px; }
+.bt-balk.dun { height: 5px; margin: 10px 0 6px; max-width: 320px; background: #fff; }
+.bt-balk b { display: block; height: 100%; background: var(--inkt); border-radius: 8px; transition: width .4s ease; }
+
+.bt-hfsten { display: flex; flex-direction: column; gap: 12px; }
+.bt-hfst { display: flex; align-items: center; gap: 18px; background: var(--mist); border: 1px solid var(--mist-rand); border-radius: 20px; padding: 16px 20px; }
+.bt-hfst-tekst { flex: 1; min-width: 0; }
+.bt-hfst-naam { font-weight: 600; font-size: 16.5px; color: var(--inkt); }
+.bt-hfst-naam span { font-weight: 400; color: var(--tekst); }
+.bt-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; }
+.bt-links.midden { justify-content: center; margin-top: 12px; }
+.bt-link { background: none; border: none; padding: 2px 0; font-family: inherit; font-size: 14px; color: var(--tekst); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bt-link:hover { color: var(--inkt); }
+.bt-uitleg { background: var(--mist); border-radius: 18px; padding: 16px 20px; margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: var(--tekst); }
+.bt-uitleg p + p { margin-top: 6px; }
+.bt-uitleg b { color: var(--inkt); font-weight: 600; }
+
+.rm-cta.bt-licht { background: #fff; color: var(--inkt); box-shadow: inset 0 0 0 1.5px var(--mist-rand-hover); }
+.rm-cta.bt-licht:hover { background: var(--mist); }
+.rm-cta.bt-terra { background: var(--terra); }
+.rm-cta.bt-terra:hover { background: #AE6A4D; }
+
+.bt-sessiebalk { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.bt-sessiebalk .bt-balk { margin-top: 0; }
+.bt-kaart { max-width: 620px; margin: 0 auto; padding: 6px 0 0; min-height: 320px; display: flex; flex-direction: column; }
+.bt-kaartkop { font-size: 14px; margin-top: 8px; }
+.bt-typ { color: var(--terra); font-weight: 600; }
+.bt-begrip { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1.15; color: var(--inkt); margin: 28px 0 8px; letter-spacing: -.01em; }
+.bt-begrip.klein { font-size: 27px; margin: 14px 0 8px; }
+.rm-cta.bt-breed { margin-top: auto; width: 100%; justify-content: center; font-size: 16px; padding: 14px 26px; }
+.bt-invoer { width: 100%; font-family: var(--sans); font-size: 16.5px; line-height: 1.45; color: var(--inkt); border: 1.5px solid var(--mist-rand-hover); border-radius: 16px; padding: 12px 14px; background: var(--papier); outline: none; margin: 14px 0; resize: vertical; }
+textarea.bt-invoer { min-height: 96px; }
+.bt-invoer:focus { border-color: var(--inkt); background: #fff; }
+.bt-def { background: var(--mist); border-radius: 16px; padding: 13px 16px; font-size: 16px; line-height: 1.55; color: var(--inkt); margin: 10px 0 14px; }
+.bt-def mark { background: #F6E6D2; color: inherit; border-radius: 4px; padding: 0 3px; }
+.bt-weet { margin: -4px 0 14px; font-size: 15px; color: var(--tekst); }
+.bt-weet summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+.bt-weet summary:hover { color: var(--inkt); }
+.bt-weet p { margin: 6px 0 0; line-height: 1.55; }
+.bt-vraag { font-size: 15px; color: var(--tekst); margin: 0 0 8px; }
+.bt-lijst { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.bt-el { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 1.5px solid var(--mist-rand-hover); border-radius: 14px; padding: 11px 14px; font-family: inherit; font-size: 16px; color: var(--inkt); cursor: pointer; transition: background .12s, border-color .12s; }
+.bt-el:hover { border-color: var(--inkt); }
+.bt-vk { width: 22px; height: 22px; flex: none; border-radius: 7px; border: 2px solid var(--mist-rand-hover); display: grid; place-items: center; background: #fff; }
+.bt-nr { margin-left: auto; font-size: 12px; color: var(--tekst); }
+.bt-el.aan { background: #E3F1E9; border-color: #3C8A65; color: #24573F; }
+.bt-el.aan .bt-vk { background: #3C8A65; border-color: #3C8A65; }
+.bt-el.aan .bt-vk::after { content: ""; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2.4px 2.4px; transform: translateY(-1px) rotate(-45deg); }
+.bt-el:disabled { cursor: default; }
+.bt-el.mist { border-style: dashed; border-color: var(--terra); color: #8E3F24; }
+.bt-el.mist .bt-nr { color: var(--terra); }
+.bt-jij { font-size: 15.5px; line-height: 1.5; color: var(--inkt); border-left: 3px solid var(--mist-rand-hover); padding: 2px 0 2px 12px; margin: 4px 0 6px; }
+.bt-jij span { display: block; font-size: 13px; color: var(--tekst); }
+.bt-verborgen { background: repeating-linear-gradient(135deg, var(--mist) 0 10px, #EEF3F8 10px 20px); color: var(--tekst); text-align: center; font-size: 14px; padding: 18px; border-radius: 16px; margin: 10px 0 0; }
+.bt-melding { font-size: 14px; color: #8A5A2B; margin: -6px 0 12px; min-height: 0; }
+.bt-goed { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 23px; color: #2E6B4F; margin: 22px 0 6px; }
+.bt-goed i { width: 30px; height: 30px; border-radius: 50%; background: #3C8A65; display: grid; place-items: center; }
+.bt-goed i::after { content: ""; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 2.6px 2.6px; transform: translateY(-1px) rotate(-45deg); }
+
+.bt-eind { min-height: 0; }
+.bt-eind .rm-cta.bt-breed { margin-top: 4px; }
+.bt-eind h3 { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--inkt); margin: 0 0 4px; }
+.bt-door { background: var(--lucht); border-radius: 16px; padding: 13px 16px; font-size: 15.5px; line-height: 1.5; color: var(--inkt); margin: 14px 0 18px; }
+.bt-kopje { font-family: var(--serif); font-size: 19px; color: var(--inkt); margin: 4px 0 4px; }
+.bt-opg { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--mist-rand); }
+.bt-opg li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 1px solid var(--mist-rand); font-size: 15px; color: var(--inkt); }
+.bt-opg li span:last-child { color: var(--tekst); text-align: right; }
+.bt-rij { display: flex; flex-wrap: wrap; gap: 10px; }
+.bt-rij.rechts { justify-content: flex-end; margin-top: 18px; }
+
+.bt-scherm { position: fixed; inset: 0; z-index: 80; background: rgba(20, 40, 70, .35); display: grid; place-items: center; padding: 18px; }
+.bt-dialoog { background: #fff; border-radius: 24px; padding: 24px 26px; width: 100%; max-width: 460px; box-shadow: 0 30px 60px -20px rgba(20, 40, 70, .5); }
+.bt-dialoog h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; color: var(--inkt); margin: 0 0 8px; }
+.bt-dialoog p { font-size: 14.5px; line-height: 1.55; color: var(--tekst); margin: 0 0 8px; }
+.bt-label { display: block; font-size: 13px; color: var(--tekst); margin-top: 10px; }
+.bt-dialoog .bt-invoer { margin: 6px 0 8px; }
+
+/* Homepage met drie tegels */
+.rm-tiles.drie { max-width: 1200px; gap: 22px; }
+.rm-tiles.drie .rm-tile { padding: 28px 26px 26px; }
+.rm-tiles.drie .rm-tile-illu { width: 130px; height: 130px; margin: -4px -6px -4px 0; }
+.rm-tiles.drie .rm-tile h3 { font-size: 22px; }
+
+@media (max-width: 760px) {
+  .bt { padding: 18px 14px 22px; }
+  .bt-hfst { flex-direction: column; align-items: stretch; gap: 10px; }
+  .bt-hfst .rm-cta { align-self: flex-start; }
+  .bt-sessiebalk { flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; }
+  .bt-sessiebalk .bt-balk { order: 3; flex-basis: 100%; }
+  .bt-begrip { font-size: 28px; }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .rm-tiles.drie .rm-tile-illu { display: none; }
+}
