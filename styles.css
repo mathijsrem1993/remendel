@@ -784,6 +784,7 @@ a { color: inherit; }
 .bt-viewer { scroll-margin-top: 16px; }
 .bt-zacht { color: var(--tekst); font-size: 14.5px; line-height: 1.55; margin: 0; }
 .bt-kopregel { margin-bottom: 18px; }
+.bt-stap1 { margin-top: 10px; }
 .bt-groot { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--inkt); line-height: 1.1; }
 .bt-groot small { font-family: var(--sans); font-size: 14.5px; color: var(--tekst); font-weight: 400; }
 .bt-balk { flex: 1; height: 8px; border-radius: 8px; background: var(--mist); overflow: hidden; margin-top: 10px; }

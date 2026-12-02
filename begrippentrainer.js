@@ -5,7 +5,7 @@
 // afvinken die je had. Ongeveer 1 op de 5 begrippen is een typvraag: dan vinkt
 // de trainer zelf aan wat hij herkent. Mis je een element, dan schrijf je de
 // definitie over (lezen, tekst verdwijnt, uit je hoofd typen) en komt het begrip
-// later in de sessie terug. Een begrip is paraat na twee sessies op verschillende
+// later in de sessie terug. Een begrip is geleerd na twee sessies op verschillende
 // dagen direct goed (twee sessies op dezelfde dag tellen als één).
 // Een sessie bevat altijd alle begrippen van het hoofdstuk. Na de sessie: door naar de opgaven.
 //
@@ -93,7 +93,7 @@
     return { v: 3, b: {}, steek: {}, naam: "" };
   }
   function bewaar() { try { localStorage.setItem(sleutel(), JSON.stringify(st)); } catch (e) {} }
-  // s: aantal dagen direct goed (0, 1 of 2 = paraat) · goedDag: laatste dag dat s omhoog ging · dag: laatst geoefend · f: aantal keer fout
+  // s: aantal dagen direct goed (0, 1 of 2 = geleerd) · goedDag: laatste dag dat s omhoog ging · dag: laatst geoefend · f: aantal keer fout
   function bs(id) { return st.b[id] || (st.b[id] = { s: 0, dag: "", f: 0 }); }
 
   function actief(b) { return b.elementen && b.elementen.length > 0; }
@@ -130,21 +130,21 @@
       if (!lijst.length) return "";
       var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
       var knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
-      var status = p === lijst.length ? "alles paraat" : lijst.length + " begrippen";
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
-        tegels(lijst) + '<div class="bt-zacht">' + p + " van " + lijst.length + " paraat · " + status + "</div></div>" + knop + "</div>";
+        tegels(lijst) + '<div class="bt-zacht">' + p + " van " + lijst.length + " geleerd" + "</div></div>" + knop + "</div>";
     }).join("");
     doos.innerHTML =
-      '<div class="bt-kopregel"><div><div class="bt-groot">' + paraat + ' <small>van ' + alle.length + ' begrippen paraat</small></div>' +
-      '<div class="bt-balk"><b style="width:' + Math.round(paraat / alle.length * 100) + '%"></b></div></div></div>' +
+      '<div class="bt-kopregel"><div><div class="bt-groot">' + paraat + ' <small>van ' + alle.length + ' begrippen geleerd</small></div>' +
+      '<div class="bt-balk"><b style="width:' + Math.round(paraat / alle.length * 100) + '%"></b></div>' +
+      '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets moet je ze gebruiken in een situatie die je nog niet kent.</p></div></div>' +
       '<div class="bt-hfsten">' + rijen + "</div>" +
-      '<div class="bt-legenda"><span><i class="bt-tegel"></i>nog niet goed</span><span><i class="bt-tegel s1"></i>één sessie goed</span><span><i class="bt-tegel s2"></i>paraat</span><span><i class="bt-tegel fout"></i>fout gehad</span></div>' +
-      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf met begrippen die nog niet paraat zijn</button><button class="bt-link" id="btWisKnop">Voortgang wissen</button></div>' +
+      '<div class="bt-legenda"><span><i class="bt-tegel"></i>nog niet goed</span><span><i class="bt-tegel s1"></i>één dag goed</span><span><i class="bt-tegel s2"></i>geleerd</span><span><i class="bt-tegel fout"></i>fout gehad</span></div>' +
+      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf met begrippen die je nog niet hebt geleerd</button><button class="bt-link" id="btWisKnop">Voortgang wissen</button></div>' +
       '<div class="bt-uitleg" id="btUitleg" hidden>' +
       "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna de stukken aan die je echt had.</p>" +
       "<p><b>Soms moet je typen.</b> Bij een typvraag kijkt de trainer zelf welke stukken in jouw antwoord staan.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over: je leest hem, hij verdwijnt en je typt hem uit je hoofd. Daarna komt het begrip later nog een keer terug.</p>" +
-      "<p><b>Paraat.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan is het paraat. Na het oefenen ga je verder met de opgaven.</p>" +
+      "<p><b>Geleerd.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna komt het belangrijkste: het begrip gebruiken in de opgaven.</p>" +
       "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: stukken aanvinken. Enter: verder.</p>" +
       "<p>Je voortgang wordt alleen op dit apparaat bewaard.</p></div>";
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
@@ -160,7 +160,7 @@
   function startSessie(h) {
     var lijst = schud(inHoofdstuk(h).map(function (b) { return b.id; }));
     if (!lijst.length) return overzicht();
-    // Typvraag: altijd als het begrip vandaag paraat kan worden (al één dag goed), anders ongeveer 1 op de 5.
+    // Typvraag: altijd als het begrip vandaag geleerd kan worden (al één dag goed), anders ongeveer 1 op de 5.
     var typen = {}, nu = vandaag();
     lijst.forEach(function (id) {
       var x = bs(id);
@@ -178,7 +178,7 @@
       soort === "terug" ? "Nog een keer" : "Hoofdstuk " + b.hoofdstuk;
     var n = Math.min(x.s, 2);
     return '<div class="bt-kaartkop"><span>' + links + '</span><span class="bt-stipjes"><i class="' + (n > 0 ? "vol" : "") + '"></i><i class="' + (n > 1 ? "vol" : "") + '"></i>' +
-      (n >= 2 ? "paraat" : n + " van 2 dagen goed") + "</span></div>";
+      (n >= 2 ? "geleerd" : n + " van 2 dagen goed") + "</span></div>";
   }
   function balk() {
     // herhalingen die nog komen tellen zichtbaar mee, zodat de balk niet lijkt stil te staan
@@ -203,7 +203,7 @@
     if (typ) {
       var x0 = bs(b.id), kanParaat = x0.s === 1 && x0.goedDag !== vandaag();
       toon(kaartKop(b, "typ") + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Typ de definitie in je eigen woorden. ' +
-        (kanParaat ? "Heb je hem goed, dan is dit begrip paraat." : "Af en toe moet je typen: zo check je of je het echt weet.") + "</p>" +
+        (kanParaat ? "Heb je hem goed, dan heb je dit begrip geleerd." : "Af en toe moet je typen: zo check je of je het echt weet.") + "</p>" +
         '<textarea class="bt-invoer" id="btTyp" spellcheck="false" autocomplete="off"></textarea>' + knop("Controleer", "Enter", "btVerder"));
       var t = document.getElementById("btTyp");
       geenPlakken(t); t.focus();
@@ -251,8 +251,10 @@
     }
     x.dag = nu; bewaar();
     s.rij.shift(); s.klaar.push(b.id);
-    var kop = !eerste ? "Nu zit hij erin" : (x.s >= 2 && !wasParaat) ? "Paraat!" : "Goed";
-    var sub = !eerste ? "Een volgende keer komt hij terug." : wasParaat ? "Je kent hem nog. Mooi." : x.s >= 2 ? "Dit begrip ken je." : "Nog één keer goed op een andere dag en hij is paraat.";
+    var nieuw = x.s >= 2 && !wasParaat;
+    var kop = !eerste ? "Nu zit hij erin" : nieuw ? "Geleerd!" : "Goed";
+    var sub = !eerste ? "Een volgende keer komt hij terug." : wasParaat ? "Je kent hem nog. Mooi." :
+      nieuw ? "Kun je hem ook gebruiken? Probeer " + eersteOpgave(b) + "." : "Nog één keer goed op een andere dag en je hebt hem geleerd.";
     toon(kaartKop(b) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><div class="bt-goed"><i></i>' + kop + '</div><p class="bt-zacht">' + sub + "</p>" + knop("Volgende", "Enter", "btVerder"));
     document.getElementById("btVerder").onclick = volgende;
     actie = volgende; vink = null;
@@ -262,7 +264,7 @@
     var x = bs(b.id), nu = vandaag();
     if (s.fout.indexOf(b.id) < 0) {
       s.fout.push(b.id); x.f++;
-      if (x.s >= 2) x.s = 1;          // paraat begrip dat fout gaat: weer een stap terug
+      if (x.s >= 2) x.s = 1;          // geleerd begrip dat fout gaat: weer een stap terug
       x.dag = nu; bewaar();
     }
     toon(kaartKop(b, "os") + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" +
@@ -298,6 +300,26 @@
 
   function geenPlakken(el) { ["paste", "drop"].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); }); }); }
 
+  // Eén opgave om het begrip toe te passen: liefst uit het oefenboekje, anders uit het boek.
+  function eersteOpgave(b) {
+    var o = b.opgaven || {};
+    if (o.oefenboekje && o.oefenboekje.length) return "opgave " + o.oefenboekje[0] + " uit het oefenboekje";
+    if (o.boek && o.boek.length) return o.boek[0].replace("opg.", "opgave") + " uit het boek";
+    return "een opgave uit hoofdstuk " + b.hoofdstuk;
+  }
+  // Twee opgaven uit het oefenboekje die bij deze begrippen horen (die het vaakst voorkomen), anders uit het boek.
+  function sessieOpgaven(lijst) {
+    function top(veld) {
+      var tel = {};
+      lijst.forEach(function (b) { ((b.opgaven || {})[veld] || []).forEach(function (n) { tel[n] = (tel[n] || 0) + 1; }); });
+      return Object.keys(tel).sort(function (a, c) { return tel[c] - tel[a]; }).slice(0, 2);
+    }
+    var ob = top("oefenboekje");
+    if (ob.length) { ob.sort(function (a, c) { return a - c; }); return (ob.length > 1 ? "opgave " + ob[0] + " en " + ob[1] : "opgave " + ob[0]) + " uit het oefenboekje"; }
+    var bk = top("boek").map(function (r) { return r.replace("opg.", "opgave"); });
+    return bk.length ? bk.join(" en ") + " uit het boek" : "";
+  }
+
   /* ---------------- einde ---------------- */
   // "Oefenboekje 9, 11 · Boek H1 §1 opg. 2 en 5" (of een verwijzing naar het hoofdstuk als er niets gekoppeld is)
   function opgaven(b) {
@@ -321,15 +343,16 @@
     var afgemaakt = s.klaar.length === s.totaal;
     var fout = s.fout.map(function (id) { return DATA.begrippen.filter(function (b) { return b.id === id; })[0]; });
     var titel = afgemaakt ? "Klaar" : "Gestopt";
-    var door = p === lijst.length ? "Alle begrippen van dit hoofdstuk zijn paraat. Ga verder met de opgaven." :
-      "Ga nu verder met de opgaven" + (fout.length ? ", te beginnen met de opgaven hieronder" : "") + ". Een begrip is paraat als je het op twee verschillende dagen direct goed hebt.";
+    var opg = sessieOpgaven(fout.length ? fout : lijst);
+    var door = (p === lijst.length ? "Je hebt alle begrippen van dit hoofdstuk geleerd. " : "") +
+      (opg ? "Maak nu " + opg + ". Onderstreep in je antwoord de begrippen die je gebruikt." : "Ga nu verder met de opgaven. Onderstreep in je antwoord de begrippen die je gebruikt.");
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
     var tal = { klaar: s.klaar.length, direct: s.direct.length, nieuw: s.nieuwParaat.length };
     s = null;
-    doos.innerHTML = '<div class="bt-kaart bt-eind"><h3>' + titel + '</h3><p class="bt-zacht">Hoofdstuk ' + h + ": " + p + " van " + lijst.length + " begrippen paraat.</p>" +
+    doos.innerHTML = '<div class="bt-kaart bt-eind"><h3>' + titel + '</h3><p class="bt-zacht">Hoofdstuk ' + h + ": " + p + " van " + lijst.length + " begrippen geleerd.</p>" +
       tegels(lijst) +
-      '<div class="bt-cijfers"><div><b>' + tal.klaar + "</b>geoefend</div><div><b>" + tal.direct + "</b>direct goed</div><div><b>" + tal.nieuw + "</b>nieuw paraat</div></div>" +
+      '<div class="bt-cijfers"><div><b>' + tal.klaar + "</b>geoefend</div><div><b>" + tal.direct + "</b>direct goed</div><div><b>" + tal.nieuw + "</b>nieuw geleerd</div></div>" +
       '<div class="bt-door">' + door + "</div>" +
       (fout.length ? '<div class="bt-kopje">Hier ging het mis</div><ul class="bt-opg">' + fout.map(function (b) { return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(opgaven(b)) + "</span></li>"; }).join("") + "</ul>" : "") +
       '<div class="bt-rij"><button class="rm-cta" id="btTerug">Terug naar overzicht</button>' + (fout.length ? '<button class="rm-cta bt-licht" id="btPdfFout">Pdf van deze begrippen</button>' : "") + "</div></div>";
@@ -355,7 +378,7 @@
   /* ---------------- pdf ---------------- */
   function pdfDialoog(vast) {
     dialoog("<h3>Pdf maken</h3><p>" + (vast ? "De begrippen die je deze keer nog niet goed had, met de opgaven waarin ze terugkomen." :
-      "Alle begrippen die je al geoefend hebt en die nog niet paraat zijn, met de opgaven waarin ze terugkomen.") + "</p>" +
+      "Alle begrippen die je al geoefend hebt en nog niet hebt geleerd, met de opgaven waarin ze terugkomen.") + "</p>" +
       '<label class="bt-label" for="btNaam">Je naam (komt bovenaan, mag leeg blijven)</label><input class="bt-invoer" id="btNaam" autocomplete="off" value="' + esc(st.naam || "") + '">' +
       '<div class="bt-melding" id="btPdfMelding"></div>',
       [["Annuleren", "bt-licht", null], ["Download pdf", "", function () {
