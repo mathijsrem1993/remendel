@@ -6,8 +6,8 @@
 // de trainer zelf aan wat hij herkent. Mis je een element, dan schrijf je de
 // definitie over (lezen, tekst verdwijnt, uit je hoofd typen) en komt het begrip
 // later in de sessie terug. Een begrip is paraat na twee sessies op verschillende
-// dagen direct goed. Elk begrip komt maximaal één keer per dag in een sessie.
-// Na de sessie: door naar de opgaven.
+// dagen direct goed (twee sessies op dezelfde dag tellen als één).
+// Een sessie bevat altijd alle begrippen van het hoofdstuk. Na de sessie: door naar de opgaven.
 //
 // Gegevens: begrippen-<module>.json in de hoofdmap.
 // Voortgang: alleen in de browser van de leerling (localStorage), geen inlog.
@@ -16,7 +16,6 @@
   "use strict";
 
   var TYPKANS = 0.2;      // deel van de begrippen dat een typvraag is
-  var STEEKPROEF = 2;     // parate begrippen die per hoofdstuk per dag terugkomen
   var TERUG_NA = 3;       // na overschrijven komt het begrip na zoveel kaarten terug
 
   var doos = document.getElementById("trainer");
@@ -90,21 +89,11 @@
     return { v: 3, b: {}, steek: {}, naam: "" };
   }
   function bewaar() { try { localStorage.setItem(sleutel(), JSON.stringify(st)); } catch (e) {} }
-  // s: aantal sessies direct goed (0, 1 of 2 = paraat) · dag: laatst geoefend · f: aantal keer fout
+  // s: aantal dagen direct goed (0, 1 of 2 = paraat) · goedDag: laatste dag dat s omhoog ging · dag: laatst geoefend · f: aantal keer fout
   function bs(id) { return st.b[id] || (st.b[id] = { s: 0, dag: "", f: 0 }); }
 
   function actief(b) { return b.elementen && b.elementen.length > 0; }
   function inHoofdstuk(h) { return DATA.begrippen.filter(function (b) { return b.hoofdstuk === h && actief(b); }); }
-  function teDoen(h) {
-    var nu = vandaag();
-    return inHoofdstuk(h).filter(function (b) { return bs(b.id).s < 2 && bs(b.id).dag !== nu; });
-  }
-  function steekproef(h) {
-    var nu = vandaag();
-    if (st.steek[h] === nu) return [];
-    return schud(inHoofdstuk(h).filter(function (b) { return bs(b.id).s >= 2 && bs(b.id).dag !== nu; })).slice(0, STEEKPROEF);
-  }
-
   /* ---------------- module openen (aangeroepen door keuzemenu.js) ---------------- */
   window.KEUZE_TOON = function (item) { openModule(item.module); };
   window.KEUZE_SLUIT = function () { s = null; actie = vink = null; doos.innerHTML = ""; };
@@ -136,12 +125,8 @@
       var lijst = inHoofdstuk(h.nr);
       if (!lijst.length) return "";
       var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
-      var n = teDoen(h.nr).length, st2 = steekproef(h.nr).length;
-      var knop, status;
-      if (n) { knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>'; status = n + " " + (n === 1 ? "begrip" : "begrippen") + " te oefenen"; }
-      else if (st2) { knop = '<button class="rm-cta bt-licht" data-h="' + h.nr + '">Korte herhaling</button>'; status = "Alles paraat. Even checken of je ze nog kent?"; }
-      else if (p === lijst.length) { knop = '<span class="bt-klaar">Paraat</span>'; status = "Alles paraat. Ga verder met de opgaven."; }
-      else { knop = '<span class="bt-klaar">Klaar voor vandaag</span>'; status = "Morgen kun je weer oefenen."; }
+      var knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
+      var status = p === lijst.length ? "alles paraat" : lijst.length + " begrippen";
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
         tegels(lijst) + '<div class="bt-zacht">' + p + " van " + lijst.length + " paraat · " + status + "</div></div>" + knop + "</div>";
     }).join("");
@@ -155,7 +140,7 @@
       "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna de stukken aan die je echt had.</p>" +
       "<p><b>Soms moet je typen.</b> Bij een typvraag kijkt de trainer zelf welke stukken in jouw antwoord staan.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over: je leest hem, hij verdwijnt en je typt hem uit je hoofd. Daarna komt het begrip later nog een keer terug.</p>" +
-      "<p><b>Paraat.</b> Heb je een begrip op twee verschillende dagen direct goed, dan is het paraat. Elk begrip komt maar één keer per dag langs. Daarna ga je verder met de opgaven.</p>" +
+      "<p><b>Paraat.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan is het paraat. Na het oefenen ga je verder met de opgaven.</p>" +
       "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: stukken aanvinken. Enter: verder.</p>" +
       "<p>Je voortgang wordt alleen op dit apparaat bewaard.</p></div>";
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
@@ -169,14 +154,12 @@
 
   /* ---------------- sessie ---------------- */
   function startSessie(h) {
-    var due = teDoen(h), steek = steekproef(h);
-    if (steek.length) { st.steek[h] = vandaag(); bewaar(); }
-    var lijst = schud(due.concat(steek).map(function (b) { return b.id; }));
+    var lijst = schud(inHoofdstuk(h).map(function (b) { return b.id; }));
     if (!lijst.length) return overzicht();
     var typen = {};
     lijst.forEach(function (id) { if (Math.random() < TYPKANS) typen[id] = true; });
     if (lijst.length >= 3 && !Object.keys(typen).length) typen[lijst[1 + Math.floor(Math.random() * (lijst.length - 1))]] = true;
-    s = { h: h, totaal: lijst.length, rij: lijst, typen: typen, klaar: [], direct: [], fout: [], nieuwParaat: [], steek: steek.map(function (b) { return b.id; }) };
+    s = { h: h, totaal: lijst.length, rij: lijst, typen: typen, klaar: [], direct: [], fout: [], nieuwParaat: [], steek: [] };
     volgende();
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -184,7 +167,7 @@
   function kaartKop(b, soort) {
     var x = bs(b.id);
     var links = soort === "typ" ? '<span class="bt-typ">Typvraag</span>' : soort === "os" ? '<span class="bt-typ">Overschrijven</span>' :
-      s.fout.indexOf(b.id) >= 0 ? "Nog een keer" : s.steek.indexOf(b.id) >= 0 ? "Steekproef" : "Hoofdstuk " + b.hoofdstuk;
+      s.fout.indexOf(b.id) >= 0 ? "Nog een keer" : "Hoofdstuk " + b.hoofdstuk;
     return '<div class="bt-kaartkop"><span>' + links + '</span><span class="bt-stipjes" title="Twee sessies goed = paraat"><i class="' + (x.s > 0 ? "vol" : "") + '"></i><i class="' + (x.s > 1 ? "vol" : "") + '"></i></span></div>';
   }
   function balk() {
@@ -244,14 +227,14 @@
     var eerste = s.fout.indexOf(b.id) < 0;
     var wasParaat = x.s >= 2;
     if (eerste) {
-      if (x.dag !== nu) x.s = Math.min(2, x.s + 1);
+      if (x.goedDag !== nu) { x.s = Math.min(2, x.s + 1); x.goedDag = nu; }
       s.direct.push(b.id);
       if (x.s >= 2 && !wasParaat) s.nieuwParaat.push(b.id);
     }
     x.dag = nu; bewaar();
     s.rij.shift(); s.klaar.push(b.id);
     var kop = !eerste ? "Nu zit hij erin" : (x.s >= 2 && !wasParaat) ? "Paraat!" : "Goed";
-    var sub = !eerste ? "Een volgende keer komt hij terug." : wasParaat ? "Je kent hem nog. Mooi." : x.s >= 2 ? "Dit begrip ken je. Het komt alleen nog af en toe terug." : "Nog één keer goed op een andere dag en hij is paraat.";
+    var sub = !eerste ? "Een volgende keer komt hij terug." : wasParaat ? "Je kent hem nog. Mooi." : x.s >= 2 ? "Dit begrip ken je." : "Nog één keer goed op een andere dag en hij is paraat.";
     toon(kaartKop(b) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><div class="bt-goed"><i></i>' + kop + '</div><p class="bt-zacht">' + sub + "</p>" + knop("Volgende", "Enter", "btVerder"));
     document.getElementById("btVerder").onclick = volgende;
     actie = volgende; vink = null;
@@ -261,7 +244,7 @@
     var x = bs(b.id), nu = vandaag();
     if (s.fout.indexOf(b.id) < 0) {
       s.fout.push(b.id); x.f++;
-      if (x.s >= 2) x.s = 1;          // paraat begrip uit de steekproef dat fout gaat: weer een stap terug
+      if (x.s >= 2) x.s = 1;          // paraat begrip dat fout gaat: weer een stap terug
       x.dag = nu; bewaar();
     }
     toon(kaartKop(b, "os") + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" +
@@ -314,9 +297,9 @@
     var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
     var afgemaakt = s.klaar.length === s.totaal;
     var fout = s.fout.map(function (id) { return DATA.begrippen.filter(function (b) { return b.id === id; })[0]; });
-    var titel = afgemaakt ? "Klaar voor vandaag" : "Gestopt";
+    var titel = afgemaakt ? "Klaar" : "Gestopt";
     var door = p === lijst.length ? "Alle begrippen van dit hoofdstuk zijn paraat. Ga verder met de opgaven." :
-      "Ga nu verder met de opgaven" + (fout.length ? ", te beginnen met de opgaven hieronder" : "") + "." + (afgemaakt ? " Morgen kun je weer oefenen." : " De begrippen die je nog niet hebt gedaan, kun je later vandaag nog oefenen.");
+      "Ga nu verder met de opgaven" + (fout.length ? ", te beginnen met de opgaven hieronder" : "") + ". Een begrip is paraat als je het op twee verschillende dagen direct goed hebt.";
     actie = vink = null;
     var ids = s.fout.slice();
     var tal = { klaar: s.klaar.length, direct: s.direct.length, nieuw: s.nieuwParaat.length };
