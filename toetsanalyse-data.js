@@ -5,9 +5,9 @@
 // een titel en een verwijzing naar het bestand van de toetsanalyse.
 // ----------------------------------------------------------------------------
 var KEUZE_DATA = [
-  { niveau: "MAVO", klassen: [
-    { naam: "3 MAVO", items: [] },
-    { naam: "4 MAVO", items: [
+  { niveau: "Mavo", klassen: [
+    { naam: "3 mavo", items: [] },
+    { naam: "4 mavo", items: [
       // Eén toets, twee versies. De versiekeuze is de laatste stap in het menu
       // (zie keuzemenu.js); "herkenning" helpt de leerling kiezen.
       { titel: "SE 1 (H1 + H2)",
@@ -18,13 +18,13 @@ var KEUZE_DATA = [
         ] }
     ] }
   ] },
-  { niveau: "HAVO", klassen: [
-    { naam: "4 HAVO eco", items: [
+  { niveau: "Havo", klassen: [
+    { naam: "4 havo eco", items: [
       { titel: "Proefwerk M2 (H1)", bron: "feedbacktool.html?v=3&toets=4h-pw-m2-h1" }
     ] }
   ] },
-  { niveau: "VWO", klassen: [
-    { naam: "4 VWO beco", items: [] }
+  { niveau: "Vwo", klassen: [
+    { naam: "4 vwo beco", items: [] }
   ] }
 ];
 var KEUZE_LEEG = "Nog geen toetsanalyse. Dit onderdeel volgt binnenkort.";

@@ -10,18 +10,18 @@
 // spel dat ergens anders online staat. De rest gaat vanzelf.
 // ----------------------------------------------------------------------------
 var KEUZE_DATA = [
-  { niveau: "MAVO", klassen: [
-    { naam: "3 MAVO", items: [] },
-    { naam: "4 MAVO", items: [] }
+  { niveau: "Mavo", klassen: [
+    { naam: "3 mavo", items: [] },
+    { naam: "4 mavo", items: [] }
   ] },
-  { niveau: "HAVO", klassen: [
-    { naam: "4 HAVO eco", items: [
+  { niveau: "Havo", klassen: [
+    { naam: "4 havo eco", items: [
       { titel: "EU-spel", bron: "oefenmateriaal/eu-spel/index.html" },
       { titel: "Elasticiteiten sloten", bron: "oefenmateriaal/elasticiteiten-sloten.html" }
     ] }
   ] },
-  { niveau: "VWO", klassen: [
-    { naam: "4 VWO beco", items: [] }
+  { niveau: "Vwo", klassen: [
+    { naam: "4 vwo beco", items: [] }
   ] }
 ];
 var KEUZE_LEEG = "Nog geen oefenmateriaal. Dit vullen we aan zodra er iets klaarstaat.";
