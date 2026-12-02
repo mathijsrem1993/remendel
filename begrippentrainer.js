@@ -431,7 +431,8 @@
         doc.setFontSize(10.5);
         var r = regels(doc, b, B);
         doc.setFont("helvetica", "italic"); doc.setFontSize(9.5);
-        var ex = doc.splitTextToSize((b.weetje ? "Goed om te weten: " + b.weetje + " " : b.kenmerken ? "Goed om te weten: " + b.kenmerken + ". " : "") + "Oefen: " + opgaven(b) + ".", B);
+        var weet = b.weetje || (b.kenmerken ? b.kenmerken + "." : "");
+        var ex = (weet ? doc.splitTextToSize("Goed om te weten: " + weet, B) : []).concat(doc.splitTextToSize("Oefen: " + opgaven(b) + ".", B));
         ruimte(6 + r.length * 4.9 + ex.length * 4.3 + 4);
         doc.setFontSize(10.5); doc.setFont("helvetica", "bold"); doc.text(b.begrip, L, y); y += 5;
         r.forEach(function (regel) {
