@@ -10,17 +10,17 @@
 // Een directe link naar een module: begrippentrainer.html?module=PE-M3
 // ----------------------------------------------------------------------------
 var KEUZE_DATA = [
-  { niveau: "MAVO", klassen: [
-    { naam: "3 MAVO", items: [] },
-    { naam: "4 MAVO", items: [] }
+  { niveau: "Mavo", klassen: [
+    { naam: "3 mavo", items: [] },
+    { naam: "4 mavo", items: [] }
   ] },
-  { niveau: "HAVO", klassen: [
-    { naam: "4 HAVO eco", items: [
+  { niveau: "Havo", klassen: [
+    { naam: "4 havo eco", items: [
       { titel: "Module 3: Markt en overheid", module: "PE-M3" }
     ] }
   ] },
-  { niveau: "VWO", klassen: [
-    { naam: "4 VWO beco", items: [] }
+  { niveau: "Vwo", klassen: [
+    { naam: "4 vwo beco", items: [] }
   ] }
 ];
 var KEUZE_LEEG = "Nog geen begrippentrainer voor deze klas. Die komt eraan.";
