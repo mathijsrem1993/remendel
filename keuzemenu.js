@@ -65,6 +65,7 @@
   // anders in het venster, of blokkeert de browser de toegang, dan gaan we er
   // vanuit dat er niets is ingevuld en vragen we niets.
   function frameHeeftInvoer() {
+    if (!viewerFrame) return false;
     try {
       const w = viewerFrame.contentWindow;
       return !!(w && typeof w.heeftIngevuldePunten === "function" && w.heeftIngevuldePunten());
@@ -72,6 +73,18 @@
   }
 
   function toonItem(item, knop) {
+    // Pagina's die zelf iets tonen in plaats van een iframe (zoals de
+    // begrippentrainer) zetten de functie KEUZE_TOON klaar.
+    if (typeof KEUZE_TOON === "function") {
+      if (actiefItem) actiefItem.classList.remove("actief");
+      knop.classList.add("actief");
+      actiefItem = knop;
+      viewerTitel.textContent = item.titel;
+      viewer.hidden = false;
+      KEUZE_TOON(item);
+      viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     // Nogmaals op dezelfde knop klikken mag de weergave niet herladen: dat zou
     // de ingevulde punten wissen zonder dat er iets verandert.
     if (actiefItem === knop && viewerFrame.getAttribute("src") === item.bron) {
@@ -159,7 +172,8 @@
 
   function sluitItem() {
     viewer.hidden = true;
-    viewerFrame.removeAttribute("src");
+    if (viewerFrame) viewerFrame.removeAttribute("src");
+    if (typeof KEUZE_SLUIT === "function") KEUZE_SLUIT();
     if (actiefItem) { actiefItem.classList.remove("actief"); actiefItem = null; }
   }
 
