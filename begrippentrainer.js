@@ -19,6 +19,13 @@
   var TERUG_NA = 3;       // na overschrijven komt het begrip na zoveel kaarten terug
   var MAX_TERUG = 2;      // zo vaak komt een begrip per sessie hoogstens terug na overschrijven
 
+  // Foutmeldingen gaan naar een Google Formulier. Vul hier de link en de veldnummers in
+  // (zie docs/foutmeldingen.md). Zolang url leeg is, staat "Klopt er iets niet?" niet in beeld.
+  var MELD_FORMULIER = {
+    url: "",                                          // ".../forms/d/e/1FAIpQL.../viewform"
+    velden: { module: "", begrip: "", melding: "" }   // bijv. "entry.123456789"
+  };
+
   var doos = document.getElementById("trainer");
   if (!doos) return;
 
@@ -128,7 +135,7 @@
     doos.innerHTML =
       '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
       '<div class="bt-hfsten">' + rijen + "</div>" +
-      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf</button></div>' +
+      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf</button><button class="bt-link" id="btMeeKnop">Voortgang meenemen</button></div>' +
       '<div class="bt-uitleg" id="btUitleg" hidden>' +
       "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna de stukken aan die je echt had.</p>" +
       "<p><b>Soms moet je typen.</b> Bij een typvraag kijkt de trainer zelf welke stukken in jouw antwoord staan.</p>" +
@@ -136,10 +143,13 @@
       "<p><b>Geleerd.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna komt het belangrijkste: het begrip gebruiken in de opgaven.</p>" +
       "<p><b>Pdf.</b> Hierin staan alle begrippen die je al hebt geoefend maar nog niet hebt geleerd, met de opgaven erbij.</p>" +
       "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: stukken aanvinken. Enter: verder.</p>" +
-      '<p>Je voortgang wordt alleen op dit apparaat bewaard. <button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
+      "<p><b>Ander apparaat?</b> Je voortgang staat alleen in deze browser. Met Voortgang meenemen krijg je een code. Bewaar die (bijvoorbeeld in je mail of OneDrive) en zet hem terug op een andere computer.</p>" +
+      "<p><b>Klopt er iets niet?</b> Staat er een fout in een definitie, of keurt de trainer een goed antwoord af? Klik dan bij dat begrip op Klopt er iets niet?</p>" +
+      '<p><button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
     document.getElementById("btUitlegKnop").onclick = function () { var u = document.getElementById("btUitleg"); u.hidden = !u.hidden; };
     document.getElementById("btPdfKnop").onclick = function () { pdfDialoog(null); };
+    document.getElementById("btMeeKnop").onclick = meenemenDialoog;
     document.getElementById("btWisKnop").onclick = function () {
       dialoog("<h3>Voortgang wissen?</h3><p>Al je voortgang voor " + esc(moduleNr()) + " wordt gewist. Dit kun je niet terugdraaien.</p>",
         [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam }; bewaar(); overzicht(); }]]);
@@ -206,7 +216,9 @@
 
   function weetje(b) {
     var t = b.weetje || b.kenmerken;
-    return t ? '<details class="bt-weet"><summary>Goed om te weten</summary><p>' + esc(t) + "</p></details>" : "";
+    var meld = MELD_FORMULIER.url ? '<button class="bt-link bt-meld" data-meld="' + esc(b.id) + '">Klopt er iets niet?</button>' : "";
+    if (!t && !meld) return "";
+    return '<div class="bt-onder">' + (t ? '<details class="bt-weet"><summary>Goed om te weten</summary><p>' + esc(t) + "</p></details>" : "<span></span>") + meld + "</div>";
   }
 
   function check(b, getypt) {
@@ -230,6 +242,7 @@
     };
     document.getElementById("btVerder").onclick = verder;
     actie = verder;
+    koppelMeld(b, getypt);
     vink = auto ? null : function (i) { var el = doos.querySelector('.bt-el[data-i="' + i + '"]'); if (el) el.click(); };
   }
 
@@ -353,6 +366,91 @@
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* ---------------- foutmelding ---------------- */
+  function koppelMeld(b, getypt) {
+    var k = doos.querySelector("[data-meld]"); if (!k) return;
+    k.onclick = function () {
+      dialoog("<h3>Klopt er iets niet?</h3><p>Bij <b>" + esc(b.begrip) + "</b>. Schrijf kort wat er niet klopt. Daarna opent een formulier: klik daar op Verzenden.</p>" +
+        '<textarea class="bt-invoer" id="btMeldTekst" placeholder="Bijvoorbeeld: mijn antwoord was goed, maar de trainer keurde het af."></textarea>' +
+        '<div class="bt-melding" id="btMeldFout"></div>',
+        [["Annuleren", "bt-licht", null], ["Naar het formulier", "", function () {
+          var t = document.getElementById("btMeldTekst").value.trim();
+          if (!t) { document.getElementById("btMeldFout").textContent = "Schrijf eerst wat er niet klopt."; return false; }
+          if (getypt) t += "\n\nMijn antwoord: " + getypt;
+          var v = MELD_FORMULIER.velden, q = ["usp=pp_url"];
+          [[v.module, MODULE], [v.begrip, b.begrip], [v.melding, t]].forEach(function (x) { if (x[0]) q.push(encodeURIComponent(x[0]) + "=" + encodeURIComponent(x[1])); });
+          window.open(MELD_FORMULIER.url + (MELD_FORMULIER.url.indexOf("?") < 0 ? "?" : "&") + q.join("&"), "_blank", "noopener");
+        }]]);
+      setTimeout(function () { var e = document.getElementById("btMeldTekst"); if (e) e.focus(); }, 30);
+    };
+  }
+
+  /* ---------------- voortgang meenemen ---------------- */
+  // De code bevat per begrip [s, goedDag, dag, f]. Bij terugzetten wint per begrip de verste stand,
+  // zodat oefenen op twee apparaten elkaar niet uitwist.
+  function maakCode() {
+    var b = {};
+    Object.keys(st.b).forEach(function (id) { var x = st.b[id]; if (x.dag || x.s) b[id] = [x.s || 0, x.goedDag || "", x.dag || "", x.f || 0]; });
+    return "RM1." + btoa(unescape(encodeURIComponent(JSON.stringify({ m: MODULE, b: b })))).replace(/=+$/, "");
+  }
+  function leesCode(tekst) {
+    var m = String(tekst).replace(/\s+/g, "").match(/RM1\.([A-Za-z0-9+\/]+)/);
+    if (!m) return null;
+    var b64 = m[1]; while (b64.length % 4) b64 += "=";
+    try { var d = JSON.parse(decodeURIComponent(escape(atob(b64)))); return d && d.b ? d : null; } catch (e) { return null; }
+  }
+  function voegSamen(d) {
+    var n = 0;
+    Object.keys(d.b).forEach(function (id) {
+      var v = d.b[id], nieuw = { s: v[0], goedDag: v[1], dag: v[2], f: v[3] }, oud = st.b[id];
+      if (!oud || nieuw.s > oud.s || (nieuw.s === oud.s && (nieuw.dag || "") > (oud.dag || ""))) {
+        if (oud) nieuw.f = Math.max(nieuw.f, oud.f || 0);
+        st.b[id] = nieuw; n++;
+      } else if (nieuw.f > (oud.f || 0)) oud.f = nieuw.f;
+    });
+    bewaar(); return n;
+  }
+  function meenemenDialoog() {
+    var code = maakCode();
+    dialoog("<h3>Voortgang meenemen</h3>" +
+      "<p><b>Bewaren.</b> Kopieer deze code en zet hem in je mail, OneDrive of notities.</p>" +
+      '<textarea class="bt-invoer bt-code" id="btCode" readonly>' + esc(code) + "</textarea>" +
+      '<div class="bt-rij"><button class="rm-cta bt-licht" id="btKopieer">Kopieer code</button><button class="rm-cta bt-licht" id="btBestand">Download als bestand</button></div>' +
+      '<p class="bt-tweede"><b>Terugzetten.</b> Plak hier een code die je eerder hebt bewaard, of kies het bestand.</p>' +
+      '<textarea class="bt-invoer bt-code" id="btPlak" placeholder="Plak je code hier"></textarea>' +
+      '<div class="bt-rij"><label class="rm-cta bt-licht bt-kies">Kies bestand<input type="file" id="btKiesBestand" accept=".txt,text/plain" hidden></label></div>' +
+      '<div class="bt-melding" id="btMeeMelding"></div>',
+      [["Sluiten", "bt-licht", null], ["Zet terug", "", function () {
+        var tekst = document.getElementById("btPlak").value, m = document.getElementById("btMeeMelding");
+        var d = leesCode(tekst);
+        if (!d) { m.textContent = tekst.trim() ? "Deze code klopt niet. Kopieer hem nog een keer helemaal." : "Plak eerst een code of kies een bestand."; return false; }
+        if (d.m !== MODULE) { m.textContent = "Deze code hoort bij een andere module."; return false; }
+        var n = voegSamen(d);
+        overzicht();
+        setTimeout(function () {
+          dialoog("<h3>Voortgang teruggezet</h3><p>" + (n ? n + (n === 1 ? " begrip is" : " begrippen zijn") + " bijgewerkt." : "Je voortgang hier was al net zo ver.") + "</p>", [["Klaar", "", null]]);
+        }, 0);
+      }]]);
+    var c = document.getElementById("btCode");
+    c.onclick = function () { c.select(); };
+    document.getElementById("btKopieer").onclick = function () {
+      var knop = document.getElementById("btKopieer"), klaar = function () { knop.textContent = "Gekopieerd"; };
+      c.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(klaar, function () { document.execCommand("copy"); klaar(); });
+      else { document.execCommand("copy"); klaar(); }
+    };
+    document.getElementById("btBestand").onclick = function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([code], { type: "text/plain" }));
+      a.download = "begrippentrainer-" + MODULE.toLowerCase() + "-voortgang.txt";
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    document.getElementById("btKiesBestand").onchange = function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var lz = new FileReader(); lz.onload = function () { document.getElementById("btPlak").value = lz.result; }; lz.readAsText(f);
+    };
+  }
+
   /* ---------------- dialoog ---------------- */
   function dialoog(html, knoppen) {
     var oud = document.getElementById("btDialoog"); if (oud) oud.remove();

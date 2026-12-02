@@ -821,7 +821,9 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-invoer:focus { border-color: var(--inkt); background: #fff; }
 .bt-def { background: var(--mist); border-radius: 16px; padding: 13px 16px; font-size: 16px; line-height: 1.55; color: var(--inkt); margin: 10px 0 14px; }
 .bt-def mark { background: #F6E6D2; color: inherit; border-radius: 4px; padding: 0 3px; }
-.bt-weet { margin: -4px 0 14px; font-size: 15px; color: var(--tekst); }
+.bt-onder { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: -4px 0 14px; }
+.bt-weet { font-size: 15px; color: var(--tekst); }
+.bt-meld { font-size: 13.5px; white-space: nowrap; }
 .bt-weet summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
 .bt-weet summary:hover { color: var(--inkt); }
 .bt-weet p { margin: 6px 0 0; line-height: 1.55; }
@@ -862,6 +864,11 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-dialoog p { font-size: 14.5px; line-height: 1.55; color: var(--tekst); margin: 0 0 8px; }
 .bt-label { display: block; font-size: 13px; color: var(--tekst); margin-top: 10px; }
 .bt-dialoog .bt-invoer { margin: 6px 0 8px; }
+.bt-dialoog { max-height: calc(100vh - 36px); overflow-y: auto; }
+.bt-dialoog textarea.bt-invoer { min-height: 80px; }
+.bt-dialoog .bt-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; min-height: 64px; height: 64px; word-break: break-all; }
+.bt-tweede { margin-top: 18px !important; }
+.bt-kies { cursor: pointer; }
 
 /* Homepage met drie tegels */
 .rm-tiles.drie { max-width: 1200px; gap: 22px; }
