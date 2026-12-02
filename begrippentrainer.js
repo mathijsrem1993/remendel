@@ -57,7 +57,10 @@
     var tt = " " + t + " ";
     if (heel) return tt.indexOf(" " + a + " ") >= 0;
     if (tt.indexOf(" " + a) >= 0) return true;
-    var woorden = t.split(" "), delen = a.split(" ");
+    // Lidwoorden en kleine woordjes in een zinsdeel mogen ontbreken ("niet in kostprijs").
+    var klein = ["de", "het", "een", "van", "die", "dat"];
+    var woorden = t.split(" "), delen = a.split(" ").filter(function (w, i, l) { return l.length === 1 || klein.indexOf(w) < 0; });
+    if (!delen.length) return false;
     for (var i = 0; i < woorden.length; i++) {
       if (!lijkt(woorden[i], delen[0])) continue;
       var pos = i, ok = true;
@@ -118,7 +121,7 @@
   }
 
   function overzicht() {
-    s = null; actie = vink = null;
+    s = null; actie = vink = null; sluitKnop(true);
     var alle = DATA.begrippen.filter(actief);
     var paraat = alle.filter(function (b) { return bs(b.id).s >= 2; }).length;
     var rijen = DATA.hoofdstukken.map(function (h) {
@@ -174,7 +177,10 @@
     return '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">Stoppen</button><div class="bt-balk"><b style="width:' +
       Math.round(s.klaar.length / s.totaal * 100) + '%"></b></div><span class="bt-zacht">' + s.klaar.length + " / " + s.totaal + "</span></div>";
   }
+  // Tijdens een sessie verdwijnt de knop Sluiten van de weergave, zodat het niet lijkt alsof je de oefening kunt wegklikken.
+  function sluitKnop(zichtbaar) { var k = document.getElementById("oefViewerSluit"); if (k) k.hidden = !zichtbaar; }
   function toon(html, klasse) {
+    sluitKnop(false);
     doos.innerHTML = balk() + '<div class="bt-kaart ' + (klasse || "") + '">' + html + "</div>";
     document.getElementById("btStop").onclick = einde;
   }
@@ -300,7 +306,7 @@
     var titel = afgemaakt ? "Klaar" : "Gestopt";
     var door = p === lijst.length ? "Alle begrippen van dit hoofdstuk zijn paraat. Ga verder met de opgaven." :
       "Ga nu verder met de opgaven" + (fout.length ? ", te beginnen met de opgaven hieronder" : "") + ". Een begrip is paraat als je het op twee verschillende dagen direct goed hebt.";
-    actie = vink = null;
+    actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
     var tal = { klaar: s.klaar.length, direct: s.direct.length, nieuw: s.nieuwParaat.length };
     s = null;

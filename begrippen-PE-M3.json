@@ -96,7 +96,7 @@
    "kenmerken": "",
    "elementen": [
     {"tekst": "kenmerkende omstandigheden", "gat": true, "goed": ["omstandighed", "kenmerk", "situatie", "eigenschap"], "fout": []},
-    {"tekst": "vragers en aanbieders", "gat": false, "goed": ["vrager", "aanbieder", "consument", "vraag", "aanbod"], "fout": []},
+    {"tekst": "vragers en aanbieders", "gat": false, "goed": ["vrager", "aanbieder", "consument", "vraag", "aanbod", "koper", "verkoper", "bedrijv", "producent"], "fout": []},
     {"tekst": "tot een prijs komen", "gat": true, "goed": ["prijs"], "fout": []}
    ],
    "lokkers": ["het aantal producten dat verkocht wordt", "de regels die de overheid stelt", "de plaats waar vraag en aanbod samenkomen"],
@@ -190,7 +190,7 @@
    "kenmerken": "Volkomen concurrentie; MO = p",
    "elementen": [
     {"tekst": "geen invloed heeft op de prijs", "gat": true, "goed": ["geen invloed", "niet beinvloed", "niet bepal", "niet zelf", "kan de prijs niet", "prijs niet", "prijsnemer", "geen macht", "geen marktmacht"], "fout": []},
-    {"tekst": "alleen zijn productieomvang kan aanpassen", "gat": true, "goed": ["productie", "hoeveelheid", "omvang", "aanbod", "aantal"], "fout": ["prijs aanpas"]}
+    {"tekst": "alleen zijn productieomvang kan aanpassen", "gat": true, "goed": ["productie", "hoeveelheid", "omvang", "aanbod", "aantal", "hoeveel", "produceert", "produceren"], "fout": ["prijs aanpas"]}
    ],
    "lokkers": ["zelf de prijs kan bepalen", "marktmacht heeft", "alleen de prijs kan aanpassen"],
    "opgaven": {"oefenboekje": ["9", "11"], "boek": ["H1 §2 opg. 2", "H2 §2 opg. 5"]}
@@ -429,7 +429,7 @@
    "definitie": "Vaststellen van maximum- en minimumprijzen door de overheid.",
    "kenmerken": "",
    "elementen": [
-    {"tekst": "maximum- en minimumprijzen", "gat": true, "goed": ["maximum", "minimum", "max", "min", "prijzen$", "grens", "grenzen", "hoogste prijs", "laagste prijs", "maximale", "minimale"], "fout": ["afspra"]},
+    {"tekst": "maximum- en minimumprijzen", "gat": true, "goed": ["maximum", "minimum", "max", "min", "grens", "grenzen", "hoogste prijs", "laagste prijs", "maximale", "minimale"], "fout": ["afspra"]},
     {"tekst": "door de overheid", "gat": true, "goed": ["overheid", "staat", "regering", "gemeente"], "fout": ["acm", "aanbieder"]}
    ],
    "lokkers": ["door de ACM", "prijsafspraken tussen aanbieders", "door vraag en aanbod"],
