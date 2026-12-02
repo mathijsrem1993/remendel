@@ -17,6 +17,7 @@
 
   var TYPKANS = 0.2;      // deel van de begrippen dat een typvraag is
   var TERUG_NA = 3;       // na overschrijven komt het begrip na zoveel kaarten terug
+  var MAX_TERUG = 2;      // zo vaak komt een begrip per sessie hoogstens terug na overschrijven
 
   var doos = document.getElementById("trainer");
   if (!doos) return;
@@ -159,10 +160,14 @@
   function startSessie(h) {
     var lijst = schud(inHoofdstuk(h).map(function (b) { return b.id; }));
     if (!lijst.length) return overzicht();
-    var typen = {};
-    lijst.forEach(function (id) { if (Math.random() < TYPKANS) typen[id] = true; });
+    // Typvraag: altijd als het begrip vandaag paraat kan worden (al één dag goed), anders ongeveer 1 op de 5.
+    var typen = {}, nu = vandaag();
+    lijst.forEach(function (id) {
+      var x = bs(id);
+      if ((x.s === 1 && x.goedDag !== nu) || Math.random() < TYPKANS) typen[id] = true;
+    });
     if (lijst.length >= 3 && !Object.keys(typen).length) typen[lijst[1 + Math.floor(Math.random() * (lijst.length - 1))]] = true;
-    s = { h: h, totaal: lijst.length, rij: lijst, typen: typen, klaar: [], direct: [], fout: [], nieuwParaat: [], steek: [] };
+    s = { h: h, totaal: lijst.length, rij: lijst, typen: typen, klaar: [], direct: [], fout: [], nieuwParaat: [], terug: {}, mee: [] };
     volgende();
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -170,12 +175,17 @@
   function kaartKop(b, soort) {
     var x = bs(b.id);
     var links = soort === "typ" ? '<span class="bt-typ">Typvraag</span>' : soort === "os" ? '<span class="bt-typ">Overschrijven</span>' :
-      s.fout.indexOf(b.id) >= 0 ? "Nog een keer" : "Hoofdstuk " + b.hoofdstuk;
-    return '<div class="bt-kaartkop"><span>' + links + '</span><span class="bt-stipjes" title="Twee sessies goed = paraat"><i class="' + (x.s > 0 ? "vol" : "") + '"></i><i class="' + (x.s > 1 ? "vol" : "") + '"></i></span></div>';
+      soort === "terug" ? "Nog een keer" : "Hoofdstuk " + b.hoofdstuk;
+    var n = Math.min(x.s, 2);
+    return '<div class="bt-kaartkop"><span>' + links + '</span><span class="bt-stipjes"><i class="' + (n > 0 ? "vol" : "") + '"></i><i class="' + (n > 1 ? "vol" : "") + '"></i>' +
+      (n >= 2 ? "paraat" : n + " van 2 dagen goed") + "</span></div>";
   }
   function balk() {
+    // herhalingen die nog komen tellen zichtbaar mee, zodat de balk niet lijkt stil te staan
+    var nogTerug = s.rij.filter(function (id) { return s.fout.indexOf(id) >= 0; }).length;
     return '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">Stoppen</button><div class="bt-balk"><b style="width:' +
-      Math.round(s.klaar.length / s.totaal * 100) + '%"></b></div><span class="bt-zacht">' + s.klaar.length + " / " + s.totaal + "</span></div>";
+      Math.round(s.klaar.length / s.totaal * 100) + '%"></b></div><span class="bt-zacht">' + s.klaar.length + " / " + s.totaal +
+      (nogTerug ? " · nog " + nogTerug + (nogTerug === 1 ? " herhaling" : " herhalingen") : "") + "</span></div>";
   }
   // Tijdens een sessie verdwijnt de knop Sluiten van de weergave, zodat het niet lijkt alsof je de oefening kunt wegklikken.
   function sluitKnop(zichtbaar) { var k = document.getElementById("oefViewerSluit"); if (k) k.hidden = !zichtbaar; }
@@ -191,7 +201,9 @@
     var b = DATA.begrippen.filter(function (x) { return x.id === s.rij[0]; })[0];
     var typ = s.typen[b.id] && s.fout.indexOf(b.id) < 0;
     if (typ) {
-      toon(kaartKop(b, "typ") + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Typ de definitie in je eigen woorden.</p>' +
+      var x0 = bs(b.id), kanParaat = x0.s === 1 && x0.goedDag !== vandaag();
+      toon(kaartKop(b, "typ") + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Typ de definitie in je eigen woorden. ' +
+        (kanParaat ? "Heb je hem goed, dan is dit begrip paraat." : "Af en toe moet je typen: zo check je of je het echt weet.") + "</p>" +
         '<textarea class="bt-invoer" id="btTyp" spellcheck="false" autocomplete="off"></textarea>' + knop("Controleer", "Enter", "btVerder"));
       var t = document.getElementById("btTyp");
       geenPlakken(t); t.focus();
@@ -199,7 +211,7 @@
       document.getElementById("btVerder").onclick = function () { if (!t.value.trim()) return t.focus(); check(b, t.value.trim()); };
       actie = null; vink = null;
     } else {
-      toon(kaartKop(b) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Zeg de definitie in je hoofd of hardop.</p>' + knop("Toon definitie", "spatie", "btVerder"));
+      toon(kaartKop(b, s.fout.indexOf(b.id) >= 0 ? "terug" : null) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Zeg de definitie in je hoofd of hardop.</p>' + knop("Toon definitie", "spatie", "btVerder"));
       document.getElementById("btVerder").onclick = function () { check(b, null); };
       actie = function () { check(b, null); }; vink = null;
     }
@@ -210,7 +222,7 @@
     var aan = b.elementen.map(function (e) { return auto ? heeftElement(getypt, e) : false; });
     toon(kaartKop(b, auto ? "typ" : null) + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" +
       '<div class="bt-def">' + esc(b.definitie) + (b.kenmerken ? '<div class="bt-kenm">' + esc(b.kenmerken) + "</div>" : "") + "</div>" +
-      '<p class="bt-vraag">' + (auto ? "Dit herkende de trainer in jouw antwoord:" : "Wat had jij? Vink alleen aan wat je echt had.") + "</p>" +
+      '<p class="bt-vraag">' + (auto ? "Dit herkende de trainer in jouw antwoord:" : "Wat had jij? Vink alleen aan wat je echt had. Tip: je kunt ook de cijfertoetsen gebruiken.") + "</p>" +
       '<div class="bt-lijst">' + b.elementen.map(function (e, i) {
         return '<button class="bt-el' + (aan[i] ? " aan" : "") + (auto && !aan[i] ? " mist" : "") + '" data-i="' + i + '"' + (auto ? " disabled" : "") + '><span class="bt-vk"></span><span>' +
           esc(label(e)) + '</span><span class="bt-nr">' + (auto ? (aan[i] ? "" : "mist") : i + 1) + "</span></button>";
@@ -272,8 +284,13 @@
         t.value = ""; var v = document.getElementById("btVoorbeeld"); v.innerHTML = defMet(b, mist); v.hidden = false; document.getElementById("btWeg").hidden = true; t.focus();
         return;
       }
-      s.rij.shift(); s.rij.splice(Math.min(TERUG_NA, s.rij.length), 0, b.id);
-      toon(kaartKop(b) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><div class="bt-goed"><i></i>Goed overgeschreven</div><p class="bt-zacht">Straks komt hij nog een keer langs.</p>' + knop("Volgende", "Enter", "btVerder"));
+      s.rij.shift();
+      s.terug[b.id] = (s.terug[b.id] || 0) + 1;
+      var nogEens = s.terug[b.id] <= MAX_TERUG;
+      if (nogEens) s.rij.splice(Math.min(TERUG_NA, s.rij.length), 0, b.id);
+      else { s.klaar.push(b.id); s.mee.push(b.id); }
+      toon(kaartKop(b, "os") + '<div class="bt-begrip">' + esc(b.begrip) + '</div><div class="bt-goed"><i></i>Goed overgeschreven</div><p class="bt-zacht">' +
+        (nogEens ? "Straks komt hij nog een keer langs." : "Dit begrip is lastig. Je vindt het straks bij de opgaven en in de pdf, zodat je er gericht mee kunt oefenen.") + "</p>" + knop("Volgende", "Enter", "btVerder"));
       document.getElementById("btVerder").onclick = volgende; actie = volgende;
     };
     actie = null; vink = null;
