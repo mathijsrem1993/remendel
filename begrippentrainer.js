@@ -416,7 +416,7 @@
       var half = lijst.filter(function (b) { return bs(b.id).s === 1; }).length;
       if (half) zin += " " + half + (half === 1 ? " begrip is" : " begrippen zijn") + " bijna geleerd: heb je ze op een andere dag weer direct goed, dan heb je ze geleerd.";
     }
-    var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.") + " Onderstreep in je antwoord de begrippen die je gebruikt.";
+    var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.");
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
     s = null;
