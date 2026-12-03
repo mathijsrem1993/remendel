@@ -695,7 +695,6 @@
     var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
     var afgemaakt = s.klaar.length === s.totaal;
     var fout = s.fout.map(function (id) { return DATA.begrippen.filter(function (b) { return b.id === id; })[0]; });
-    var opg = sessieOpgaven(fout.length ? fout : lijst);
     var zin = afgemaakt ? s.direct.length + " van de " + s.totaal + " had je direct goed." :
       "Je hebt " + s.klaar.length + " van de " + s.totaal + " begrippen geoefend. " + s.direct.length + " had je direct goed.";
     if (p === lijst.length) zin += " Je hebt alle begrippen van deze " + woord() + " geleerd.";
@@ -704,17 +703,18 @@
       if (half) zin += " " + half + (half === 1 ? " begrip is bijna geleerd. Heb je het op een andere dag weer goed, dan is het geleerd." :
         " begrippen zijn bijna geleerd. Heb je ze op een andere dag weer goed, dan zijn ze geleerd.");
     }
-    var door = (opg ? "Oefen de begrippen nu in " + opg + "." : "Oefen de begrippen nu in de opgaven.");
+    var door = "<b>Nu ga je de begrippen toepassen.</b> Open de lijst met opgaven bij de begrippen. Kies bij de begrippen die je net hebt geoefend één of twee opgaven en maak die. Begin bij de begrippen die je nog niet goed kende." +
+      '<button class="rm-cta bt-licht bt-door-knop" id="btOpgEind">Open de lijst met opgaven</button>';
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
     s = null;
     doos.innerHTML = '<div class="bt-kaart bt-eind"><h3>' + (afgemaakt ? "Klaar" : "Gestopt") + '</h3><p class="bt-zacht">' + zin + "</p>" +
       '<div class="bt-door">' + door + "</div>" +
       (fout.length ? '<div class="bt-kopje">Nog even oefenen</div><ul class="bt-opg">' + fout.map(function (b) {
-        var o = eersteOpgave(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o.charAt(0).toUpperCase() + o.slice(1)) + "</span></li>"; }).join("") + "</ul>" : "") +
+        return "<li><span>" + esc(b.begrip) + "</span></li>"; }).join("") + "</ul>" : "") +
       (online() ? '<p class="bt-nummer" id="btEindNr">' + (nieuwNr ? "Je krijgt zo een nummer…" : "Je voortgang is bewaard onder nummer <b>" + esc(st.nummer) + "</b>.") + "</p>" : "") +
       '<button class="rm-cta bt-breed" id="btTerug">Klaar</button>' +
-      '<div class="bt-links midden"><button class="bt-link" id="btOpgEind">Opgaven bij de begrippen</button>' +
+      '<div class="bt-links midden">' +
       (fout.length ? '<button class="bt-link" id="btPdfFout">Opslaan</button>' : "") + "</div></div>";
     document.getElementById("btTerug").onclick = overzicht;
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
