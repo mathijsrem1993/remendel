@@ -386,8 +386,8 @@
 
   // Klein uitlegwolkje onder "geleerd" of "bijna"
   var WOORDEN = {
-    geleerd: "Geleerd: je had dit begrip op twee verschillende dagen direct goed.",
-    bijna: "Bijna: je had dit begrip één dag direct goed. Heb je het op een andere dag weer direct goed, dan is het geleerd."
+    geleerd: "Een begrip is geleerd als je het op twee verschillende dagen direct goed had.",
+    bijna: "Een begrip is bijna geleerd als je het één dag direct goed had. Heb je het op een andere dag weer direct goed, dan is het geleerd."
   };
   function woordUitleg(k) {
     var oud = document.querySelector(".bt-wolk"), zelfde = oud && oud.dataset.voor === k.dataset.uitleg + k.closest(".bt-hfst").querySelector("[data-h]").dataset.h;
