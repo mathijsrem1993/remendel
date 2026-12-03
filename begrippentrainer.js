@@ -190,7 +190,8 @@
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
         '<div class="bt-balk dun"><b style="width:' + (p / lijst.length * 100) + '%"></b><i style="width:' + (half / lijst.length * 100) + '%"></i></div>' +
         '<div class="bt-zacht klein">' + p + " van " + lijst.length + ' <button class="bt-woord" data-uitleg="geleerd">geleerd</button>' +
-        (half ? " · " + half + ' <button class="bt-woord" data-uitleg="bijna">bijna</button>' : "") + "</div></div>" + knop + "</div>";
+        (half ? " · " + half + ' <button class="bt-woord" data-uitleg="bijna">bijna</button>' : "") + "</div></div>" + knop + "</div>" +
+        (DATA.tabellen || []).filter(function (t) { return t.na_hoofdstuk === h.nr; }).map(tabelRij).join("");
     }).join("");
     var nogNiets = !DATA.begrippen.some(function (b) { return bs(b.id).dag; });
     var balk = online() && !st.nummer;
@@ -213,6 +214,9 @@
         "<p><b>Andere computer?</b> Klik op Voortgang meenemen. Je krijgt een code die je op een andere computer invult.</p>") +
       '<p class="bt-klein">Sneltoetsen: spatie, 1 t/m 4 en Enter. <button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
+    doos.querySelectorAll("[data-tabel]").forEach(function (k) {
+      k.onclick = function () { tabelOefening(DATA.tabellen.filter(function (t) { return t.id === k.dataset.tabel; })[0]); };
+    });
     doos.querySelectorAll("[data-uitleg]").forEach(function (k) { k.onclick = function (e) { e.stopPropagation(); woordUitleg(k); }; });
     document.getElementById("btUitlegKnop").onclick = function () { var u = document.getElementById("btUitleg"); u.hidden = !u.hidden; };
     document.getElementById("btOpgKnop").onclick = opgavenDialoog;
@@ -227,6 +231,103 @@
       dialoog("<h3>Voortgang wissen?</h3><p>Al je voortgang voor " + esc(moduleNr()) + " wordt gewist. Dit kun je niet terugdraaien.</p>",
         [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam, nummer: st.nummer }; bewaar(); overzicht(); }]]);
     };
+  }
+
+  /* ---------------- sleeptabel (bijv. overzicht marktvormen) ---------------- */
+  // Leerling sleept kenmerken naar de juiste cel. Klikken werkt ook: klik op een kenmerk en dan op een vakje.
+  // Gelijke teksten (bijv. "Homogeen") zijn uitwisselbaar: een kenmerk is goed als de tekst in die cel hoort.
+  function tabelRij(t) {
+    var gedaan = st.tabel && st.tabel[t.id];
+    return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(t.titel) + "</div>" +
+      '<div class="bt-zacht klein">' + (gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : "Sleep de kenmerken naar de juiste marktvorm.") + "</div></div>" +
+      '<button class="rm-cta' + (gedaan ? " bt-licht" : "") + '" data-tabel="' + esc(t.id) + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button></div>';
+  }
+  function tabelOefening(t) {
+    s = null; actie = vink = null; sluitKnop(false);
+    var kaartjes = [];
+    t.rijen.forEach(function (r) { r.cellen.forEach(function (c) { kaartjes.push(c); }); });
+    kaartjes = schud(kaartjes.map(function (c, i) { return { id: i, tekst: c }; }));
+    var gekozen = null;
+    var cel = function (ri, ci) { return '<div class="bt-cel" data-r="' + ri + '" data-c="' + ci + '"></div>'; };
+    doos.innerHTML = '<div class="bt-sleep">' +
+      '<div class="bt-sessiebalk"><button class="bt-link" id="btTabelTerug">Stoppen</button><span class="bt-zacht klein" id="btTabelTeller"></span></div>' +
+      '<h3 class="bt-sleep-titel">' + esc(t.titel) + "</h3>" +
+      '<p class="bt-zacht">' + esc(t.uitleg) + "</p>" +
+      '<div class="bt-tabelwrap"><div class="bt-tabel" style="grid-template-columns: 11em repeat(' + t.kolommen.length + ', minmax(7.5em, 1fr))">' +
+      '<div class="bt-th">Marktvorm</div>' + t.kolommen.map(function (k) { return '<div class="bt-th">' + esc(k) + "</div>"; }).join("") +
+      t.rijen.map(function (r, ri) { return '<div class="bt-rkop">' + esc(r.kop) + "</div>" + r.cellen.map(function (c, ci) { return cel(ri, ci); }).join(""); }).join("") +
+      "</div></div>" +
+      '<div class="bt-bak" id="btBak"></div>' +
+      '<div class="bt-melding" id="btTabelMelding"></div>' +
+      '<button class="rm-cta bt-breed" id="btTabelCheck">Controleer</button></div>';
+    var bak = document.getElementById("btBak");
+    var maak = function (k) {
+      var el = document.createElement("button");
+      el.className = "bt-kaartje"; el.textContent = k.tekst; el.draggable = true; el.dataset.id = k.id;
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", k.id); el.classList.add("sleept"); });
+      el.addEventListener("dragend", function () { el.classList.remove("sleept"); });
+      el.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (el.parentNode !== bak) { terug(el); return; }            // geplaatst kaartje: terug naar de bak
+        if (gekozen === el) { el.classList.remove("gekozen"); gekozen = null; return; }
+        if (gekozen) gekozen.classList.remove("gekozen");
+        gekozen = el; el.classList.add("gekozen");
+      });
+      return el;
+    };
+    var terug = function (el) {
+      var c = el.parentNode; el.classList.remove("fout", "goed", "gekozen"); bak.appendChild(el);
+      if (c && c.classList) c.classList.remove("fout", "goed"); tel();
+    };
+    var zet = function (el, c) {
+      var oud = c.querySelector(".bt-kaartje"); if (oud && oud !== el) terug(oud);
+      var van = el.parentNode; if (van && van.classList && van.classList.contains("bt-cel")) van.classList.remove("fout", "goed");
+      el.classList.remove("gekozen", "fout", "goed"); c.classList.remove("fout", "goed"); c.appendChild(el); gekozen = null;
+      document.getElementById("btTabelMelding").textContent = ""; tel();
+    };
+    var tel = function () {
+      var n = doos.querySelectorAll(".bt-cel .bt-kaartje").length, tot = doos.querySelectorAll(".bt-cel").length;
+      document.getElementById("btTabelTeller").textContent = n + " / " + tot + " geplaatst";
+    };
+    kaartjes.forEach(function (k) { bak.appendChild(maak(k)); });
+    doos.querySelectorAll(".bt-cel").forEach(function (c) {
+      c.addEventListener("dragover", function (e) { e.preventDefault(); c.classList.add("over"); });
+      c.addEventListener("dragleave", function () { c.classList.remove("over"); });
+      c.addEventListener("drop", function (e) {
+        e.preventDefault(); c.classList.remove("over");
+        var el = doos.querySelector('.bt-kaartje[data-id="' + e.dataTransfer.getData("text/plain") + '"]'); if (el) zet(el, c);
+      });
+      c.addEventListener("click", function () { if (gekozen) zet(gekozen, c); });
+    });
+    bak.addEventListener("dragover", function (e) { e.preventDefault(); });
+    bak.addEventListener("drop", function (e) {
+      e.preventDefault(); var el = doos.querySelector('.bt-kaartje[data-id="' + e.dataTransfer.getData("text/plain") + '"]'); if (el) terug(el);
+    });
+    tel();
+    document.getElementById("btTabelTerug").onclick = overzicht;
+    document.getElementById("btTabelCheck").onclick = function () {
+      var cellen = doos.querySelectorAll(".bt-cel"), goed = 0, leeg = 0, fout = 0;
+      cellen.forEach(function (c) {
+        var k = c.querySelector(".bt-kaartje"); c.classList.remove("fout", "goed");
+        if (!k) { leeg++; return; }
+        var ok = k.textContent === t.rijen[+c.dataset.r].cellen[+c.dataset.c];
+        c.classList.add(ok ? "goed" : "fout"); k.classList.toggle("fout", !ok); if (ok) goed++; else fout++;
+      });
+      var m = document.getElementById("btTabelMelding");
+      if (goed === cellen.length) {
+        st.tabel = st.tabel || {}; st.tabel[t.id] = true; bewaar();
+        m.textContent = "";
+        var knop = document.getElementById("btTabelCheck");
+        knop.textContent = "Helemaal goed! Terug naar het overzicht"; knop.onclick = overzicht;
+        doos.querySelectorAll(".bt-kaartje").forEach(function (k) { k.draggable = false; k.disabled = true; });
+        bak.style.display = "none";
+        return;
+      }
+      m.textContent = goed + " van de " + cellen.length + " goed." +
+        (fout ? " De rode vakjes kloppen nog niet: klik erop om het kenmerk terug te zetten." : "") +
+        (leeg ? " Er " + (leeg === 1 ? "is nog 1 vakje" : "zijn nog " + leeg + " vakjes") + " leeg." : "");
+    };
+    doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // Klein uitlegwolkje onder "geleerd" of "bijna"

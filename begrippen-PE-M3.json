@@ -141,7 +141,7 @@
    ],
    "weetje": "Denk aan hoge investeringen of kennis die je nodig hebt. In het boek heet dit een toetredingsbarrière.",
    "lokkers": ["om de markt te verlaten", "voor consumenten om iets te kopen", "de hoogte van de prijs"],
-   "opgaven": {"oefenboekje": [], "boek": ["H1 §1 opg. 2", "H1 §1 opg. 4", "H2 §2 opg. 5"]}
+   "opgaven": {"oefenboekje": ["15", "19"], "boek": ["H1 §1 opg. 2", "H1 §1 opg. 4", "H2 §2 opg. 5"]}
   },
   {
    "id": "volkomen-concurrentie",
@@ -629,7 +629,7 @@
    "weetje": "Dit ontstaat bij een maximumprijs onder de evenwichtsprijs.",
    "lokkers": ["aangeboden hoeveelheid is groter", "dan de gevraagde hoeveelheid", "bij een bindende minimumprijs"],
    "volgorde": true,
-   "opgaven": {"oefenboekje": [], "boek": []}
+   "opgaven": {"oefenboekje": ["6"], "boek": []}
   },
   {
    "id": "aanbodoverschot",
@@ -644,7 +644,7 @@
    "weetje": "Dit ontstaat bij een minimumprijs boven de evenwichtsprijs.",
    "lokkers": ["gevraagde hoeveelheid is groter", "dan de aangeboden hoeveelheid", "bij een bindende maximumprijs"],
    "volgorde": true,
-   "opgaven": {"oefenboekje": ["23"], "boek": ["H3 §4 opg. 1"]}
+   "opgaven": {"oefenboekje": ["6", "23"], "boek": ["H3 §4 opg. 1"]}
   },
   {
    "id": "economische-machtspositie",
@@ -674,6 +674,73 @@
    "weetje": "Voorbeelden zijn de ACM en de AFM.",
    "lokkers": ["die wetten maakt", "die bedrijven subsidie geeft", "een bedrijf dat de markt bewaakt"],
    "opgaven": {"oefenboekje": [], "boek": ["H3 §2 opg. 1", "H3 §2 opg. 10"]}
+  }
+ ],
+ "tabellen": [
+  {
+   "id": "marktvormen",
+   "na_hoofdstuk": 1,
+   "titel": "Overzicht marktvormen",
+   "uitleg": "Sleep elk kenmerk naar de juiste marktvorm. Je kunt ook op een kenmerk klikken en daarna op een vakje.",
+   "kolommen": [
+    "Aantal aanbieders",
+    "Homogeen of heterogeen",
+    "Toetreding",
+    "Concurrentie-intensiteit",
+    "Voorbeeldmarkt"
+   ],
+   "rijen": [
+    {
+     "kop": "Volkomen concurrentie",
+     "cellen": [
+      "Zeer veel",
+      "Homogeen",
+      "Gemakkelijk",
+      "Zeer hoog; aanbieders zijn hoeveelheids\u00adaanpassers",
+      "Olie, graan en aandelen"
+     ]
+    },
+    {
+     "kop": "Monopolistische concurrentie",
+     "cellen": [
+      "Veel",
+      "Heterogeen",
+      "(Redelijk) makkelijk",
+      "Hoog",
+      "Restaurants of hotels"
+     ]
+    },
+    {
+     "kop": "Oligopolie",
+     "cellen": [
+      "Aantal grote aanbieders",
+      "Heterogeen of homogeen",
+      "Moeilijk",
+      "Laag",
+      "Luxe auto's of groene energie"
+     ]
+    },
+    {
+     "kop": "Duopolie",
+     "cellen": [
+      "Twee aanbieders",
+      "Homogeen",
+      "Moeilijk",
+      "Gemiddeld",
+      "Vliegtuigen of besturingssystemen voor smartphones"
+     ]
+    },
+    {
+     "kop": "Monopolie",
+     "cellen": [
+      "Eén",
+      "Homogeen, één product",
+      "(Bijna) onmogelijk",
+      "Afwezig",
+      "Nieuwe techniek of medicijnen"
+     ]
+    }
+   ]
   }
  ]
 }
