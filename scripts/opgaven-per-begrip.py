@@ -5,7 +5,7 @@ Gebruik:
   python scripts/opgaven-per-begrip.py begrippen-PIN-H5-H6.json index-PIN.json
 
 Het script schrijft opgaven-<MODULE>.json naast het begrippenbestand, met per begrip een regel als
-  "hoeveelheidsaanpasser": {"begrip": "...", "vast": false, "opgaven": [{"ref": "Oefenboekje 9g", "wat": "Uitleggen ..."}]}
+  "hoeveelheidsaanpasser": {"begrip": "...", "vast": false, "opgaven": [{"ref": "Oefenboekje 9g", "blz": 11, "wat": "Uitleggen ..."}]}
 Dat bestand mag je met de hand aanpassen. Zet dan "vast": true bij dat begrip: het script laat het
 de volgende keer staan. Begrippen zonder opgave krijgen een lege lijst; vul die zelf aan.
 
@@ -155,7 +155,7 @@ def main():
             if k in gezien:
                 continue
             gezien.add(k)
-            gekozen.append({"ref": verwijzing(r), "wat": r.get("omschrijving", "")})
+            gekozen.append({"ref": verwijzing(r), "blz": r.get("blz"), "wat": r.get("omschrijving", "")})
             if len(gekozen) == 3:
                 break
         b["aanbevolen"] = gekozen

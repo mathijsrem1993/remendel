@@ -431,16 +431,24 @@
       doc.setLineWidth(0.2); doc.line(L, y, L + B, y); y += 6;
       lijst.forEach(function (b) {
         var opg = aanb(b), geleerd = bs(b.id).s >= 2;
-        var regelsOpg = opg.length ? opg.map(function (a) { return doc.splitTextToSize(kort(a.ref) + ": " + a.wat, B - 6); }) :
-          [doc.splitTextToSize("Maak de opgaven van " + eenheidNaam(eenheidVan(b)) + " in het boek.", B - 6)];
-        var hoogte = 5.5 + regelsOpg.reduce(function (t, r) { return t + r.length * 4.3 + 0.6; }, 0) + 3;
-        ruimte(hoogte);
+        // "Boek blz. 14, opgave 5a   ·   Oefenboekje blz. 11, opgave 9g"; een verwijzing blijft altijd op één regel
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+        var items = opg.map(function (a) {
+          var nr = a.ref.replace(/^Oefenboekje /, "").replace(/^.* opg\. /, "");
+          return (/^Oefenboekje/.test(a.ref) ? "Oefenboekje" : "Boek") + (a.blz ? " blz. " + a.blz + "," : "") + " opgave " + nr;
+        });
+        var r = [];
+        if (!items.length) r = ["Er is voor dit begrip geen oefenopdracht."];
+        items.forEach(function (it) {
+          var regel = r.length ? r[r.length - 1] + "   ·   " + it : it;
+          if (r.length && doc.getTextWidth(regel) <= B) r[r.length - 1] = regel; else r.push(it);
+        });
+        ruimte(5.5 + r.length * 4.4 + 3);
         doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(0); doc.text(b.begrip, L, y);
         if (geleerd) { var w = doc.getTextWidth(b.begrip); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(110); doc.text("geleerd", L + w + 3, y); }
         y += 5;
-        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(40);
-        regelsOpg.forEach(function (r) { doc.text("•", L + 1, y); doc.text(r, L + 5, y); y += r.length * 4.3 + 0.6; });
-        y += 3;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(opg.length ? 40 : 110);
+        doc.text(r, L, y); y += r.length * 4.4 + 3.5;
       });
       y += 2;
     });
