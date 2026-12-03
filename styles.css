@@ -788,6 +788,9 @@ a { color: inherit; }
 .bt-stap1 { margin: 0 0 16px; }
 .bt-balk { flex: 1; height: 8px; border-radius: 8px; background: var(--mist); overflow: hidden; margin-top: 10px; }
 .bt-balk.dun { height: 5px; margin: 10px 0 6px; max-width: 320px; background: #fff; }
+.bt-balk.dun { display: flex; }
+.bt-balk.dun b, .bt-balk.dun i { border-radius: 0; }
+.bt-balk.dun i { display: block; height: 100%; background: #9DB2CA; transition: width .4s ease; }
 .bt-balk b { display: block; height: 100%; background: var(--inkt); border-radius: 8px; transition: width .4s ease; }
 
 .bt-hfsten { display: flex; flex-direction: column; gap: 12px; }
@@ -867,6 +870,7 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-dialoog { max-height: calc(100vh - 36px); overflow-y: auto; }
 .bt-dialoog textarea.bt-invoer { min-height: 80px; }
 .bt-codeblok { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 24px; letter-spacing: .06em; color: var(--inkt); background: var(--lucht); border-radius: 14px; padding: 14px 10px; text-align: center; margin: 10px 0 4px; user-select: all; }
+.bt-codeblok.bewaard::after { content: "  ✓ bewaard"; font-family: var(--sans, inherit); font-size: 13px; letter-spacing: 0; color: #3d7a52; }
 .bt-codeveld { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .bt-tweede { margin-top: 18px !important; }
 

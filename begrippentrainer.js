@@ -185,10 +185,11 @@
       var lijst = inHoofdstuk(h.nr);
       if (!lijst.length) return "";
       var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
+      var half = lijst.filter(function (b) { return bs(b.id).s === 1; }).length;
       var knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
-        '<div class="bt-balk dun"><b style="width:' + Math.round(p / lijst.length * 100) + '%"></b></div>' +
-        '<div class="bt-zacht klein">' + p + " van " + lijst.length + " geleerd</div></div>" + knop + "</div>";
+        '<div class="bt-balk dun"><b style="width:' + (p / lijst.length * 100) + '%"></b><i style="width:' + (half / lijst.length * 100) + '%"></i></div>' +
+        '<div class="bt-zacht klein">' + p + " van " + lijst.length + " geleerd" + (half ? " · " + half + " bijna" : "") + "</div></div>" + knop + "</div>";
     }).join("");
     doos.innerHTML =
       '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
@@ -411,6 +412,10 @@
     var zin = afgemaakt ? s.direct.length + " van de " + s.totaal + " had je direct goed." :
       "Je hebt " + s.klaar.length + " van de " + s.totaal + " begrippen geoefend. " + s.direct.length + " had je direct goed.";
     if (p === lijst.length) zin += " Je hebt alle begrippen van dit hoofdstuk geleerd.";
+    else {
+      var half = lijst.filter(function (b) { return bs(b.id).s === 1; }).length;
+      if (half) zin += " " + half + (half === 1 ? " begrip is" : " begrippen zijn") + " bijna geleerd: heb je ze op een andere dag weer direct goed, dan heb je ze geleerd.";
+    }
     var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.") + " Onderstreep in je antwoord de begrippen die je gebruikt.";
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
@@ -569,10 +574,20 @@
       var veld = document.getElementById("btPlak");
       veld.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.querySelector('#btDialoog [data-k="1"]').click(); } });
     };
-    if (st.nummer) { toon(st.nummer); stuurStand(); return; }
+    // Na het versturen kijken of de stand echt in de spreadsheet staat
+    var controleer = function () {
+      stuurStand().then(function () { return new Promise(function (ok) { setTimeout(ok, 3500); }); })
+        .then(function () { return haalStand(st.nummer); })
+        .then(function (d) {
+          var m = document.getElementById("btNrMelding"); if (!m) return;
+          m.textContent = d ? "" : "Je voortgang kon nu niet worden opgeslagen. Je kunt gewoon oefenen; probeer het later nog eens.";
+          var nr = document.getElementById("btNummer"); if (d && nr) nr.classList.add("bewaard");
+        }, function () { var m = document.getElementById("btNrMelding"); if (m) m.textContent = geenNet; });
+    };
+    if (st.nummer) { toon(st.nummer); controleer(); return; }
     toon(null);
     nieuwNummer().then(function (n) {
-      st.nummer = n; bewaar(); stuurStand();
+      st.nummer = n; bewaar(); controleer();
       var el = document.getElementById("btNummer"); if (el) el.textContent = n;
     }, function () {
       var el = document.getElementById("btNummer"); if (el) el.textContent = "—";
