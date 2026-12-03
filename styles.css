@@ -866,9 +866,9 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-dialoog .bt-invoer { margin: 6px 0 8px; }
 .bt-dialoog { max-height: calc(100vh - 36px); overflow-y: auto; }
 .bt-dialoog textarea.bt-invoer { min-height: 80px; }
-.bt-dialoog .bt-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; min-height: 64px; height: 64px; word-break: break-all; }
+.bt-codeblok { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 24px; letter-spacing: .06em; color: var(--inkt); background: var(--lucht); border-radius: 14px; padding: 14px 10px; text-align: center; margin: 10px 0 4px; user-select: all; }
+.bt-codeveld { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .bt-tweede { margin-top: 18px !important; }
-.bt-kies { cursor: pointer; }
 
 /* Homepage met drie tegels */
 .rm-tiles.drie { max-width: 1200px; gap: 22px; }
