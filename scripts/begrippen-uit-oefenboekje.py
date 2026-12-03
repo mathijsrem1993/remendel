@@ -30,6 +30,7 @@ Handmatige velden per begrip:
   volgorde   true: bij overschrijven moeten de elementen in deze volgorde staan
   weetje     de kenmerken herschreven in leerlingtaal; staat inklapbaar onder de definitie
              ("Goed om te weten"). Ontbreekt het, dan toont de trainer de kenmerken zelf.
+  tabellen   (optioneel, los van de begrippen) sleeptabellen zoals het overzicht marktvormen; blijven bewaard
   opgaven    opgaven waarin het begrip terugkomt: {"oefenboekje": ["9", "11"], "boek": ["H2 §1 opg. 4"]}
              (gekozen uit index-PE-<module>.json: opgaven binnen de toetsstof die het begrip noemen
              of bij hetzelfde onderwerp horen, opgegeven opgaven eerst)
@@ -123,7 +124,11 @@ def leesbaar(data) -> str:
             velden.append('   "volgorde": true')
         velden.append(f'   "opgaven": {j(b.get("opgaven", {"oefenboekje": [], "boek": []}))}')
         blokken.append("  {\n" + ",\n".join(velden) + "\n  }")
-    regels += [",\n".join(blokken), " ]", "}"]
+    regels += [",\n".join(blokken), " ]"]
+    if data.get("tabellen"):
+        regels[-1] += ","
+        regels.append(' "tabellen": ' + json.dumps(data["tabellen"], ensure_ascii=False, indent=1).replace("\n", "\n "))
+    regels.append("}")
     return "\n".join(regels) + "\n"
 
 
@@ -135,9 +140,11 @@ def main():
     repo = Path(__file__).resolve().parent.parent
     uit = repo / f"begrippen-{module}.json"
 
-    bestaand = {}
+    bestaand, tabellen = {}, None
     if uit.exists():
-        for b in json.loads(uit.read_text(encoding="utf-8"))["begrippen"]:
+        oud_bestand = json.loads(uit.read_text(encoding="utf-8"))
+        tabellen = oud_bestand.get("tabellen")   # sleeptabellen (bijv. overzicht marktvormen) blijven staan
+        for b in oud_bestand["begrippen"]:
             bestaand[b["id"]] = b
 
     hoofdstukken, begrippen = lees_tabellen(bron)
@@ -166,6 +173,8 @@ def main():
 
     data = {"module": module, "titel": titel,
             "hoofdstukken": [{"nr": nr, "titel": t} for nr, t in hoofdstukken], "begrippen": begrippen}
+    if tabellen:
+        data["tabellen"] = tabellen
     uit.write_text(leesbaar(data), encoding="utf-8")
 
     print(f"{len(begrippen)} begrippen geschreven naar {uit.name}")
