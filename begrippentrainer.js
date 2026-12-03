@@ -512,7 +512,8 @@
     if (p === lijst.length) zin += " Je hebt alle begrippen van deze " + woord() + " geleerd.";
     else {
       var half = lijst.filter(function (b) { return bs(b.id).s === 1; }).length;
-      if (half) zin += " " + half + (half === 1 ? " begrip is" : " begrippen zijn") + " bijna geleerd: heb je ze op een andere dag weer direct goed, dan heb je ze geleerd.";
+      if (half) zin += " " + half + (half === 1 ? " begrip is bijna geleerd. Heb je het op een andere dag weer goed, dan is het geleerd." :
+        " begrippen zijn bijna geleerd. Heb je ze op een andere dag weer goed, dan zijn ze geleerd.");
     }
     var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.");
     actie = vink = null; sluitKnop(true);
@@ -644,6 +645,7 @@
       st.schema = st.schema || {};
       st.schema[sc.id] = { dag: vandaag(), eersteKeer: eersteKeer, van: sleutels.length };
       bewaar();
+      if (!daarna && online() && st.nummer) stuurStand();   // in een oefenronde gebeurt dit op het eindscherm
       m.textContent = "";
       document.getElementById("btBank").hidden = true;
       var knopEl = document.getElementById("btVerder");
@@ -681,10 +683,12 @@
   // een overschrijffout wordt herkend. Let op: verander je de begrippenlijst, dan kloppen oude codes niet meer.
   var TEKENS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
   // Bij meer dan 48 begrippen past het niet in 16 tekens: dan wordt de code langer (steeds 4 tekens erbij).
-  function codeLengte() { var bits = DATA.begrippen.length * Math.log2(3) + 3; return Math.max(16, Math.ceil(bits / 5 / 4) * 4); }
+  function codeLengte() { var bits = DATA.begrippen.length * Math.log2(3) + (DATA.schemas || []).length + 3; return Math.max(16, Math.ceil(bits / 5 / 4) * 4); }
   function maakCode() {
     var n = 0n;
     DATA.begrippen.forEach(function (b) { var x = st.b[b.id]; n = n * 3n + BigInt(x ? Math.min(x.s || 0, 2) : 0); });
+    // Schema's (alleen als de module ze heeft): per schema 1 = ingevuld. Modules zonder schema houden dezelfde code.
+    (DATA.schemas || []).forEach(function (sc) { n = n * 2n + (st.schema && st.schema[sc.id] ? 1n : 0n); });
     n = n * 8n + n % 7n;
     var t = "";
     for (var i = 0; i < codeLengte(); i++) { t = TEKENS[Number(n % 32n)] + t; n = n / 32n; }
@@ -697,7 +701,9 @@
     for (var i = 0; i < t.length; i++) { var k = TEKENS.indexOf(t[i]); if (k < 0) return null; n = n * 32n + BigInt(k); }
     var c = n % 8n, data = n / 8n;
     if (data % 7n !== c) return null;
-    var st3 = [];
+    var st3 = [], sch = (DATA.schemas || []).map(function () { return 0; });
+    for (var q = sch.length - 1; q >= 0; q--) { sch[q] = Number(data % 2n); data = data / 2n; }
+    st3.schema = sch;
     for (var j = DATA.begrippen.length - 1; j >= 0; j--) { st3[j] = Number(data % 3n); data = data / 3n; }
     if (data !== 0n) return null;
     return st3;
@@ -707,6 +713,9 @@
     DATA.begrippen.forEach(function (b, i) {
       var nieuw = st3[i], oud = st.b[b.id] || (st.b[b.id] = { s: 0, dag: "", f: 0 });
       if (nieuw > (oud.s || 0)) { oud.s = nieuw; oud.goedDag = ""; if (!oud.dag) oud.dag = "teruggezet"; n++; }
+    });
+    (DATA.schemas || []).forEach(function (sc, i) {
+      if (st3.schema && st3.schema[i] && !(st.schema && st.schema[sc.id])) { st.schema = st.schema || {}; st.schema[sc.id] = { dag: "teruggezet" }; n++; }
     });
     bewaar(); return n;
   }
