@@ -25,6 +25,7 @@ Handmatige velden per begrip:
                       Eindigt het op $, dan moet het precies dat woord zijn.
                fout   woorden die het antwoord fout maken (bijv. "homoge" bij heterogeen)
                chip   (optioneel) andere tekst voor het vakje in het afvinklijstje
+               ontkenning (optioneel) true als het element een ontkenning is, zodat "niet ..." telt
   lokkers    foute elementen die in de kiesvraag tussen de goede komen te staan
   volgorde   true: bij overschrijven moeten de elementen in deze volgorde staan
   weetje     de kenmerken herschreven in leerlingtaal; staat inklapbaar onder de definitie

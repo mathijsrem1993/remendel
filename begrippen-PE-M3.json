@@ -542,7 +542,7 @@
    "kenmerken": "Kenmerk collectief goed; bv. dijk",
    "elementen": [
     {"tekst": "Niemand", "gat": true, "goed": ["niemand", "geen", "niet", "iedereen"], "fout": []},
-    {"tekst": "worden uitgesloten", "gat": true, "goed": ["uitsluit", "uitgesloten", "weren", "tegenhouden", "weghouden", "profit", "gebruik"], "fout": []}
+    {"tekst": "worden uitgesloten", "ontkenning": true, "gat": true, "goed": ["uitsluit", "uitgesloten", "weren", "tegenhouden", "weghouden", "profit", "gebruik"], "fout": []}
    ],
    "weetje": "Dit is een kenmerk van een collectief goed. Voorbeeld: een dijk.",
    "lokkers": ["consumptie door de één belemmert een ander niet", "het product is gratis", "iedereen moet ervoor betalen"],

@@ -19,6 +19,21 @@
   var TERUG_NA = 3;       // na overschrijven komt het begrip na zoveel kaarten terug
   var MAX_TERUG = 2;      // zo vaak komt een begrip per sessie hoogstens terug na overschrijven
 
+  // Foutmeldingen gaan naar een Google Formulier. Vul hier de link en de veldnummers in
+  // (zie docs/google-formulieren.md). Zolang url leeg is, staat "Klopt er iets niet?" niet in beeld.
+  var MELD_FORMULIER = {
+    url: "",                                          // ".../forms/d/e/1FAIpQL.../viewform"
+    velden: { module: "", begrip: "", melding: "" }   // bijv. "entry.123456789"
+  };
+  // Voortgang bewaren onder een nummer van 5 cijfers (zie docs/google-formulieren.md).
+  // Zolang dit leeg is, krijgt de leerling een code van 16 tekens.
+  var VOORTGANG_GOOGLE = {
+    formulier: "https://docs.google.com/forms/d/e/1FAIpQLSfusrUxZfPJcw0v0aVFGubMhodv0sVvOEPse10-Du1s28s8Ig/formResponse",
+    veld: "entry.1978614545",
+    spreadsheet: "1FVAGgpTg2Boj4ei_fKKY23OkFSI4a_iD4QxUL7Bu3L8",   // id van de gekoppelde spreadsheet
+    tabblad: "29994006"   // gid van het tabblad met de formulierreacties
+  };
+
   var doos = document.getElementById("trainer");
   if (!doos) return;
 
@@ -73,9 +88,53 @@
     }
     return false;
   }
+  // Woorden die leerlingen door elkaar gebruiken. Staat één woord uit een groep bij een kernelement
+  // als goed antwoord, dan tellen de andere woorden uit die groep ook. Woorden met $ tellen alleen als heel woord.
+  function synoniemen() {
+    return [
+      ["gelijk", "hetzelfde", "zelfde", "identiek", "exact gelijk", "precies gelijk", "precies hetzelfde", "eender", "uniform", "geen verschil", "niet te onderscheiden", "inwisselbaar", "niet anders"],
+      ["verschil", "anders", "ander$", "uniek", "onderscheid", "niet gelijk", "niet hetzelfde", "niet identiek", "divers", "variatie", "uiteenlop", "afwijk"],
+      ["aanbieder", "producent", "bedrijf", "bedrijv", "verkoper", "onderneming", "ondernemer", "firma", "leverancier", "fabrikant"],
+      ["consument", "koper", "klant", "vrager", "afnemer", "mensen", "gebruiker", "huishouden"],
+      ["overheid", "staat", "regering", "gemeente", "kabinet", "rijksoverheid", "politiek"],
+      ["veel", "groot aantal", "heel veel", "vele", "talrijk", "ontelbaar", "enorm aantal", "grote hoeveelheid"],
+      ["hoogst", "grootst", "maxima", "meeste", "max", "hoogste", "grootste"],
+      ["concurrentie", "competitie", "mededinging", "rivaliteit", "wedijver"],
+      ["vermind", "verlag", "beperk", "verklein", "afnem", "minder maken", "kleiner maken", "omlaag"],
+      ["belasting", "heffing", "taks", "accijns"],
+      ["toezi", "controle", "controleer", "houdt in de gaten", "handhaa", "waakhond", "let op", "bewaak", "bewaakt", "check"],
+      ["samenwerk", "afspra", "samen", "overleg", "onderonsje", "deal"],
+      ["deel", "percentage", "procent", "gedeelte", "aandeel", "stuk van"],
+      ["afzet", "omzet", "verkoop", "verkocht", "verkopen", "opbrengst"],
+      ["kosten", "schade", "nadeel", "nadelen", "overlast", "vervuil", "negatie", "nadelig", "schadelijk"],
+      ["voordel", "voordeel", "baat", "baten", "nut", "positie", "voordelig", "gunstig"],
+      ["surplus", "welvaart", "ts$", "totaal surplus"],
+      ["plaats", "plek", "locatie", "adres", "ruimte"],
+      ["moeilijk", "drempel", "belemmer", "obstakel", "barriere", "lastig", "hindernis", "moeite", "hobbel", "drempels"],
+      ["nieuw", "toetre", "beginn", "startend", "starter", "nieuwkomer", "intreden", "erbij komen"],
+      ["bepal", "vaststel", "kiezen", "zetten", "beslissen", "beslist", "zelf", "eigen"],
+      ["invloed", "beinvloed", "effect", "impact", "gevolg"],
+      ["kenmerk", "eigenschap", "omstandighed", "situatie", "factor"],
+      ["groep", "segment", "doelgroep", "categorie"],
+      ["uitsluit", "uitgesloten", "uit te sluiten", "weren", "tegenhouden", "weghouden", "buitensluiten"],
+      ["deels", "ten dele", "gedeeltelijk", "half", "een deel", "niet helemaal", "niet volledig", "voor een deel"]
+    ];
+  }
+  function alternatieven(e) {
+    var lijst = [e.tekst].concat(e.goed || []);
+    var groepen = synoniemen(), extra = [];
+    lijst.forEach(function (a) {
+      groepen.forEach(function (g) { if (g.indexOf(a) >= 0) extra = extra.concat(g); });
+    });
+    return lijst.concat(extra.filter(function (x) { return lijst.indexOf(x) < 0; }));
+  }
+  // "niet gelijk" of "geen winst" telt niet als "gelijk" of "winst". Uitzondering: onderdelen die zelf
+  // een ontkenning zijn ("geen invloed", of "ontkenning": true in de data), en goede antwoorden die met niet/geen beginnen.
   function heeftElement(tekst, e) {
     var t = norm(tekst); if (!t) return false;
-    return [e.tekst].concat(e.goed || []).some(function (a) { return vind(t, a); });
+    var ontkend = e.ontkenning || /(^| )(niet|geen|niemand|zonder|nooit)( |$)/.test(norm(e.tekst));
+    var zonder = ontkend ? t : t.replace(/(^| )(niet|geen) [a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    return alternatieven(e).some(function (a) { return vind(/^(niet|geen) /.test(norm(a)) ? t : zonder, a); });
   }
   function label(e) { var t = e.chip || e.tekst; return /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
   function defMet(b, gemist) {
@@ -105,7 +164,13 @@
   function openModule(code) {
     MODULE = code;
     doos.innerHTML = '<p class="bt-zacht">Begrippen laden...</p>';
-    var klaar = function (data) { DATA = data; st = laad(); overzicht(); };
+    var klaar = function (data) {
+      DATA = data; st = laad(); overzicht();
+      // Met een nummer: haal de stand van andere computers op (stil, alleen als er iets bij komt)
+      if (online() && st.nummer) haalStand(st.nummer).then(function (d) {
+        if (d && voegSamen(d) && !s) overzicht();
+      }, function () {});
+    };
     if (cache[code]) return klaar(cache[code]);
     fetch("begrippen-" + code + ".json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
@@ -128,21 +193,24 @@
     doos.innerHTML =
       '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
       '<div class="bt-hfsten">' + rijen + "</div>" +
-      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf</button></div>' +
+      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btPdfKnop">Pdf</button><button class="bt-link" id="btMeeKnop">Voortgang meenemen</button></div>' +
       '<div class="bt-uitleg" id="btUitleg" hidden>' +
-      "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna de stukken aan die je echt had.</p>" +
+      "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna aan welke onderdelen je wist.</p>" +
       "<p><b>Soms moet je typen.</b> Bij een typvraag kijkt de trainer zelf welke stukken in jouw antwoord staan.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over: je leest hem, hij verdwijnt en je typt hem uit je hoofd. Daarna komt het begrip later nog een keer terug.</p>" +
       "<p><b>Geleerd.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna komt het belangrijkste: het begrip gebruiken in de opgaven.</p>" +
       "<p><b>Pdf.</b> Hierin staan alle begrippen die je al hebt geoefend maar nog niet hebt geleerd, met de opgaven erbij.</p>" +
-      "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: stukken aanvinken. Enter: verder.</p>" +
-      '<p>Je voortgang wordt alleen op dit apparaat bewaard. <button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
+      "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: onderdelen aanvinken. Enter: verder.</p>" +
+      "<p><b>Ander apparaat?</b> Je voortgang staat alleen in deze browser. Met Voortgang meenemen krijg je een nummer of code. Schrijf die op in je schrift en vul hem in op een andere computer.</p>" +
+      "<p><b>Klopt er iets niet?</b> Staat er een fout in een definitie, of keurt de trainer een goed antwoord af? Klik dan bij dat begrip op Klopt er iets niet?</p>" +
+      '<p><button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
     document.getElementById("btUitlegKnop").onclick = function () { var u = document.getElementById("btUitleg"); u.hidden = !u.hidden; };
     document.getElementById("btPdfKnop").onclick = function () { pdfDialoog(null); };
+    document.getElementById("btMeeKnop").onclick = meenemenDialoog;
     document.getElementById("btWisKnop").onclick = function () {
       dialoog("<h3>Voortgang wissen?</h3><p>Al je voortgang voor " + esc(moduleNr()) + " wordt gewist. Dit kun je niet terugdraaien.</p>",
-        [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam }; bewaar(); overzicht(); }]]);
+        [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam, nummer: st.nummer }; bewaar(); overzicht(); }]]);
     };
   }
 
@@ -206,7 +274,9 @@
 
   function weetje(b) {
     var t = b.weetje || b.kenmerken;
-    return t ? '<details class="bt-weet"><summary>Goed om te weten</summary><p>' + esc(t) + "</p></details>" : "";
+    var meld = MELD_FORMULIER.url ? '<button class="bt-link bt-meld" data-meld="' + esc(b.id) + '">Klopt er iets niet?</button>' : "";
+    if (!t && !meld) return "";
+    return '<div class="bt-onder">' + (t ? '<details class="bt-weet"><summary>Goed om te weten</summary><p>' + esc(t) + "</p></details>" : "<span></span>") + meld + "</div>";
   }
 
   function check(b, getypt) {
@@ -215,7 +285,7 @@
     toon(kaartKop(b, auto ? "typ" : null) + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" +
       (auto ? '<div class="bt-jij"><span>Jij typte</span>' + esc(getypt) + "</div>" : "") +
       '<div class="bt-def">' + esc(b.definitie) + "</div>" + weetje(b) +
-      '<p class="bt-vraag">' + (auto ? "Dit stond in jouw antwoord:" : "Vink aan wat je echt had.") + "</p>" +
+      '<p class="bt-vraag">' + (auto ? "Dit stond in jouw antwoord:" : "Vink aan welke onderdelen je wist.") + "</p>" +
       '<div class="bt-lijst">' + b.elementen.map(function (e, i) {
         return '<button class="bt-el' + (aan[i] ? " aan" : "") + (auto && !aan[i] ? " mist" : "") + '" data-i="' + i + '"' + (auto ? " disabled" : "") + '><span class="bt-vk"></span><span>' +
           esc(label(e)) + "</span>" + (auto && !aan[i] ? '<span class="bt-nr">mist</span>' : "") + "</button>";
@@ -230,6 +300,7 @@
     };
     document.getElementById("btVerder").onclick = verder;
     actie = verder;
+    koppelMeld(b, getypt);
     vink = auto ? null : function (i) { var el = doos.querySelector('.bt-el[data-i="' + i + '"]'); if (el) el.click(); };
   }
 
@@ -331,6 +402,7 @@
   }
   function einde() {
     if (!s) return overzicht();
+    stuurStand();
     var h = s.h, lijst = inHoofdstuk(h);
     var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
     var afgemaakt = s.klaar.length === s.totaal;
@@ -353,6 +425,161 @@
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* ---------------- foutmelding ---------------- */
+  function koppelMeld(b, getypt) {
+    var k = doos.querySelector("[data-meld]"); if (!k) return;
+    k.onclick = function () {
+      dialoog("<h3>Klopt er iets niet?</h3><p>Bij <b>" + esc(b.begrip) + "</b>. Schrijf kort wat er niet klopt. Daarna opent een formulier: klik daar op Verzenden.</p>" +
+        '<textarea class="bt-invoer" id="btMeldTekst" placeholder="Bijvoorbeeld: mijn antwoord was goed, maar de trainer keurde het af."></textarea>' +
+        '<div class="bt-melding" id="btMeldFout"></div>',
+        [["Annuleren", "bt-licht", null], ["Naar het formulier", "", function () {
+          var t = document.getElementById("btMeldTekst").value.trim();
+          if (!t) { document.getElementById("btMeldFout").textContent = "Schrijf eerst wat er niet klopt."; return false; }
+          if (getypt) t += "\n\nMijn antwoord: " + getypt;
+          var v = MELD_FORMULIER.velden, q = ["usp=pp_url"];
+          [[v.module, MODULE], [v.begrip, b.begrip], [v.melding, t]].forEach(function (x) { if (x[0]) q.push(encodeURIComponent(x[0]) + "=" + encodeURIComponent(x[1])); });
+          window.open(MELD_FORMULIER.url + (MELD_FORMULIER.url.indexOf("?") < 0 ? "?" : "&") + q.join("&"), "_blank", "noopener");
+        }]]);
+      setTimeout(function () { var e = document.getElementById("btMeldTekst"); if (e) e.focus(); }, 30);
+    };
+  }
+
+  /* ---------------- voortgang meenemen ---------------- */
+  // De code is 16 tekens (4 groepjes van 4). Per begrip (in de volgorde van de data) staat erin:
+  // 0 = nog niet geleerd, 1 = één dag goed, 2 = geleerd. Daarachter een controlegetal, zodat
+  // een overschrijffout wordt herkend. Let op: verander je de begrippenlijst, dan kloppen oude codes niet meer.
+  var TEKENS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  function maakCode() {
+    var n = 0n;
+    DATA.begrippen.forEach(function (b) { var x = st.b[b.id]; n = n * 3n + BigInt(x ? Math.min(x.s || 0, 2) : 0); });
+    n = n * 8n + n % 7n;
+    var t = "";
+    for (var i = 0; i < 16; i++) { t = TEKENS[Number(n % 32n)] + t; n = n / 32n; }
+    return t.match(/.{4}/g).join("-");
+  }
+  function leesCode(tekst) {
+    var t = String(tekst).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V");
+    if (t.length !== 16) return null;
+    var n = 0n;
+    for (var i = 0; i < t.length; i++) { var k = TEKENS.indexOf(t[i]); if (k < 0) return null; n = n * 32n + BigInt(k); }
+    var c = n % 8n, data = n / 8n;
+    if (data % 7n !== c) return null;
+    var st3 = [];
+    for (var j = DATA.begrippen.length - 1; j >= 0; j--) { st3[j] = Number(data % 3n); data = data / 3n; }
+    if (data !== 0n) return null;
+    return st3;
+  }
+  function voegSamen(st3) {
+    var n = 0;
+    DATA.begrippen.forEach(function (b, i) {
+      var nieuw = st3[i], oud = st.b[b.id] || (st.b[b.id] = { s: 0, dag: "", f: 0 });
+      if (nieuw > (oud.s || 0)) { oud.s = nieuw; oud.goedDag = ""; if (!oud.dag) oud.dag = "teruggezet"; n++; }
+    });
+    bewaar(); return n;
+  }
+  function meenemenDialoog() {
+    if (online()) return onlineDialoog();
+    var code = maakCode();
+    dialoog("<h3>Voortgang meenemen</h3>" +
+      "<p>Dit is jouw code. Schrijf hem op in je schrift, zodat je hem de volgende keer kunt invullen.</p>" +
+      '<div class="bt-codeblok">' + code + "</div>" +
+      '<p class="bt-tweede"><b>Code invullen.</b> Heb je eerder op een andere computer geoefend? Vul hier die code in.</p>' +
+      '<input class="bt-invoer bt-codeveld" id="btPlak" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24">' +
+      '<div class="bt-melding" id="btMeeMelding"></div>',
+      [["Sluiten", "bt-licht", null], ["Zet terug", "", function () {
+        var tekst = document.getElementById("btPlak").value, m = document.getElementById("btMeeMelding");
+        var d = leesCode(tekst);
+        if (!d) { m.textContent = tekst.trim() ? "Deze code klopt niet. Kijk nog eens of je hem goed hebt overgenomen." : "Vul eerst je code in."; return false; }
+        var n = voegSamen(d);
+        overzicht();
+        setTimeout(function () {
+          dialoog("<h3>Voortgang teruggezet</h3><p>" + (n ? n + (n === 1 ? " begrip is" : " begrippen zijn") + " bijgewerkt." : "Je voortgang hier was al net zo ver.") + "</p>", [["Klaar", "", null]]);
+        }, 0);
+      }]]);
+    var v = document.getElementById("btPlak");
+    v.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.querySelector('#btDialoog [data-k="1"]').click(); } });
+  }
+
+  /* ---------------- voortgang online (nummer van 5 cijfers) ---------------- */
+  // Is VOORTGANG_GOOGLE ingevuld, dan krijgt een leerling een nummer van 5 cijfers. De stand gaat via een
+  // Google Formulier naar een spreadsheet en wordt daar met dat nummer weer opgehaald (zie docs/google-formulieren.md).
+  // In de spreadsheet staat per regel: "nummer|module|code". Er staan geen namen in.
+  function online() { return !!(VOORTGANG_GOOGLE.formulier && VOORTGANG_GOOGLE.veld && VOORTGANG_GOOGLE.spreadsheet); }
+  function stuurStand() {
+    if (!online() || !st.nummer) return Promise.resolve(false);
+    var body = new URLSearchParams();
+    body.append(VOORTGANG_GOOGLE.veld, st.nummer + "|" + MODULE + "|" + maakCode().replace(/-/g, ""));
+    return fetch(VOORTGANG_GOOGLE.formulier, { method: "POST", mode: "no-cors", body: body })
+      .then(function () { st.verstuurd = new Date().toISOString(); bewaar(); return true; }, function () { return false; });
+  }
+  var vraagTeller = 0;
+  function vraagSheet(query) {
+    // JSONP via de visualisatie-API van Google, zodat er geen CORS-probleem is
+    return new Promise(function (ok, nee) {
+      var naam = "__rmBt" + (++vraagTeller) + Date.now(), sc = document.createElement("script"), klaar = false;
+      var stop = function () { klaar = true; delete window[naam]; sc.remove(); };
+      window[naam] = function (r) {
+        stop();
+        if (!r || r.status === "error") return nee(new Error("sheet"));
+        ok((r.table.rows || []).map(function (rij) { return rij.c[0] && rij.c[0].v; }).filter(Boolean));
+      };
+      sc.onerror = function () { if (!klaar) { stop(); nee(new Error("net")); } };
+      setTimeout(function () { if (!klaar) { stop(); nee(new Error("tijd")); } }, 10000);
+      sc.src = "https://docs.google.com/spreadsheets/d/" + VOORTGANG_GOOGLE.spreadsheet + "/gviz/tq?tqx=responseHandler:" + naam +
+        (VOORTGANG_GOOGLE.tabblad ? "&gid=" + VOORTGANG_GOOGLE.tabblad : "") +
+        "&tq=" + encodeURIComponent(query);
+      document.head.appendChild(sc);
+    });
+  }
+  function haalStand(nummer) {
+    return vraagSheet("select B where B starts with '" + nummer + "|" + MODULE + "|' order by A desc limit 1")
+      .then(function (r) { return r.length ? leesCode(String(r[0]).split("|")[2]) : null; });
+  }
+  function nieuwNummer(poging) {
+    var n = String(10000 + Math.floor(Math.random() * 90000));
+    return vraagSheet("select B where B starts with '" + n + "|' limit 1").then(function (r) {
+      if (r.length && (poging || 0) < 5) return nieuwNummer((poging || 0) + 1);
+      return n;
+    });
+  }
+  function onlineDialoog() {
+    var geenNet = "Er is nu geen verbinding met Google. Probeer het later nog eens.";
+    var toon = function (nummer) {
+      dialoog("<h3>Voortgang meenemen</h3>" +
+        "<p>Dit is jouw nummer. Schrijf het op in je schrift. Je voortgang wordt na elke oefenronde bewaard.</p>" +
+        '<div class="bt-codeblok" id="btNummer">' + (nummer || "…") + "</div>" +
+        '<div class="bt-melding" id="btNrMelding"></div>' +
+        '<p class="bt-tweede"><b>Nummer invullen.</b> Heb je eerder op een andere computer geoefend? Vul hier je nummer in.</p>' +
+        '<input class="bt-invoer bt-codeveld" id="btPlak" placeholder="12345" inputmode="numeric" autocomplete="off" maxlength="5">' +
+        '<div class="bt-melding" id="btMeeMelding"></div>',
+        [["Sluiten", "bt-licht", null], ["Ophalen", "", function () {
+          var v = document.getElementById("btPlak").value.replace(/\D/g, ""), m = document.getElementById("btMeeMelding");
+          if (v.length !== 5) { m.textContent = "Een nummer heeft 5 cijfers."; return false; }
+          m.textContent = "Even ophalen…";
+          haalStand(v).then(function (d) {
+            if (!d) { m.textContent = "Bij dit nummer staat nog geen voortgang voor deze module. Kijk of je het goed hebt overgenomen."; return; }
+            var n = voegSamen(d);
+            st.nummer = v; bewaar(); stuurStand();
+            overzicht();
+            dialoog("<h3>Voortgang opgehaald</h3><p>" + (n ? n + (n === 1 ? " begrip is" : " begrippen zijn") + " bijgewerkt." : "Je voortgang hier was al net zo ver.") +
+              " Je nummer is nu <b>" + v + "</b>.</p>", [["Klaar", "", null]]);
+          }, function () { m.textContent = geenNet; });
+          return false;
+        }]]);
+      var veld = document.getElementById("btPlak");
+      veld.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.querySelector('#btDialoog [data-k="1"]').click(); } });
+    };
+    if (st.nummer) { toon(st.nummer); stuurStand(); return; }
+    toon(null);
+    nieuwNummer().then(function (n) {
+      st.nummer = n; bewaar(); stuurStand();
+      var el = document.getElementById("btNummer"); if (el) el.textContent = n;
+    }, function () {
+      var el = document.getElementById("btNummer"); if (el) el.textContent = "—";
+      var m = document.getElementById("btNrMelding"); if (m) m.textContent = geenNet;
+    });
+  }
+
   /* ---------------- dialoog ---------------- */
   function dialoog(html, knoppen) {
     var oud = document.getElementById("btDialoog"); if (oud) oud.remove();
