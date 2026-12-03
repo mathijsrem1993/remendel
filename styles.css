@@ -788,6 +788,9 @@ a { color: inherit; }
 .bt-stap1 { margin: 0 0 16px; }
 .bt-balk { flex: 1; height: 8px; border-radius: 8px; background: var(--mist); overflow: hidden; margin-top: 10px; }
 .bt-balk.dun { height: 5px; margin: 10px 0 6px; max-width: 320px; background: #fff; }
+.bt-balk.dun { display: flex; }
+.bt-balk.dun b, .bt-balk.dun i { border-radius: 0; }
+.bt-balk.dun i { display: block; height: 100%; background: #9DB2CA; transition: width .4s ease; }
 .bt-balk b { display: block; height: 100%; background: var(--inkt); border-radius: 8px; transition: width .4s ease; }
 
 .bt-hfsten { display: flex; flex-direction: column; gap: 12px; }
@@ -867,6 +870,7 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-dialoog { max-height: calc(100vh - 36px); overflow-y: auto; }
 .bt-dialoog textarea.bt-invoer { min-height: 80px; }
 .bt-codeblok { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 24px; letter-spacing: .06em; color: var(--inkt); background: var(--lucht); border-radius: 14px; padding: 14px 10px; text-align: center; margin: 10px 0 4px; user-select: all; }
+.bt-codeblok.bewaard::after { content: "  ✓ bewaard"; font-family: var(--sans, inherit); font-size: 13px; letter-spacing: 0; color: #3d7a52; }
 .bt-codeveld { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .bt-tweede { margin-top: 18px !important; }
 
@@ -932,3 +936,18 @@ textarea.bt-invoer { min-height: 96px; }
   .rm-tiles.drie .rm-tile-illu { width: 92px; height: 92px; margin: -2px -6px 0 0; }
   .rm-tiles.drie .rm-tile h3 { overflow-wrap: normal; }
 }
+/* begrippentrainer: eerste keer, nummer ophalen, nummer op eindscherm */
+.bt-intro { margin: -8px 0 16px; }
+.bt-ophaal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: var(--lucht); border-radius: 18px; padding: 14px 18px; margin-bottom: 14px; }
+.bt-ophaal label { font-size: 15px; color: var(--inkt); font-weight: 500; flex: 1 1 260px; }
+.bt-ophaal .bt-invoer { width: 120px; margin: 0; padding: 9px 12px; background: #fff; }
+.bt-ophaal .bt-melding { flex-basis: 100%; margin: 0; }
+.bt-ophaal .bt-melding:empty { display: none; }
+.bt-nummer { font-size: 14.5px; color: var(--tekst); margin: 0 0 14px; }
+.bt-nummer.nieuw { font-size: 15.5px; color: var(--inkt); background: var(--lucht); border-radius: 14px; padding: 12px 16px; }
+.bt-uitleg .bt-klein { font-size: 13.5px; }
+.bt-dialoog .bt-opg li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; }
+.bt-dialoog .bt-opg li { grid-template-columns: 12em 1fr; }
+.bt-dialoog .bt-opg li span:first-child { overflow-wrap: anywhere; hyphens: auto; }
+.bt-dialoog .bt-opg li span:last-child { text-align: left; }
+.bt-dialoog .bt-kopje { margin-top: 12px; }
