@@ -206,8 +206,17 @@
       }, function () {});
     };
     if (cache[code]) return klaar(cache[code]);
+    var opg = fetch("opgaven-" + code + ".json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     fetch("begrippen-" + code + ".json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) {
+        return opg.then(function (o) {
+          // Aanbevolen opgaven per begrip (opgaven-<module>.json, gemaakt met scripts/opgaven-per-begrip.py)
+          if (o && o.begrippen) d.begrippen.forEach(function (b) { if (o.begrippen[b.id]) b.aanbevolen = o.begrippen[b.id].opgaven || []; });
+          return d;
+        });
+      })
       .then(function (d) { cache[code] = d; klaar(d); })
       .catch(function () { doos.innerHTML = '<p class="bt-zacht">De begrippen konden niet worden geladen. Probeer het later nog eens.</p>'; });
   }
@@ -395,25 +404,47 @@
   function heeftOefenboekje() { return DATA.begrippen.some(function (b) { return b.opgaven && b.opgaven.oefenboekje && b.opgaven.oefenboekje.length; }); }
   // Welke opgaven horen bij de begrippen die je nog niet hebt geleerd?
   function opgavenDialoog() {
-    var open = DATA.begrippen.filter(function (b) { return actief(b) && bs(b.id).s < 2 && bs(b.id).dag; });
-    if (!open.length) {
-      return dialoog("<h3>Welke opgaven maken?</h3><p>" + (DATA.begrippen.some(function (b) { return bs(b.id).dag; }) ?
-        "Je hebt alle begrippen die je hebt geoefend al geleerd. Mooi! Ga verder met de opgaven in je " + (heeftOefenboekje() ? "oefenboekje." : "boek.") :
-        "Oefen eerst een keer. Daarna zie je hier welke opgaven bij jouw begrippen horen.") + "</p>", [["Sluiten", "", null]]);
-    }
+    if (!window.jspdf) return dialoog("<h3>Welke opgaven maken?</h3><p>De pdf kan nu niet worden gemaakt. Probeer het later opnieuw.</p>", [["Sluiten", "", null]]);
+    opgavenPdf();
+  }
+  // Pdf: per hoofdstuk of paragraaf alle begrippen, met bij elk begrip 2 à 3 opgaven om het toe te passen
+  function opgavenPdf() {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var L = 20, B = 170, y = 24;
+    function ruimte(h) { if (y + h > 282) { doc.addPage(); y = 22; } }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Welke opgaven maken?", L, y); y += 7;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
+    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + DATA.titel, L, y); y += 9;
+    doc.setTextColor(0); doc.setFontSize(10.5);
+    var intro = doc.splitTextToSize("Bij elk begrip staan opgaven waarin je het begrip toepast. Begin bij de begrippen die je nog niet hebt geleerd.", B);
+    doc.text(intro, L, y); y += intro.length * 5 + 4;
     var groepen = [];
     DATA.hoofdstukken.forEach(function (h) {
-      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, kop: "§" + p.nr + " " + p.titel }); });
-      else groepen.push({ nr: h.nr, kop: "Hoofdstuk " + h.nr });
+      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
+      else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
     });
-    var html = groepen.map(function (h) {
-      var l = open.filter(function (b) { return eenheidVan(b) === h.nr; });
-      if (!l.length) return "";
-      return '<div class="bt-kopje">' + esc(h.kop) + '</div><ul class="bt-opg">' + l.map(function (b) {
-        var o = opgaven(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o ? o.charAt(0).toUpperCase() + o.slice(1) : "Geen opgave gevonden") + "</span></li>"; }).join("") + "</ul>";
-    }).join("");
-    dialoog("<h3>Welke opgaven maken?</h3><p>Bij de begrippen die je nog niet hebt geleerd.</p>" + html,
-      [["Opslaan", "bt-licht", function () { setTimeout(function () { pdfDialoog(null); }, 0); }], ["Sluiten", "", null]]);
+    groepen.forEach(function (g) {
+      var lijst = DATA.begrippen.filter(function (b) { return actief(b) && eenheidVan(b) === g.nr; });
+      if (!lijst.length) return;
+      ruimte(18);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(g.titel, L, y); y += 2;
+      doc.setLineWidth(0.2); doc.line(L, y, L + B, y); y += 6;
+      lijst.forEach(function (b) {
+        var opg = aanb(b), geleerd = bs(b.id).s >= 2;
+        var regelsOpg = opg.length ? opg.map(function (a) { return doc.splitTextToSize(kort(a.ref) + ": " + a.wat, B - 6); }) :
+          [doc.splitTextToSize("Maak de opgaven van " + eenheidNaam(eenheidVan(b)) + " in het boek.", B - 6)];
+        var hoogte = 5.5 + regelsOpg.reduce(function (t, r) { return t + r.length * 4.3 + 0.6; }, 0) + 3;
+        ruimte(hoogte);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(0); doc.text(b.begrip, L, y);
+        if (geleerd) { var w = doc.getTextWidth(b.begrip); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(110); doc.text("geleerd", L + w + 3, y); }
+        y += 5;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(40);
+        regelsOpg.forEach(function (r) { doc.text("•", L + 1, y); doc.text(r, L + 5, y); y += r.length * 4.3 + 0.6; });
+        y += 3;
+      });
+      y += 2;
+    });
+    doc.save("opgaven-" + MODULE.toLowerCase() + ".pdf");
   }
 
   /* ---------------- sessie ---------------- */
@@ -574,8 +605,20 @@
     if (m && perPar()) return "opgave " + m[3] + " van §" + m[1] + "." + m[2];
     return r.replace("opg.", "opgave");
   }
+  // Aanbevolen opgave als korte verwijzing: "Oefenboekje 9g", "Boek H1 §2 opg. 3b" of bij paragrafen "Boek §5.1 opg. 3b"
+  function kort(ref) { return perPar() ? ref.replace(/^Boek H(\d+) §(\d+) /, "Boek §$1.$2 ") : ref; }
+  // ... en als stukje zin: "opgave 9g uit het oefenboekje", "opgave 3b van §5.1 in het boek"
+  function zin(ref) {
+    var m;
+    if ((m = ref.match(/^Oefenboekje (.+)$/))) return "opgave " + m[1] + " uit het oefenboekje";
+    if ((m = ref.match(/^Boek H(\d+) §(\d+) opg\. (.+)$/))) return "opgave " + m[3] + " van " + (perPar() ? "§" + m[1] + "." + m[2] : "H" + m[1] + " §" + m[2]) + " in het boek";
+    if ((m = ref.match(/^Boek (H\d+ )?(.+?) opg\. (.+)$/))) return "opgave " + m[3] + " van de " + m[2] + (m[1] ? " van " + m[1].trim() : "") + " in het boek";
+    return ref;
+  }
+  function aanb(b) { return b.aanbevolen || []; }
   // Eén opgave om het begrip toe te passen: liefst uit het oefenboekje, anders uit het boek.
   function eersteOpgave(b) {
+    if (aanb(b).length) return zin(aanb(b)[0].ref);
     var o = b.opgaven || {};
     if (o.oefenboekje && o.oefenboekje.length) return "opgave " + o.oefenboekje[0] + " uit het oefenboekje";
     if (o.boek && o.boek.length) return ref(o.boek[0]) + " uit het boek";
@@ -583,6 +626,15 @@
   }
   // Twee opgaven uit het oefenboekje die bij deze begrippen horen (die het vaakst voorkomen), anders uit het boek.
   function sessieOpgaven(lijst) {
+    // Met aanbevolen opgaven: de twee die bij de meeste van deze begrippen horen
+    if (lijst.some(function (b) { return aanb(b).length; })) {
+      var tel = {}, wie = {};
+      lijst.forEach(function (b) { aanb(b).forEach(function (a, i) { tel[a.ref] = (tel[a.ref] || 0) + 3 - i; }); });
+      var top2 = Object.keys(tel).sort(function (a, c) { return tel[c] - tel[a]; }).slice(0, 2);
+      var z = top2.map(zin), m1 = z[0].match(/^opgave (\S+) (.+)$/), m2 = z[1] && z[1].match(/^opgave (\S+) (.+)$/);
+      if (m1 && m2 && m1[2] === m2[2]) return "opgave " + m1[1] + " en " + m2[1] + " " + m1[2];   // zelfde plek: "opgave 9g en 11f uit het oefenboekje"
+      return z.join(" en ");
+    }
     function top(veld) {
       var tel = {};
       lijst.forEach(function (b) { ((b.opgaven || {})[veld] || []).forEach(function (n) { tel[n] = (tel[n] || 0) + 1; }); });
@@ -603,6 +655,7 @@
   /* ---------------- einde ---------------- */
   // "Oefenboekje 9, 11 · Boek H1 §1 opg. 2 en 5" (of een verwijzing naar het hoofdstuk als er niets gekoppeld is)
   function opgaven(b) {
+    if (aanb(b).length) return aanb(b).map(function (a) { return kort(a.ref); }).join(" · ");
     var o = b.opgaven || {}, delen = [];
     if (o.oefenboekje && o.oefenboekje.length) delen.push("Oefenboekje " + o.oefenboekje.join(", "));
     if (o.boek && o.boek.length) {
@@ -646,9 +699,11 @@
         var o = eersteOpgave(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o.charAt(0).toUpperCase() + o.slice(1)) + "</span></li>"; }).join("") + "</ul>" : "") +
       (online() ? '<p class="bt-nummer" id="btEindNr">' + (nieuwNr ? "Je krijgt zo een nummer…" : "Je voortgang is bewaard onder nummer <b>" + esc(st.nummer) + "</b>.") + "</p>" : "") +
       '<button class="rm-cta bt-breed" id="btTerug">Klaar</button>' +
-      (fout.length ? '<div class="bt-links midden"><button class="bt-link" id="btPdfFout">Opslaan</button></div>' : "") + "</div>";
+      '<div class="bt-links midden"><button class="bt-link" id="btOpgEind">Welke opgaven maken?</button>' +
+      (fout.length ? '<button class="bt-link" id="btPdfFout">Opslaan</button>' : "") + "</div></div>";
     document.getElementById("btTerug").onclick = overzicht;
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
+    document.getElementById("btOpgEind").onclick = opgavenDialoog;
     if (nieuwNr) nieuwNummer().then(function (n) {
       st.nummer = n; bewaar(); stuurStand();
       var el = document.getElementById("btEindNr");
