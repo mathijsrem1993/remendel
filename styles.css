@@ -908,3 +908,8 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-dialoog .bt-opg li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; }
 .bt-dialoog .bt-opg li span:last-child { text-align: left; }
 .bt-dialoog .bt-kopje { margin-top: 12px; }
+.bt-woord { all: unset; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.bt-woord:hover, .bt-woord:focus-visible { color: var(--inkt); text-decoration-style: solid; }
+.bt-hfst-tekst { position: relative; }
+.bt-wolk { position: absolute; left: 0; top: 100%; margin-top: 6px; z-index: 5; max-width: 340px; background: var(--inkt); color: #fff; font-size: 13.5px; line-height: 1.45; padding: 9px 12px; border-radius: 10px; box-shadow: 0 10px 24px -12px rgba(28,58,94,.6); }
+.bt-al { display: block; margin-top: 6px; font-size: 14px; color: var(--tekst); }

@@ -189,10 +189,11 @@
       var knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
         '<div class="bt-balk dun"><b style="width:' + (p / lijst.length * 100) + '%"></b><i style="width:' + (half / lijst.length * 100) + '%"></i></div>' +
-        '<div class="bt-zacht klein">' + p + " van " + lijst.length + " geleerd" + (half ? " · " + half + " bijna" : "") + "</div></div>" + knop + "</div>";
+        '<div class="bt-zacht klein">' + p + " van " + lijst.length + ' <button class="bt-woord" data-uitleg="geleerd">geleerd</button>' +
+        (half ? " · " + half + ' <button class="bt-woord" data-uitleg="bijna">bijna</button>' : "") + "</div></div>" + knop + "</div>";
     }).join("");
     var nogNiets = !DATA.begrippen.some(function (b) { return bs(b.id).dag; });
-    var balk = online() && !st.nummer && nogNiets;
+    var balk = online() && !st.nummer;
     var nrLink = online() ? (st.nummer ? '<button class="bt-link" id="btMeeKnop">Jouw nummer: ' + esc(st.nummer) + "</button>" :
       (nogNiets ? "" : '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>')) :
       '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>';
@@ -212,6 +213,7 @@
         "<p><b>Andere computer?</b> Klik op Voortgang meenemen. Je krijgt een code die je op een andere computer invult.</p>") +
       '<p class="bt-klein">Sneltoetsen: spatie, 1 t/m 4 en Enter. <button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
     doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
+    doos.querySelectorAll("[data-uitleg]").forEach(function (k) { k.onclick = function (e) { e.stopPropagation(); woordUitleg(k); }; });
     document.getElementById("btUitlegKnop").onclick = function () { var u = document.getElementById("btUitleg"); u.hidden = !u.hidden; };
     document.getElementById("btOpgKnop").onclick = opgavenDialoog;
     var mee = document.getElementById("btMeeKnop"); if (mee) mee.onclick = meenemenDialoog;
@@ -226,6 +228,22 @@
         [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam, nummer: st.nummer }; bewaar(); overzicht(); }]]);
     };
   }
+
+  // Klein uitlegwolkje onder "geleerd" of "bijna"
+  var WOORDEN = {
+    geleerd: "Geleerd: je had dit begrip op twee verschillende dagen direct goed.",
+    bijna: "Bijna: je had dit begrip één dag direct goed. Heb je het op een andere dag weer direct goed, dan is het geleerd."
+  };
+  function woordUitleg(k) {
+    var oud = document.querySelector(".bt-wolk"), zelfde = oud && oud.dataset.voor === k.dataset.uitleg + k.closest(".bt-hfst").querySelector("[data-h]").dataset.h;
+    if (oud) oud.remove();
+    if (zelfde) return;
+    var w = document.createElement("div");
+    w.className = "bt-wolk"; w.textContent = WOORDEN[k.dataset.uitleg];
+    w.dataset.voor = k.dataset.uitleg + k.closest(".bt-hfst").querySelector("[data-h]").dataset.h;
+    k.closest(".bt-hfst-tekst").appendChild(w);
+  }
+  document.addEventListener("click", function (e) { var w = document.querySelector(".bt-wolk"); if (w && !e.target.closest(".bt-woord")) w.remove(); });
 
   // Welke opgaven horen bij de begrippen die je nog niet hebt geleerd?
   function opgavenDialoog() {
@@ -242,7 +260,7 @@
         var o = opgaven(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o ? o.charAt(0).toUpperCase() + o.slice(1) : "Geen opgave gevonden") + "</span></li>"; }).join("") + "</ul>";
     }).join("");
     dialoog("<h3>Welke opgaven maken?</h3><p>Bij de begrippen die je nog niet hebt geleerd.</p>" + html,
-      [["Afdrukken", "bt-licht", function () { setTimeout(function () { pdfDialoog(null); }, 0); }], ["Sluiten", "", null]]);
+      [["Opslaan", "bt-licht", function () { setTimeout(function () { pdfDialoog(null); }, 0); }], ["Sluiten", "", null]]);
   }
 
   /* ---------------- sessie ---------------- */
@@ -457,13 +475,18 @@
         var o = eersteOpgave(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o.charAt(0).toUpperCase() + o.slice(1)) + "</span></li>"; }).join("") + "</ul>" : "") +
       (online() ? '<p class="bt-nummer" id="btEindNr">' + (nieuwNr ? "Je krijgt zo een nummer…" : "Je voortgang is bewaard onder nummer <b>" + esc(st.nummer) + "</b>.") + "</p>" : "") +
       '<button class="rm-cta bt-breed" id="btTerug">Klaar</button>' +
-      (fout.length ? '<div class="bt-links midden"><button class="bt-link" id="btPdfFout">Afdrukken</button></div>' : "") + "</div>";
+      (fout.length ? '<div class="bt-links midden"><button class="bt-link" id="btPdfFout">Opslaan</button></div>' : "") + "</div>";
     document.getElementById("btTerug").onclick = overzicht;
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
     if (nieuwNr) nieuwNummer().then(function (n) {
       st.nummer = n; bewaar(); stuurStand();
       var el = document.getElementById("btEindNr");
-      if (el) { el.classList.add("nieuw"); el.innerHTML = "Jouw nummer is <b>" + n + "</b>. Schrijf het op in je schrift. Met dit nummer ga je op een andere computer verder."; }
+      if (el) {
+        el.classList.add("nieuw");
+        el.innerHTML = "Jouw nummer is <b>" + n + "</b>. Schrijf het op in je schrift. Met dit nummer ga je op een andere computer verder." +
+          '<span class="bt-al">Had je al een nummer? <button class="bt-link" id="btAlNr">Vul het in</button></span>';
+        document.getElementById("btAlNr").onclick = meenemenDialoog;
+      }
     }, function () { var el = document.getElementById("btEindNr"); if (el) el.textContent = ""; });
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -653,7 +676,7 @@
 
   /* ---------------- pdf ---------------- */
   function pdfDialoog(vast) {
-    dialoog("<h3>Afdrukken</h3><p>" + (vast ? "De begrippen die je deze keer nog niet goed had, met de opgaven erbij." :
+    dialoog("<h3>Opslaan als pdf</h3><p>" + (vast ? "De begrippen die je deze keer nog niet goed had, met de opgaven erbij." :
       "Alle begrippen die je nog niet hebt geleerd, met de opgaven erbij.") + "</p>" +
       '<label class="bt-label" for="btNaam">Je naam (komt bovenaan, mag leeg blijven)</label><input class="bt-invoer" id="btNaam" autocomplete="off" value="' + esc(st.naam || "") + '">' +
       '<div class="bt-melding" id="btPdfMelding"></div>',
