@@ -7,12 +7,15 @@
 //
 //     { titel: "Module 4: ...", module: "PE-M4" }
 //
+// Pincode (mavo) werkt per paragraaf: gebruik scripts/begrippen-pincode-h5h6.py als voorbeeld.
 // Een directe link naar een module: begrippentrainer.html?module=PE-M3
 // ----------------------------------------------------------------------------
 var KEUZE_DATA = [
   { niveau: "Mavo", klassen: [
     { naam: "3 mavo", items: [] },
-    { naam: "4 mavo", items: [] }
+    { naam: "4 mavo", items: [
+      { titel: "Hoofdstuk 5 en 6: Overheid en belasting", module: "PIN-H5-H6" }
+    ] }
   ] },
   { niveau: "Havo", klassen: [
     { naam: "4 havo eco", items: [
