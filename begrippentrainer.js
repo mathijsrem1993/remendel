@@ -28,9 +28,10 @@
   // Voortgang bewaren onder een nummer van 5 cijfers (zie docs/google-formulieren.md).
   // Zolang dit leeg is, krijgt de leerling een code van 16 tekens.
   var VOORTGANG_GOOGLE = {
-    formulier: "",     // ".../forms/d/e/1FAIpQL.../formResponse"
-    veld: "",          // bijv. "entry.123456789"
-    spreadsheet: ""    // id van de gekoppelde spreadsheet (het lange stuk uit de link)
+    formulier: "https://docs.google.com/forms/d/e/1FAIpQLSfusrUxZfPJcw0v0aVFGubMhodv0sVvOEPse10-Du1s28s8Ig/formResponse",
+    veld: "entry.1978614545",
+    spreadsheet: "1FVAGgpTg2Boj4ei_fKKY23OkFSI4a_iD4QxUL7Bu3L8",   // id van de gekoppelde spreadsheet
+    tabblad: "29994006"   // gid van het tabblad met de formulierreacties
   };
 
   var doos = document.getElementById("trainer");
@@ -525,6 +526,7 @@
       sc.onerror = function () { if (!klaar) { stop(); nee(new Error("net")); } };
       setTimeout(function () { if (!klaar) { stop(); nee(new Error("tijd")); } }, 10000);
       sc.src = "https://docs.google.com/spreadsheets/d/" + VOORTGANG_GOOGLE.spreadsheet + "/gviz/tq?tqx=responseHandler:" + naam +
+        (VOORTGANG_GOOGLE.tabblad ? "&gid=" + VOORTGANG_GOOGLE.tabblad : "") +
         "&tq=" + encodeURIComponent(query);
       document.head.appendChild(sc);
     });
