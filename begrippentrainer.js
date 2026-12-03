@@ -433,9 +433,12 @@
         var opg = aanb(b), geleerd = bs(b.id).s >= 2;
         // "Boek blz. 14, opgave 5a   ·   Oefenboekje blz. 11, opgave 9g"; een verwijzing blijft altijd op één regel
         doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+        // Zonder oefenboekje (4 mavo) is alles uit het boek: dan geen "Boek" ervoor
+        var bron = heeftOefenboekje() || DATA.begrippen.some(function (x) { return aanb(x).some(function (o) { return /^Oefenboekje/.test(o.ref); }); });
         var items = opg.map(function (a) {
           var nr = a.ref.replace(/^Oefenboekje /, "").replace(/^.* opg\. /, "");
-          return (/^Oefenboekje/.test(a.ref) ? "Oefenboekje" : "Boek") + (a.blz ? " blz. " + a.blz + "," : "") + " opgave " + nr;
+          var waar = bron ? (/^Oefenboekje/.test(a.ref) ? "Oefenboekje " : "Boek ") : "";
+          return waar + (a.blz ? (waar ? "blz. " : "Blz. ") + a.blz + ", opgave " : (waar ? "opgave " : "Opgave ")) + nr;
         });
         var r = [];
         if (!items.length) r = ["Er is voor dit begrip geen oefenopdracht."];
