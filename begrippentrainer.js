@@ -7,7 +7,9 @@
 // definitie over (lezen, tekst verdwijnt, uit je hoofd typen) en komt het begrip
 // later in de sessie terug. Een begrip is geleerd na twee sessies op verschillende
 // dagen direct goed (twee sessies op dezelfde dag tellen als één).
-// Een sessie bevat altijd alle begrippen van het hoofdstuk. Na de sessie: door naar de opgaven.
+// Een sessie bevat altijd alle begrippen van het hoofdstuk (PE) of van de paragraaf (Pincode).
+// Na de sessie: door naar de opgaven. Heeft een paragraaf een schema in de data, dan vult de leerling
+// dat aan het eind van de sessie in.
 //
 // Gegevens: begrippen-<module>.json in de hoofdmap.
 // Voortgang: alleen in de browser van de leerling (localStorage), geen inlog.
@@ -45,26 +47,54 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function vandaag() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function schud(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function moduleNr() { var m = MODULE.match(/M(\d+)/); return m ? "Module " + m[1] : MODULE; }
+  function moduleNr() { if (DATA && DATA.label) return DATA.label; var m = MODULE.match(/M(\d+)/); return m ? "Module " + m[1] : MODULE; }
+
+  /* ---------------- per hoofdstuk of per paragraaf ---------------- */
+  // Heeft de data paragrafen (zoals Pincode), dan oefen je per paragraaf. Anders per hoofdstuk (zoals PE).
+  function perPar() { return !!(DATA && DATA.hoofdstukken.some(function (h) { return h.paragrafen && h.paragrafen.length; })); }
+  function woord() { return perPar() ? "paragraaf" : "hoofdstuk"; }
+  function eenheidVan(b) { return perPar() ? b.paragraaf : b.hoofdstuk; }
+  function eenheidNaam(e) { return perPar() ? "§" + e : "hoofdstuk " + e; }
+  function schemaVan(e) { return perPar() ? (DATA.schemas || []).filter(function (x) { return x.paragraaf === e; })[0] : null; }
+  function ruim() { return !!(DATA && DATA.typfouten === "ruim"); }
 
   /* ---------------- tekst vergelijken ---------------- */
   function norm(t) {
-    return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    var n = String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/&/g, " en ").replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    return ruim() ? klank(n) : n;
   }
+  // Ruim (data: "typfouten": "ruim"): woorden die hetzelfde klinken tellen als gelijk, aan beide kanten.
+  // Zo zijn "konkurentie", "acijns", "belastingdinst" en "hij betaald" geen fout meer.
+  function klank(n) {
+    return n.split(" ").map(function (w) {
+      if (w === "niet" || w === "geen") return w;   // ontkenningen blijven herkenbaar
+      return w.replace(/ph/g, "f").replace(/ch/g, "\u0001").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/\u0001/g, "ch")
+        .replace(/ei/g, "ij").replace(/y/g, "ij").replace(/ou/g, "au").replace(/ie/g, "i")
+        .replace(/([a-z])\1+/g, "$1").replace(/(dt|d)$/, "t");
+    }).join(" ");
+  }
+  // Afstand tussen twee woorden. Twee letters omgedraaid ("bealsting") telt als één fout.
   function lev(a, b) {
     var m = a.length, n = b.length; if (!m) return n; if (!n) return m;
-    var v = []; for (var j = 0; j <= n; j++) v[j] = j;
-    for (var i = 1; i <= m; i++) { var r = [i]; for (j = 1; j <= n; j++) r[j] = Math.min(v[j] + 1, r[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = r; }
-    return v[n];
+    var d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
   }
   // Staat dit woord (of het begin ervan) in de tekst? "woord$" = precies dat woord.
   // Tikfouten: een woord van 5 letters of meer mag één letter verschillen (bijv. "homgeen", "konsument").
+  // Bij ruim mag een woord van 8 letters of meer twee letters verschillen.
   // Zinsdelen van meer woorden mogen tot twee extra woorden ertussen hebben ("niet worden meegerekend").
   function lijkt(w, a) {
     if (w.indexOf(a) === 0) return true;
-    if (a.length < 5) return false;
-    for (var L = a.length - 1; L <= a.length + 1; L++) if (w.length >= L && lev(w.slice(0, L), a) <= 1) return true;
+    var tol = a.length < 5 ? 0 : ruim() && a.length >= 8 ? 2 : 1;
+    if (!tol) return false;
+    for (var L = a.length - tol; L <= a.length + tol; L++) if (w.length >= L && lev(w.slice(0, L), a) <= tol) return true;
     return false;
   }
   function vind(t, alt) {
@@ -133,7 +163,11 @@
   function heeftElement(tekst, e) {
     var t = norm(tekst); if (!t) return false;
     var ontkend = e.ontkenning || /(^| )(niet|geen|niemand|zonder|nooit)( |$)/.test(norm(e.tekst));
-    var zonder = ontkend ? t : t.replace(/(^| )(niet|geen) [a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    var gestript = t.replace(/(^| )(niet|geen) [a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    var zonder = ontkend ? t : gestript;
+    // "tegendeel" in de data: zinsdelen die juist het omgekeerde zeggen ("lager percentage" bij progressief).
+    // Staat er zo'n zinsdeel in het antwoord, dan telt dit kernelement niet. (Het oude veld "fout" wordt niet gebruikt.)
+    if ((e.tegendeel || []).some(function (a) { return vind(/^(niet|geen) /.test(norm(a)) ? t : gestript, a); })) return false;
     return alternatieven(e).some(function (a) { return vind(/^(niet|geen) /.test(norm(a)) ? t : zonder, a); });
   }
   function label(e) { var t = e.chip || e.tekst; return /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
@@ -156,7 +190,7 @@
   function bs(id) { return st.b[id] || (st.b[id] = { s: 0, dag: "", f: 0 }); }
 
   function actief(b) { return b.elementen && b.elementen.length > 0; }
-  function inHoofdstuk(h) { return DATA.begrippen.filter(function (b) { return b.hoofdstuk === h && actief(b); }); }
+  function inEenheid(e) { return DATA.begrippen.filter(function (b) { return eenheidVan(b) === e && actief(b); }); }
   /* ---------------- module openen (aangeroepen door keuzemenu.js) ---------------- */
   window.KEUZE_TOON = function (item) { openModule(item.module); };
   window.KEUZE_SLUIT = function () { s = null; actie = vink = null; doos.innerHTML = ""; };
@@ -181,14 +215,21 @@
   /* ---------------- overzicht ---------------- */
   function overzicht() {
     s = null; actie = vink = null; sluitKnop(true);
-    var rijen = DATA.hoofdstukken.map(function (h) {
-      var lijst = inHoofdstuk(h.nr);
+    function rij(e, naam, titel) {
+      var lijst = inEenheid(e);
       if (!lijst.length) return "";
       var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
-      var knop = '<button class="rm-cta" data-h="' + h.nr + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
-      return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">Hoofdstuk ' + h.nr + ' <span>' + esc(h.titel) + '</span></div>' +
+      var sch = schemaVan(e), schKlaar = sch && st.schema && st.schema[sch.id];
+      var knop = '<button class="rm-cta" data-h="' + e + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
+      return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + naam + ' <span>' + esc(titel) + '</span></div>' +
         '<div class="bt-balk dun"><b style="width:' + Math.round(p / lijst.length * 100) + '%"></b></div>' +
-        '<div class="bt-zacht klein">' + p + " van " + lijst.length + " geleerd</div></div>" + knop + "</div>";
+        '<div class="bt-zacht klein">' + p + " van " + lijst.length + " geleerd" +
+        (sch ? ' · <button class="bt-link klein" data-schema="' + e + '">Schema' + (schKlaar ? " ✓" : "") + "</button>" : "") + "</div></div>" + knop + "</div>";
+    }
+    var rijen = DATA.hoofdstukken.map(function (h) {
+      if (!perPar()) return rij(h.nr, "Hoofdstuk " + h.nr, h.titel);
+      return '<div class="bt-hkop">Hoofdstuk ' + h.nr + " <span>" + esc(h.titel) + "</span></div>" +
+        (h.paragrafen || []).map(function (p) { return rij(p.nr, "§" + p.nr, p.titel); }).join("");
     }).join("");
     doos.innerHTML =
       '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
@@ -198,13 +239,16 @@
       "<p><b>Zo werkt het.</b> Je ziet een begrip. Zeg de definitie in je hoofd of hardop en klik op Toon definitie. Vink daarna aan welke onderdelen je wist.</p>" +
       "<p><b>Soms moet je typen.</b> Bij een typvraag kijkt de trainer zelf welke stukken in jouw antwoord staan.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over: je leest hem, hij verdwijnt en je typt hem uit je hoofd. Daarna komt het begrip later nog een keer terug.</p>" +
-      "<p><b>Geleerd.</b> Je oefent steeds alle begrippen van het hoofdstuk. Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna komt het belangrijkste: het begrip gebruiken in de opgaven.</p>" +
+      "<p><b>Geleerd.</b> Je oefent steeds alle begrippen van de " + woord() + ". Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna komt het belangrijkste: het begrip gebruiken in de opgaven.</p>" +
+      (perPar() && (DATA.schemas || []).length ? "<p><b>Schema.</b> Bij sommige paragrafen vul je aan het eind een schema in. Zo zie je hoe de begrippen met elkaar samenhangen.</p>" : "") +
+      (DATA.begrippen.some(function (b) { return b.nietInBoek; }) ? "<p><b>Niet in je boek.</b> Sommige begrippen staan niet als begrip in je boek. Die moet je wel kennen voor de SE's en het examen.</p>" : "") +
       "<p><b>Pdf.</b> Hierin staan alle begrippen die je al hebt geoefend maar nog niet hebt geleerd, met de opgaven erbij.</p>" +
       "<p><b>Sneltoetsen.</b> Spatie: definitie tonen. 1 t/m 4: onderdelen aanvinken. Enter: verder.</p>" +
       "<p><b>Ander apparaat?</b> Je voortgang staat alleen in deze browser. Met Voortgang meenemen krijg je een nummer of code. Schrijf die op in je schrift en vul hem in op een andere computer.</p>" +
       "<p><b>Klopt er iets niet?</b> Staat er een fout in een definitie, of keurt de trainer een goed antwoord af? Klik dan bij dat begrip op Klopt er iets niet?</p>" +
       '<p><button class="bt-link" id="btWisKnop">Voortgang wissen</button></p></div>';
-    doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(+k.dataset.h); }; });
+    doos.querySelectorAll("[data-h]").forEach(function (k) { k.onclick = function () { startSessie(perPar() ? k.dataset.h : +k.dataset.h); }; });
+    doos.querySelectorAll("[data-schema]").forEach(function (k) { k.onclick = function () { s = null; toonSchema(schemaVan(k.dataset.schema), null); }; });
     document.getElementById("btUitlegKnop").onclick = function () { var u = document.getElementById("btUitleg"); u.hidden = !u.hidden; };
     document.getElementById("btPdfKnop").onclick = function () { pdfDialoog(null); };
     document.getElementById("btMeeKnop").onclick = meenemenDialoog;
@@ -216,7 +260,7 @@
 
   /* ---------------- sessie ---------------- */
   function startSessie(h) {
-    var lijst = schud(inHoofdstuk(h).map(function (b) { return b.id; }));
+    var lijst = schud(inEenheid(h).map(function (b) { return b.id; }));
     if (!lijst.length) return overzicht();
     // Typvraag: altijd als het begrip vandaag geleerd kan worden (al één dag goed), anders ongeveer 1 op de 5.
     var typen = {}, nu = vandaag();
@@ -257,7 +301,7 @@
     var typ = s.typen[b.id] && s.fout.indexOf(b.id) < 0;
     if (typ) {
       var x0 = bs(b.id), kanParaat = x0.s === 1 && x0.goedDag !== vandaag();
-      toon(kaartKop(b, "typ") + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">' +
+      toon(kaartKop(b, "typ") + '<div class="bt-begrip">' + esc(b.begrip) + '</div>' + nib(b) + '<p class="bt-zacht">' +
         (kanParaat ? "Typ de definitie. Heb je hem goed, dan heb je dit begrip geleerd." : "Typ de definitie in je eigen woorden.") + "</p>" +
         '<textarea class="bt-invoer" id="btTyp" spellcheck="false" autocomplete="off"></textarea>' + knop("Controleer", "btVerder"));
       var t = document.getElementById("btTyp");
@@ -266,12 +310,14 @@
       document.getElementById("btVerder").onclick = function () { if (!t.value.trim()) return t.focus(); check(b, t.value.trim()); };
       actie = null; vink = null;
     } else {
-      toon(kaartKop(b, s.fout.indexOf(b.id) >= 0 ? "terug" : null) + '<div class="bt-begrip">' + esc(b.begrip) + '</div><p class="bt-zacht">Zeg de definitie in je hoofd of hardop.</p>' + knop("Toon definitie", "btVerder"));
+      toon(kaartKop(b, s.fout.indexOf(b.id) >= 0 ? "terug" : null) + '<div class="bt-begrip">' + esc(b.begrip) + '</div>' + nib(b) + '<p class="bt-zacht">Zeg de definitie in je hoofd of hardop.</p>' + knop("Toon definitie", "btVerder"));
       document.getElementById("btVerder").onclick = function () { check(b, null); };
       actie = function () { check(b, null); }; vink = null;
     }
   }
 
+  // Label bij begrippen die niet als begrip in het boek staan (groen in de begrippenlijst)
+  function nib(b) { return b.nietInBoek ? '<div class="bt-nib">' + esc(DATA.nietInBoekTekst || "Staat niet als begrip in je boek: wel kennen voor SE en examen") + "</div>" : ""; }
   function weetje(b) {
     var t = b.weetje || b.kenmerken;
     var meld = MELD_FORMULIER.url ? '<button class="bt-link bt-meld" data-meld="' + esc(b.id) + '">Klopt er iets niet?</button>' : "";
@@ -282,7 +328,7 @@
   function check(b, getypt) {
     var auto = getypt !== null;
     var aan = b.elementen.map(function (e) { return auto ? heeftElement(getypt, e) : false; });
-    toon(kaartKop(b, auto ? "typ" : null) + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" +
+    toon(kaartKop(b, auto ? "typ" : null) + '<div class="bt-begrip klein">' + esc(b.begrip) + "</div>" + nib(b) +
       (auto ? '<div class="bt-jij"><span>Jij typte</span>' + esc(getypt) + "</div>" : "") +
       '<div class="bt-def">' + esc(b.definitie) + "</div>" + weetje(b) +
       '<p class="bt-vraag">' + (auto ? "Dit stond in jouw antwoord:" : "Vink aan welke onderdelen je wist.") + "</p>" +
@@ -364,12 +410,18 @@
 
   function geenPlakken(el) { ["paste", "drop"].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); }); }); }
 
+  // "H5 §1 opg. 3" wordt "opgave 3 van §5.1" (Pincode) of "H5 §1 opgave 3" (PE).
+  function ref(r) {
+    var m = r.match(/^H(\d+) §(\d+) opg\. (\d+)$/);
+    if (m && perPar()) return "opgave " + m[3] + " van §" + m[1] + "." + m[2];
+    return r.replace("opg.", "opgave");
+  }
   // Eén opgave om het begrip toe te passen: liefst uit het oefenboekje, anders uit het boek.
   function eersteOpgave(b) {
     var o = b.opgaven || {};
     if (o.oefenboekje && o.oefenboekje.length) return "opgave " + o.oefenboekje[0] + " uit het oefenboekje";
-    if (o.boek && o.boek.length) return o.boek[0].replace("opg.", "opgave") + " uit het boek";
-    return "een opgave uit hoofdstuk " + b.hoofdstuk;
+    if (o.boek && o.boek.length) return ref(o.boek[0]) + " uit het boek";
+    return "een opgave uit " + eenheidNaam(eenheidVan(b));
   }
   // Twee opgaven uit het oefenboekje die bij deze begrippen horen (die het vaakst voorkomen), anders uit het boek.
   function sessieOpgaven(lijst) {
@@ -380,8 +432,14 @@
     }
     var ob = top("oefenboekje");
     if (ob.length) { ob.sort(function (a, c) { return a - c; }); return (ob.length > 1 ? "opgave " + ob[0] + " en " + ob[1] : "opgave " + ob[0]) + " uit het oefenboekje"; }
-    var bk = top("boek").map(function (r) { return r.replace("opg.", "opgave"); });
-    return bk.length ? bk.join(" en ") + " uit het boek" : "";
+    var bk = top("boek");
+    // twee opgaven uit dezelfde paragraaf: "opgave 4 en 5 van §5.3"
+    var m1 = bk[0] && bk[0].match(/^(H\d+ §\d+) opg\. (\d+)$/), m2 = bk[1] && bk[1].match(/^(H\d+ §\d+) opg\. (\d+)$/);
+    if (perPar() && m1 && m2 && m1[1] === m2[1]) {
+      var nrs = [+m1[2], +m2[2]].sort(function (a, c) { return a - c; });
+      return "opgave " + nrs[0] + " en " + nrs[1] + ref(bk[0]).replace(/^opgave \d+/, "") + " uit het boek";
+    }
+    return bk.length ? bk.map(ref).join(" en ") + " uit het boek" : "";
   }
 
   /* ---------------- einde ---------------- */
@@ -393,24 +451,27 @@
       var groep = {}, volgorde = [];
       o.boek.forEach(function (r) {
         var m = r.match(/^(H\d+ §\d+) opg\. (\d+)$/); if (!m) return;
+        if (perPar()) m[1] = m[1].replace(/^H(\d+) §(\d+)$/, "§$1.$2");
         if (!groep[m[1]]) { groep[m[1]] = []; volgorde.push(m[1]); }
         groep[m[1]].push(m[2]);
       });
       delen.push("Boek " + volgorde.map(function (k) { var l = groep[k]; return k + " opg. " + (l.length > 1 ? l.slice(0, -1).join(", ") + " en " + l[l.length - 1] : l[0]); }).join("; "));
     }
-    return delen.length ? delen.join(" · ") : "Opgaven hoofdstuk " + b.hoofdstuk + " in het boek";
+    return delen.length ? delen.join(" · ") : "Opgaven " + eenheidNaam(eenheidVan(b)) + " in het boek";
   }
   function einde() {
     if (!s) return overzicht();
+    // Hele paragraaf geoefend en is er een schema? Dan eerst het schema, daarna het eindscherm.
+    if (!s.schemaGehad && s.klaar.length === s.totaal && schemaVan(s.h)) { s.schemaGehad = true; return toonSchema(schemaVan(s.h), einde); }
     stuurStand();
-    var h = s.h, lijst = inHoofdstuk(h);
+    var h = s.h, lijst = inEenheid(h);
     var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
     var afgemaakt = s.klaar.length === s.totaal;
     var fout = s.fout.map(function (id) { return DATA.begrippen.filter(function (b) { return b.id === id; })[0]; });
     var opg = sessieOpgaven(fout.length ? fout : lijst);
     var zin = afgemaakt ? s.direct.length + " van de " + s.totaal + " had je direct goed." :
       "Je hebt " + s.klaar.length + " van de " + s.totaal + " begrippen geoefend. " + s.direct.length + " had je direct goed.";
-    if (p === lijst.length) zin += " Je hebt alle begrippen van dit hoofdstuk geleerd.";
+    if (p === lijst.length) zin += " Je hebt alle begrippen van deze " + woord() + " geleerd.";
     var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.") + " Onderstreep in je antwoord de begrippen die je gebruikt.";
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
@@ -425,6 +486,128 @@
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
     doos.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* ---------------- schema invullen (einde van een paragraaf) ---------------- */
+  // De leerling typt eerst zelf. Na de eerste controle verschijnt een woordenbank (de goede begrippen
+  // plus een paar lokkers); klikken op een woord zet het in het vak waar de cursor staat.
+  function vakGoed(invoer, goed) {
+    var m = norm(invoer).replace(/^(de|het|een) /, "");
+    if (!m) return false;
+    return goed.some(function (g) {
+      g = norm(g);
+      var tol = ruim() ? (g.length >= 8 ? 2 : g.length >= 4 ? 1 : 0) : (g.length >= 5 ? 1 : 0);
+      return m === g || lev(m, g) <= tol;
+    });
+  }
+  function vak(k) { return '<input class="bt-vak" data-v="' + k + '" autocomplete="off" spellcheck="false" aria-label="Vak invullen">'; }
+  function schemaHtml(sc) {
+    var f = sc.vast || {};
+    if (sc.type === "sectoren") return '<div class="bt-sch-sect">' +
+      '<div class="bt-sch-blok">' + vak("links") + '<p><b>bestaat uit</b>' + esc(f.linksBestaat) + '</p><p><b>doel</b>' + esc(f.linksDoel) + '</p><p><b>levert</b>' + vak("levert") + "</p></div>" +
+      '<div class="bt-sch-pijlen"><div>' + vak("naarRechts") + '<span class="bt-sch-pijl">→</span></div><div><span class="bt-sch-pijl">←</span>' + vak("naarLinks") + "</div></div>" +
+      '<div class="bt-sch-blok">' + vak("rechts") + '<p><b>bestaat uit</b>' + esc(f.rechtsBestaat) + '</p><p><b>doel</b>' + esc(f.rechtsDoel) + '</p><p><b>concurrentie heet</b>' + vak("markt") + "</p></div></div>";
+    if (sc.type === "boom-sociale-zekerheid") return '<div class="bt-sch-boom">' +
+      '<div class="bt-sch-top">' + vak("top") + "</div>" +
+      '<div class="bt-sch-twee">' +
+        '<div class="bt-sch-tak">' + vak("verz") + '<div class="bt-sch-geel">betaald met' + vak("verzBetaald") + "</div>" +
+          '<div class="bt-sch-twee gelijk">' +
+            '<div class="bt-sch-tak">' + vak("volks") + '<div class="bt-sch-geel">betaald door' + vak("volksDoor") + '</div><div class="bt-sch-vb">' + esc(f.volksVb) + "</div></div>" +
+            '<div class="bt-sch-tak">' + vak("werkn") + '<div class="bt-sch-geel">betaald door' + vak("werknDoor") + '</div><div class="bt-sch-vb">' + esc(f.werknVb) + "</div></div>" +
+          "</div></div>" +
+        '<div class="bt-sch-tak">' + vak("voorz") + '<div class="bt-sch-geel">betaald met' + vak("voorzBetaald") + '</div><div class="bt-sch-vb">' + esc(f.voorzVb) + "</div></div>" +
+      "</div></div>";
+    if (sc.type === "drie-tarieven") {
+      var lijn = { stijgt: "M14 70 L112 18", gelijk: "M14 44 L112 44", daalt: "M14 18 L112 70" };
+      var graf = function (k) {
+        return '<div><svg viewBox="0 0 122 88" aria-hidden="true"><path d="M14 6 V78 H118" fill="none" stroke="#1C3A5E" stroke-width="1.6"/>' +
+          '<path d="' + lijn[k] + '" stroke="#C57B5C" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+          '<text x="18" y="12" font-size="8.5" fill="#41607F">% belasting</text><text x="82" y="87" font-size="8.5" fill="#41607F">inkomen</text></svg>' + vak(k) + "</div>";
+      };
+      var zin = esc(f.nlZin || "").split("___");
+      return '<div class="bt-sch-drie">' + graf("stijgt") + graf("gelijk") + graf("daalt") + "</div>" +
+        '<p class="bt-sch-zin">' + zin[0] + vak("nl") + (zin[1] || "") + "</p>";
+    }
+    return "";
+  }
+  function toonSchema(sc, daarna) {
+    actie = vink = null; sluitKnop(false);
+    var sleutels = Object.keys(sc.vakken), goedVak = {}, eersteKeer = null, bank = null, laatste = null;
+    doos.innerHTML = '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">' + (daarna ? "Overslaan" : "Terug") + "</button></div>" +
+      '<div class="bt-kaart bt-schema">' +
+      '<div class="bt-kaartkop"><span class="bt-typ">Schema · §' + esc(sc.paragraaf) + "</span></div>" +
+      '<div class="bt-begrip klein">' + esc(sc.titel) + "</div>" +
+      '<p class="bt-zacht">' + esc(sc.opdracht) + " Typ de begrippen zelf. Lukt het niet, klik dan op Controleer: daarna krijg je een woordenbank.</p>" +
+      '<div class="bt-sch">' + schemaHtml(sc) + "</div>" +
+      '<div class="bt-bank" id="btBank" hidden></div>' +
+      '<div class="bt-melding" id="btSchMelding"></div>' +
+      knop("Controleer", "btVerder") + "</div>";
+    document.getElementById("btStop").onclick = function () { if (daarna) daarna(); else overzicht(); };
+    var velden = [].slice.call(doos.querySelectorAll(".bt-vak"));
+    velden.forEach(function (v, i) {
+      v.addEventListener("focus", function () { laatste = v; });
+      v.addEventListener("input", function () { v.classList.remove("fout"); });
+      v.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var volgend = velden.slice(i + 1).concat(velden.slice(0, i)).filter(function (x) { return !x.disabled && !x.value.trim(); })[0];
+        if (volgend) volgend.focus(); else document.getElementById("btVerder").click();
+      });
+    });
+    if (velden[0]) velden[0].focus();
+    function maakBank() {
+      if (bank === null) {
+        var woorden = sleutels.map(function (k) { return sc.vakken[k].goed[0]; }).concat(sc.lokkers || []);
+        bank = schud(woorden.filter(function (w, i) { return woorden.indexOf(w) === i; }));
+      }
+      // woorden die al goed in het schema staan, verdwijnen uit de woordenbank
+      var gebruikt = Object.keys(goedVak).map(function (k) { return sc.vakken[k].goed[0]; });
+      var el = document.getElementById("btBank");
+      el.innerHTML = '<span class="bt-zacht klein">Woordenbank: klik op een woord om het in te vullen.</span><div>' +
+        bank.filter(function (w) { return gebruikt.indexOf(w) < 0; }).map(function (w) { return '<button class="bt-chip" type="button">' + esc(w) + "</button>"; }).join("") + "</div>";
+      el.hidden = false;
+      el.querySelectorAll(".bt-chip").forEach(function (c) {
+        c.onmousedown = function (e) { e.preventDefault(); };   // focus blijft in het vak
+        c.onclick = function () {
+          var doel = laatste && !laatste.disabled ? laatste : velden.filter(function (x) { return !x.disabled; })[0];
+          if (!doel) return;
+          doel.value = c.textContent; doel.classList.remove("fout");
+          var volgend = velden.filter(function (x) { return !x.disabled && !x.value.trim(); })[0];
+          if (volgend) volgend.focus(); else doel.focus();
+        };
+      });
+    }
+    document.getElementById("btVerder").onclick = function () {
+      var leeg = velden.filter(function (v) { return !v.disabled && !v.value.trim(); });
+      if (leeg.length && bank === null && leeg.length === velden.length) { leeg[0].focus(); return; }
+      velden.forEach(function (v) {
+        if (v.disabled) return;
+        var k = v.dataset.v;
+        if (vakGoed(v.value, sc.vakken[k].goed)) { goedVak[k] = true; v.value = sc.vakken[k].goed[0]; v.disabled = true; v.classList.add("goed"); }
+        else v.classList.add("fout");
+      });
+      var n = Object.keys(goedVak).length;
+      if (eersteKeer === null) eersteKeer = n;
+      var m = document.getElementById("btSchMelding");
+      if (n < sleutels.length) {
+        m.textContent = (sleutels.length - n) + (sleutels.length - n === 1 ? " vak klopt nog niet." : " vakken kloppen nog niet.") + " Verbeter de rode vakken.";
+        maakBank();
+        var fout = velden.filter(function (v) { return !v.disabled; })[0]; if (fout) fout.focus();
+        return;
+      }
+      st.schema = st.schema || {};
+      st.schema[sc.id] = { dag: vandaag(), eersteKeer: eersteKeer, van: sleutels.length };
+      bewaar();
+      m.textContent = "";
+      document.getElementById("btBank").hidden = true;
+      var knopEl = document.getElementById("btVerder");
+      knopEl.insertAdjacentHTML("beforebegin", '<div class="bt-goed"><i></i>Schema compleet</div><p class="bt-zacht">' +
+        (eersteKeer === sleutels.length ? "Alles in één keer goed." : eersteKeer + " van de " + sleutels.length + " vakken had je in één keer goed.") +
+        " Kijk nog even naar het schema: zo hangen deze begrippen samen.</p>");
+      knopEl.textContent = "Verder";
+      knopEl.onclick = function () { if (daarna) daarna(); else overzicht(); };
+      knopEl.focus();
+    };
+  }
+
   /* ---------------- foutmelding ---------------- */
   function koppelMeld(b, getypt) {
     var k = doos.querySelector("[data-meld]"); if (!k) return;
@@ -449,17 +632,19 @@
   // 0 = nog niet geleerd, 1 = één dag goed, 2 = geleerd. Daarachter een controlegetal, zodat
   // een overschrijffout wordt herkend. Let op: verander je de begrippenlijst, dan kloppen oude codes niet meer.
   var TEKENS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  // Bij meer dan 48 begrippen past het niet in 16 tekens: dan wordt de code langer (steeds 4 tekens erbij).
+  function codeLengte() { var bits = DATA.begrippen.length * Math.log2(3) + 3; return Math.max(16, Math.ceil(bits / 5 / 4) * 4); }
   function maakCode() {
     var n = 0n;
     DATA.begrippen.forEach(function (b) { var x = st.b[b.id]; n = n * 3n + BigInt(x ? Math.min(x.s || 0, 2) : 0); });
     n = n * 8n + n % 7n;
     var t = "";
-    for (var i = 0; i < 16; i++) { t = TEKENS[Number(n % 32n)] + t; n = n / 32n; }
+    for (var i = 0; i < codeLengte(); i++) { t = TEKENS[Number(n % 32n)] + t; n = n / 32n; }
     return t.match(/.{4}/g).join("-");
   }
   function leesCode(tekst) {
     var t = String(tekst).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V");
-    if (t.length !== 16) return null;
+    if (t.length !== codeLengte()) return null;
     var n = 0n;
     for (var i = 0; i < t.length; i++) { var k = TEKENS.indexOf(t[i]); if (k < 0) return null; n = n * 32n + BigInt(k); }
     var c = n % 8n, data = n / 8n;
@@ -484,7 +669,7 @@
       "<p>Dit is jouw code. Schrijf hem op in je schrift, zodat je hem de volgende keer kunt invullen.</p>" +
       '<div class="bt-codeblok">' + code + "</div>" +
       '<p class="bt-tweede"><b>Code invullen.</b> Heb je eerder op een andere computer geoefend? Vul hier die code in.</p>' +
-      '<input class="bt-invoer bt-codeveld" id="btPlak" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24">' +
+      '<input class="bt-invoer bt-codeveld" id="btPlak" placeholder="' + code.replace(/[0-9A-Z]/g, "X") + '" autocomplete="off" spellcheck="false" maxlength="' + (code.length + 8) + '">' +
       '<div class="bt-melding" id="btMeeMelding"></div>',
       [["Sluiten", "bt-licht", null], ["Zet terug", "", function () {
         var tekst = document.getElementById("btPlak").value, m = document.getElementById("btMeeMelding");
@@ -642,17 +827,22 @@
     doc.text(naam ? "Begrippen om te leren: " + naam : "Begrippen om te leren", L, y); y += 7;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
     var datum = new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
-    doc.text("Economie 4 havo · " + moduleNr() + ": " + DATA.titel + " · " + datum, L, y); y += 9;
+    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + DATA.titel + " · " + datum, L, y); y += 9;
     doc.setTextColor(0); doc.setFontSize(10.5);
     var intro = doc.splitTextToSize("Deze begrippen ken je nog niet goed genoeg. Leer de definitie en let vooral op de vetgedrukte stukken: die moeten in je antwoord terugkomen. Maak daarna de opgaven die bij het begrip staan.", B);
     doc.text(intro, L, y); y += intro.length * 5 + 4;
+    var groepen = [];
     DATA.hoofdstukken.forEach(function (h) {
-      var lijst = DATA.begrippen.filter(function (b) { return b.hoofdstuk === h.nr && ids.indexOf(b.id) >= 0; })
+      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
+      else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
+    });
+    groepen.forEach(function (h) {
+      var lijst = DATA.begrippen.filter(function (b) { return eenheidVan(b) === h.nr && ids.indexOf(b.id) >= 0; })
         .sort(function (a, b) { return bs(b.id).f - bs(a.id).f; });
       if (!lijst.length) return;
       ruimte(16);
       doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-      doc.text("Hoofdstuk " + h.nr + ": " + h.titel, L, y); y += 2;
+      doc.text(h.titel, L, y); y += 2;
       doc.setLineWidth(0.2); doc.line(L, y, L + B, y); y += 6;
       lijst.forEach(function (b) {
         doc.setFontSize(10.5);

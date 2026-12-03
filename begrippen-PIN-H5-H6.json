@@ -1,0 +1,3071 @@
+{
+ "module": "PIN-H5-H6",
+ "titel": "Overheid en belasting",
+ "label": "Hoofdstuk 5 en 6",
+ "klas": "4 mavo",
+ "typfouten": "ruim",
+ "hoofdstukken": [
+  {
+   "nr": 5,
+   "titel": "Hoe werkt de overheid?",
+   "paragrafen": [
+    {
+     "nr": "5.1",
+     "titel": "Overheid, burgers en bedrijven"
+    },
+    {
+     "nr": "5.2",
+     "titel": "De overheid en de economie"
+    },
+    {
+     "nr": "5.3",
+     "titel": "Zijn wij sociaal?"
+    },
+    {
+     "nr": "5.4",
+     "titel": "Geld genoeg?"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "titel": "Iedereen betaalt belasting",
+   "paragrafen": [
+    {
+     "nr": "6.1",
+     "titel": "Je inkomen wordt belast"
+    },
+    {
+     "nr": "6.2",
+     "titel": "Hoeveel belasting betaal je?"
+    },
+    {
+     "nr": "6.3",
+     "titel": "Eerlijk zullen we alles delen?"
+    },
+    {
+     "nr": "6.4",
+     "titel": "Iedereen betaalt mee"
+    }
+   ]
+  }
+ ],
+ "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
+ "begrippen": [
+  {
+   "id": "departementen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Departementen",
+   "definitie": "De ministeries, waar het beleid van de overheid wordt voorbereid en uitgevoerd.",
+   "weetje": "Bijvoorbeeld het ministerie van Volksgezondheid, Welzijn en Sport.",
+   "elementen": [
+    {
+     "tekst": "ministeries",
+     "goed": [
+      "minister"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "beleid van de overheid",
+     "goed": [
+      "beleid",
+      "plannen",
+      "wetten"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "voorbereid en uitgevoerd",
+     "goed": [
+      "voorbereid",
+      "voorbereiden",
+      "uitgevoerd",
+      "uitvoer",
+      "gemaakt",
+      "maken"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "parlement",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Parlement",
+   "definitie": "De Eerste Kamer en de Tweede Kamer samen. Het parlement controleert het beleid van de regering.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "Eerste Kamer en de Tweede Kamer",
+     "goed": [
+      "kamer"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "controleert",
+     "goed": [
+      "control",
+      "toezicht",
+      "houdt in de gaten",
+      "checkt"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "collectieve-goederen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Collectieve goederen",
+   "definitie": "Voorzieningen die door de overheid geleverd of betaald worden en waar iedereen gebruik van kan maken.",
+   "weetje": "Bijvoorbeeld dijken, politie, straatverlichting en onderwijs.",
+   "elementen": [
+    {
+     "tekst": "door de overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "rijk$"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "iedereen gebruik van kan maken",
+     "goed": [
+      "iedereen",
+      "alle burgers",
+      "alle mensen",
+      "voor iedereen",
+      "allemaal"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 1",
+     "H5 §1 opg. 2"
+    ]
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "collectieve-sector",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Collectieve sector",
+   "definitie": "Bestaat uit de overheid en de instellingen voor sociale zekerheid. Zij leveren collectieve goederen.",
+   "weetje": "Winst maken is hier geen doel. Een andere naam is de publieke sector.",
+   "elementen": [
+    {
+     "tekst": "de overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "rijk$"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "instellingen voor sociale zekerheid",
+     "goed": [
+      "sociale zekerheid",
+      "uwv",
+      "svb",
+      "instelling",
+      "uitkeringsinstant"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "collectieve goederen",
+     "goed": [
+      "collectie",
+      "voorzieningen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 1",
+     "H5 §1 opg. 2"
+    ]
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "particuliere-sector",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Particuliere sector",
+   "definitie": "Bestaat uit burgers en bedrijven.",
+   "weetje": "Bedrijven in de particuliere sector willen winst maken. Een andere naam is de marktsector.",
+   "elementen": [
+    {
+     "tekst": "burgers",
+     "goed": [
+      "burger",
+      "gezin",
+      "consument",
+      "huishoud",
+      "mensen",
+      "particulier"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bedrijven",
+     "goed": [
+      "bedrijf",
+      "onderneming",
+      "producent",
+      "winkel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 3",
+     "H5 §1 opg. 4",
+     "H5 §1 opg. 5"
+    ]
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "marktwerking",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Marktwerking",
+   "definitie": "Aanbieders van producten concurreren met elkaar om klanten te krijgen.",
+   "weetje": "Bedrijven concurreren op prijs en op kwaliteit.",
+   "elementen": [
+    {
+     "tekst": "Aanbieders",
+     "goed": [
+      "aanbied",
+      "bedrijv",
+      "producent",
+      "verkoper",
+      "winkels"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "concurreren",
+     "goed": [
+      "concurr",
+      "strijden",
+      "wedijver",
+      "beter dan de ander"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "klanten",
+     "goed": [
+      "klant",
+      "kopers",
+      "consument"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 3",
+     "H5 §1 opg. 4",
+     "H5 §1 opg. 5"
+    ]
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "privatisering",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Privatisering",
+   "definitie": "Een taak van de overheid wordt voortaan uitgevoerd door particuliere bedrijven.",
+   "weetje": "Het omgekeerde heet nationalisering.",
+   "elementen": [
+    {
+     "tekst": "taak van de overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "gemeente"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "particuliere bedrijven",
+     "goed": [
+      "particulier",
+      "priv",
+      "commerci",
+      "markt",
+      "gewone bedrijv"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 6",
+     "H5 §1 opg. 7",
+     "H5 §1 opg. 8"
+    ]
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "nationalisering",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Nationalisering",
+   "definitie": "Een particulier bedrijf wordt overgenomen door de overheid.",
+   "weetje": "Het omgekeerde heet privatisering. Voorbeeld: in 2008 nam de overheid ABN AMRO over.",
+   "elementen": [
+    {
+     "tekst": "particulier bedrijf",
+     "goed": [
+      "particulier",
+      "priv",
+      "bedrijf",
+      "onderneming",
+      "bank"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "overgenomen door de overheid",
+     "goed": [
+      "overgenomen",
+      "overnam",
+      "overneem",
+      "gekocht",
+      "koopt",
+      "eigendom van de overheid",
+      "in handen van de overheid"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 6",
+     "H5 §1 opg. 7",
+     "H5 §1 opg. 8"
+    ]
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "subsidie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Subsidie",
+   "definitie": "Financiële steun van de overheid bij de aankoop van bepaalde goederen.",
+   "weetje": "Het doel: mensen moeten meer van deze producten kopen, zoals een warmtepomp of een elektrische auto.",
+   "elementen": [
+    {
+     "tekst": "Financiële steun",
+     "goed": [
+      "steun",
+      "bijdrage",
+      "korting",
+      "financ",
+      "geld",
+      "vergoeding"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "van de overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "rijk$"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 9",
+     "H5 §1 opg. 10"
+    ]
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "accijns",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "begrip": "Accijns",
+   "definitie": "Extra belasting die de overheid heft op schadelijke producten.",
+   "weetje": "Het doel: mensen moeten minder van deze producten kopen. Accijns zit verwerkt in de prijs.",
+   "elementen": [
+    {
+     "tekst": "Extra belasting",
+     "goed": [
+      "belasting",
+      "heff"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "schadelijke producten",
+     "goed": [
+      "schadelijk",
+      "ongezond",
+      "slecht",
+      "alcohol",
+      "tabak",
+      "sigaret",
+      "brandstof",
+      "benzine",
+      "vervuil"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §1 opg. 9",
+     "H5 §1 opg. 10"
+    ]
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "planeconomie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Planeconomie",
+   "definitie": "De overheid bepaalt wat, hoeveel en door wie er geproduceerd wordt en voor welke prijs.",
+   "weetje": "Voorbeelden: Noord-Korea en Cuba.",
+   "elementen": [
+    {
+     "tekst": "De overheid bepaalt",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "rijk$"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "wat, hoeveel en door wie er geproduceerd wordt",
+     "goed": [
+      "produc",
+      "geproduc",
+      "gemaakt",
+      "maken",
+      "hoeveel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "voor welke prijs",
+     "goed": [
+      "prijs",
+      "prijzen",
+      "kost"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 1",
+     "H5 §2 opg. 2"
+    ]
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "vrijemarkteconomie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Vrijemarkteconomie",
+   "definitie": "Vraag en aanbod bepalen de prijs en de overheid grijpt niet in.",
+   "weetje": "Een totale vrijemarkteconomie bestaat nergens.",
+   "elementen": [
+    {
+     "tekst": "Vraag en aanbod",
+     "goed": [
+      "vraag",
+      "aanbod",
+      "de markt",
+      "markt bepaalt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "de overheid grijpt niet in",
+     "goed": [
+      "niet in",
+      "geen invloed",
+      "geen regels",
+      "niet ingrijp",
+      "zonder overheid",
+      "geen overheid",
+      "niks te zeggen",
+      "niets te zeggen",
+      "niet mee bemoei",
+      "bemoeit zich niet"
+     ],
+     "tegendeel": [
+      "grijpt in als",
+      "soms in",
+      "wel in"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 1",
+     "H5 §2 opg. 2"
+    ]
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "sociale-markteconomie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Sociale markteconomie",
+   "definitie": "Bedrijven bepalen zelf wat ze verkopen, maar als het nodig is grijpt de overheid in.",
+   "weetje": "Zo is Nederland geregeld: de overheid zorgt bijvoorbeeld voor een minimumloon en voor uitkeringen.",
+   "elementen": [
+    {
+     "tekst": "Bedrijven bepalen zelf",
+     "goed": [
+      "bedrijven",
+      "zelf",
+      "vraag en aanbod",
+      "markt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "als het nodig is grijpt de overheid in",
+     "goed": [
+      "ingrijp",
+      "grijpt in",
+      "grijpt de overheid in",
+      "soms in",
+      "nodig is",
+      "regels",
+      "bijsturen",
+      "stuurt bij"
+     ],
+     "tegendeel": [
+      "niet in",
+      "nooit"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 3",
+     "H5 §2 opg. 4"
+    ]
+   },
+   "volgorde": 13
+  },
+  {
+   "id": "centraal-planbureau",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Centraal Planbureau (CPB)",
+   "definitie": "Onderzoekt de mogelijke gevolgen van economische maatregelen van de overheid.",
+   "weetje": "Het CPB is onafhankelijk. Het rekent bijvoorbeeld de verkiezingsprogramma's van partijen door.",
+   "elementen": [
+    {
+     "tekst": "Onderzoekt",
+     "goed": [
+      "onderzo",
+      "bereken",
+      "voorspel",
+      "rekent",
+      "kijkt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "gevolgen",
+     "goed": [
+      "gevolg",
+      "effect",
+      "uitwerking",
+      "wat er gebeurt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "maatregelen van de overheid",
+     "goed": [
+      "maatregel",
+      "beleid",
+      "plannen",
+      "overheid",
+      "regering",
+      "partijen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 5",
+     "H5 §2 opg. 6"
+    ]
+   },
+   "volgorde": 14
+  },
+  {
+   "id": "sociaal-economische-raad",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Sociaal-Economische Raad (SER)",
+   "definitie": "Adviseert de regering over sociaaleconomische onderwerpen, zoals werkgelegenheid en lonen.",
+   "weetje": "De SER is onafhankelijk. Er zitten werkgevers, werknemers en deskundigen in.",
+   "elementen": [
+    {
+     "tekst": "Adviseert de regering",
+     "goed": [
+      "advi",
+      "raad geeft",
+      "raadgev"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "sociaaleconomische onderwerpen",
+     "goed": [
+      "sociaal",
+      "werkgelegenheid",
+      "lonen",
+      "loon",
+      "uitkering",
+      "pensioen",
+      "werk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 5",
+     "H5 §2 opg. 6"
+    ]
+   },
+   "volgorde": 15
+  },
+  {
+   "id": "bruto-binnenlands-product",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Bruto binnenlands product (bbp)",
+   "definitie": "De totale waarde van alle goederen en diensten die in een jaar in een land geproduceerd worden.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "totale waarde",
+     "goed": [
+      "waarde",
+      "totaal",
+      "alles bij elkaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "goederen en diensten",
+     "goed": [
+      "goederen",
+      "diensten",
+      "producten",
+      "product",
+      "productie",
+      "geproduc"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "in een jaar",
+     "goed": [
+      "jaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "in een land",
+     "goed": [
+      "land",
+      "nederland"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 7",
+     "H5 §2 opg. 8"
+    ]
+   },
+   "volgorde": 16
+  },
+  {
+   "id": "economische-groei",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Economische groei",
+   "definitie": "Het bbp is hoger dan een jaar eerder: er wordt meer geproduceerd.",
+   "weetje": "Bij economische groei stijgen meestal de inkomsten van de overheid, bijvoorbeeld uit btw en loonbelasting.",
+   "elementen": [
+    {
+     "tekst": "Het bbp",
+     "goed": [
+      "bbp",
+      "productie",
+      "produc",
+      "geproduc",
+      "nationaal inkomen",
+      "binnenlands product"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "hoger dan een jaar eerder",
+     "goed": [
+      "hoger",
+      "meer",
+      "stijg",
+      "groei",
+      "toename",
+      "neemt toe",
+      "groter"
+     ],
+     "tegendeel": [
+      "lager",
+      "minder",
+      "daal",
+      "krimp"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 7",
+     "H5 §2 opg. 8"
+    ]
+   },
+   "volgorde": 17
+  },
+  {
+   "id": "recessie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Recessie",
+   "definitie": "De economische groei is twee kwartalen lager dan in de periode ervoor en lager dan gemiddeld.",
+   "weetje": "Let op: bij een recessie is er vaak nog wel groei, maar minder dan normaal.",
+   "elementen": [
+    {
+     "tekst": "twee kwartalen",
+     "goed": [
+      "twee kwart",
+      "2 kwart",
+      "half jaar",
+      "halfjaar",
+      "zes maanden",
+      "6 maanden"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "lager dan in de periode ervoor",
+     "goed": [
+      "lager",
+      "minder",
+      "daal",
+      "kleiner",
+      "valt tegen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "lager dan gemiddeld",
+     "goed": [
+      "gemiddeld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 9"
+    ]
+   },
+   "volgorde": 18
+  },
+  {
+   "id": "economische-crisis",
+   "hoofdstuk": 5,
+   "paragraaf": "5.2",
+   "begrip": "Economische crisis",
+   "definitie": "Het bbp daalt, of een recessie houdt lange tijd aan.",
+   "weetje": "Je hoeft maar één van de twee te noemen: het bbp daalt, of de recessie duurt lang.",
+   "elementen": [
+    {
+     "tekst": "Het bbp daalt, of een recessie houdt lange tijd aan",
+     "goed": [
+      "daal",
+      "krimp",
+      "neemt af",
+      "daling",
+      "recessie houdt",
+      "lange recessie",
+      "recessie lang",
+      "langdurige recessie",
+      "recessie die lang",
+      "lang recessie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §2 opg. 9"
+    ]
+   },
+   "volgorde": 19
+  },
+  {
+   "id": "solidariteitsbeginsel",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Solidariteitsbeginsel",
+   "definitie": "Iedereen met een inkomen staat een deel daarvan af, zodat de sterkeren de zwakkeren helpen.",
+   "weetje": "Voorbeelden: de sociale verzekeringen en de zorgtoeslag.",
+   "elementen": [
+    {
+     "tekst": "staat een deel daarvan af",
+     "goed": [
+      "deel",
+      "afstaan",
+      "staat af",
+      "geeft",
+      "inlever",
+      "betaalt mee",
+      "betalen mee"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "de sterkeren de zwakkeren helpen",
+     "goed": [
+      "zwak",
+      "sterk",
+      "arm",
+      "rijk",
+      "minder geld",
+      "geen inkomen",
+      "helpen",
+      "hulp",
+      "anderen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 1",
+     "H5 §3 opg. 2",
+     "H5 §3 opg. 3"
+    ]
+   },
+   "volgorde": 20
+  },
+  {
+   "id": "sociale-verzekeringen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Sociale verzekeringen",
+   "definitie": "Uitkeringen voor als je zonder inkomen komt te zitten, betaald met sociale premies.",
+   "weetje": "Er zijn twee soorten: volksverzekeringen en werknemersverzekeringen.",
+   "elementen": [
+    {
+     "tekst": "Uitkeringen",
+     "goed": [
+      "uitkering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zonder inkomen",
+     "goed": [
+      "geen inkomen",
+      "zonder inkomen",
+      "verlies van inkomen",
+      "inkomen kwijt",
+      "werkloos",
+      "ziek",
+      "oud"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "sociale premies",
+     "goed": [
+      "premie"
+     ],
+     "tegendeel": [
+      "belastinggeld"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 4",
+     "H5 §3 opg. 5"
+    ]
+   },
+   "volgorde": 21
+  },
+  {
+   "id": "volksverzekeringen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Volksverzekeringen",
+   "definitie": "Sociale verzekeringen voor alle inwoners van Nederland, betaald met premies van iedereen met een inkomen.",
+   "weetje": "De belangrijkste: AOW (ouderdom), Anw (nabestaanden) en Wlz (langdurige zorg).",
+   "elementen": [
+    {
+     "tekst": "alle inwoners",
+     "goed": [
+      "iedereen",
+      "alle inwoners",
+      "alle mensen",
+      "alle nederlanders",
+      "inwoner",
+      "hele volk",
+      "heel nederland"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "premies van iedereen met een inkomen",
+     "goed": [
+      "premie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 4",
+     "H5 §3 opg. 5"
+    ]
+   },
+   "volgorde": 22
+  },
+  {
+   "id": "werknemersverzekeringen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Werknemersverzekeringen",
+   "definitie": "Sociale verzekeringen voor mensen die in loondienst werken of gewerkt hebben, betaald met premies van werkgevers.",
+   "weetje": "De belangrijkste: WW (werkloos) en WIA (ziek of arbeidsongeschikt).",
+   "elementen": [
+    {
+     "tekst": "in loondienst",
+     "goed": [
+      "loondienst",
+      "werknemer",
+      "werken",
+      "baan",
+      "werk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "premies van werkgevers",
+     "goed": [
+      "werkgever",
+      "baas"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 4",
+     "H5 §3 opg. 5"
+    ]
+   },
+   "volgorde": 23
+  },
+  {
+   "id": "sociale-voorzieningen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Sociale voorzieningen",
+   "definitie": "Uitkeringen die de overheid betaalt met belastinggeld.",
+   "weetje": "Voorbeelden: bijstandsuitkering, huurtoeslag en zorgtoeslag.",
+   "elementen": [
+    {
+     "tekst": "Uitkeringen",
+     "goed": [
+      "uitkering",
+      "toeslag",
+      "steun"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "belastinggeld",
+     "goed": [
+      "belasting"
+     ],
+     "tegendeel": [
+      "premie"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 6",
+     "H5 §3 opg. 7"
+    ]
+   },
+   "volgorde": 24
+  },
+  {
+   "id": "bijstandsuitkering",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Bijstandsuitkering",
+   "definitie": "Uitkering die je krijgt als er geen enkele andere manier is om in je levensonderhoud te voorzien.",
+   "weetje": "De belangrijkste sociale voorziening.",
+   "elementen": [
+    {
+     "tekst": "Uitkering",
+     "goed": [
+      "uitkering",
+      "geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "geen enkele andere manier",
+     "goed": [
+      "geen andere",
+      "geen enkele",
+      "niets anders",
+      "niks anders",
+      "laatste",
+      "geen recht",
+      "geen inkomen",
+      "anders niks",
+      "anders niets"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 6",
+     "H5 §3 opg. 7"
+    ]
+   },
+   "volgorde": 25
+  },
+  {
+   "id": "sociale-zekerheid",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Sociale zekerheid",
+   "definitie": "Bestaat uit de sociale verzekeringen en de sociale voorzieningen.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "sociale verzekeringen",
+     "goed": [
+      "verzekering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "sociale voorzieningen",
+     "goed": [
+      "voorziening"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 6",
+     "H5 §3 opg. 7"
+    ]
+   },
+   "volgorde": 26
+  },
+  {
+   "id": "sociaal-minimum",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Sociaal minimum",
+   "definitie": "Het bedrag dat je per maand minimaal nodig hebt om van te kunnen leven.",
+   "weetje": "De overheid stelt dit bedrag vast. Het is lager dan het minimumloon.",
+   "elementen": [
+    {
+     "tekst": "minimaal nodig",
+     "goed": [
+      "minimaal",
+      "minimum",
+      "minstens",
+      "nodig"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "om van te kunnen leven",
+     "goed": [
+      "leven",
+      "rondkomen",
+      "rond te komen",
+      "levensonderhoud",
+      "bestaan"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 8",
+     "H5 §3 opg. 9"
+    ]
+   },
+   "volgorde": 27
+  },
+  {
+   "id": "verzorgingsstaat",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "begrip": "Verzorgingsstaat",
+   "definitie": "Een land waarin de overheid in grote mate verantwoordelijkheid neemt voor het welzijn van de burgers.",
+   "weetje": "De overheid zorgt voor sociale zekerheid, gezondheidszorg, huisvesting en onderwijs. Nederland is een verzorgingsstaat.",
+   "elementen": [
+    {
+     "tekst": "de overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "rijk$"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verantwoordelijkheid neemt voor het welzijn",
+     "goed": [
+      "welzijn",
+      "zorgt",
+      "verantwoordelijk",
+      "sociale zekerheid",
+      "gezondheidszorg",
+      "onderwijs",
+      "welvaart",
+      "goed gaat"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §3 opg. 8",
+     "H5 §3 opg. 9"
+    ]
+   },
+   "volgorde": 28
+  },
+  {
+   "id": "rijksbegroting",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Rijksbegroting",
+   "definitie": "Overzicht van de verwachte uitgaven en inkomsten van de rijksoverheid voor het komende jaar.",
+   "weetje": "De regering presenteert de rijksbegroting op Prinsjesdag.",
+   "elementen": [
+    {
+     "tekst": "verwachte",
+     "goed": [
+      "verwacht",
+      "geplan",
+      "komend",
+      "volgend",
+      "plan"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "uitgaven en inkomsten",
+     "goed": [
+      "uitgaven",
+      "inkomsten",
+      "uitgeven",
+      "ontvang",
+      "kosten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 29
+  },
+  {
+   "id": "miljoenennota",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Miljoenennota",
+   "definitie": "Hierin legt de regering uit welke keuzes ze in de rijksbegroting heeft gemaakt.",
+   "weetje": "Ook de miljoenennota komt op Prinsjesdag.",
+   "elementen": [
+    {
+     "tekst": "legt de regering uit",
+     "goed": [
+      "uitleg",
+      "toelicht",
+      "verklaar",
+      "uitgelegd",
+      "waarom"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "keuzes",
+     "goed": [
+      "keuze",
+      "plannen",
+      "besliss",
+      "gekozen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "rijksbegroting",
+     "goed": [
+      "begroting"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 30
+  },
+  {
+   "id": "begrotingstekort",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Begrotingstekort",
+   "definitie": "De uitgaven van de overheid zijn hoger dan de inkomsten.",
+   "weetje": "Bij een tekort moet de overheid lenen. Dan neemt de staatsschuld toe.",
+   "elementen": [
+    {
+     "tekst": "uitgaven van de overheid zijn hoger dan de inkomsten",
+     "goed": [
+      "uitgaven hoger",
+      "uitgaven groter",
+      "uitgaven overheid hoger",
+      "uitgaven overheid groter",
+      "meer uitgeven",
+      "meer uitgaven",
+      "meer uitgeeft",
+      "inkomsten lager",
+      "inkomsten kleiner",
+      "minder inkomsten",
+      "minder ontvang",
+      "meer uit dan"
+     ],
+     "tegendeel": [
+      "inkomsten hoger",
+      "inkomsten groter",
+      "uitgaven lager",
+      "meer inkomsten",
+      "minder uit"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 31
+  },
+  {
+   "id": "begrotingsoverschot",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Begrotingsoverschot",
+   "definitie": "De inkomsten van de overheid zijn hoger dan de uitgaven.",
+   "weetje": "Met een overschot kan de overheid een deel van de staatsschuld aflossen.",
+   "elementen": [
+    {
+     "tekst": "inkomsten van de overheid zijn hoger dan de uitgaven",
+     "goed": [
+      "inkomsten hoger",
+      "inkomsten groter",
+      "inkomsten overheid hoger",
+      "inkomsten overheid groter",
+      "meer inkomsten",
+      "meer ontvang",
+      "meer binnen",
+      "uitgaven lager",
+      "uitgaven kleiner",
+      "minder uitgaven",
+      "minder uitgeeft",
+      "minder uit"
+     ],
+     "tegendeel": [
+      "uitgaven hoger",
+      "uitgaven groter",
+      "inkomsten lager",
+      "meer uitgaven",
+      "meer uitgeeft"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 32
+  },
+  {
+   "id": "staatsschuld",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Staatsschuld",
+   "definitie": "Alle schulden van de overheid samen, ontstaan door te lenen in jaren met een begrotingstekort.",
+   "weetje": "Over de staatsschuld betaalt de overheid rente.",
+   "elementen": [
+    {
+     "tekst": "schulden van de overheid",
+     "goed": [
+      "schuld",
+      "geleend",
+      "lening"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "begrotingstekort",
+     "goed": [
+      "tekort",
+      "lenen",
+      "te kort"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 33
+  },
+  {
+   "id": "staatsschuldquote",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Staatsschuldquote",
+   "definitie": "De staatsschuld als percentage van het bbp.",
+   "weetje": "Afspraak in de EU: hoogstens 60%.",
+   "elementen": [
+    {
+     "tekst": "staatsschuld",
+     "goed": [
+      "schuld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "percentage",
+     "goed": [
+      "procent",
+      "percentage",
+      "deel van"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "van het bbp",
+     "goed": [
+      "bbp",
+      "binnenlands product"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 3",
+     "H5 §4 opg. 4",
+     "H5 §4 opg. 5"
+    ]
+   },
+   "volgorde": 34
+  },
+  {
+   "id": "belasting",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Belasting",
+   "definitie": "Verplichte betaling aan de overheid waar geen directe tegenprestatie tegenover staat.",
+   "weetje": "Er zijn directe belastingen (zoals inkomstenbelasting) en indirecte belastingen (zoals btw).",
+   "elementen": [
+    {
+     "tekst": "Verplichte betaling",
+     "goed": [
+      "verplicht",
+      "moet betalen",
+      "moeten betalen",
+      "moet je betalen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "geen directe tegenprestatie",
+     "goed": [
+      "geen tegenprestatie",
+      "geen directe",
+      "niks terug",
+      "niets terug",
+      "niet direct iets terug",
+      "krijg je niet",
+      "geen dienst terug"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 6",
+     "H5 §4 opg. 7"
+    ]
+   },
+   "volgorde": 35
+  },
+  {
+   "id": "directe-belastingen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Directe belastingen",
+   "definitie": "Belastingen die je rechtstreeks aan de overheid betaalt, over inkomen, winst en vermogen.",
+   "weetje": "Voorbeelden: loonbelasting, inkomstenbelasting en vennootschapsbelasting.",
+   "elementen": [
+    {
+     "tekst": "rechtstreeks aan de overheid",
+     "goed": [
+      "rechtstreeks",
+      "direct",
+      "zelf",
+      "meteen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "over inkomen, winst en vermogen",
+     "goed": [
+      "inkomen",
+      "winst",
+      "vermogen",
+      "loon",
+      "salaris"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 6",
+     "H5 §4 opg. 7"
+    ]
+   },
+   "volgorde": 36
+  },
+  {
+   "id": "indirecte-belastingen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Indirecte belastingen",
+   "definitie": "Belastingen die in de prijs van producten zijn verwerkt.",
+   "weetje": "Je betaalt ze via de winkel of webshop. Voorbeelden: btw en accijns.",
+   "elementen": [
+    {
+     "tekst": "in de prijs van producten",
+     "goed": [
+      "prijs",
+      "prijzen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 6",
+     "H5 §4 opg. 7"
+    ]
+   },
+   "volgorde": 37
+  },
+  {
+   "id": "vennootschapsbelasting",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Vennootschapsbelasting",
+   "definitie": "De belasting die bv's en nv's over hun winst betalen.",
+   "weetje": "Het is een directe belasting.",
+   "elementen": [
+    {
+     "tekst": "bv's en nv's",
+     "goed": [
+      "bv",
+      "nv",
+      "bedrijv",
+      "onderneming",
+      "vennootschap"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "over hun winst",
+     "goed": [
+      "winst"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 6",
+     "H5 §4 opg. 7"
+    ]
+   },
+   "volgorde": 38
+  },
+  {
+   "id": "niet-belastingontvangsten",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Niet-belastingontvangsten",
+   "definitie": "Inkomsten van de overheid die geen belasting zijn, zoals de winst van overheidsbedrijven en boetes.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "geen belasting",
+     "goed": [
+      "geen belasting",
+      "niet uit belasting",
+      "zonder belasting",
+      "niet van belasting",
+      "geen belastingen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "winst van overheidsbedrijven en boetes",
+     "goed": [
+      "winst",
+      "boete",
+      "aardgas",
+      "overheidsbedrijf",
+      "bekeuring"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 6",
+     "H5 §4 opg. 7"
+    ]
+   },
+   "volgorde": 39
+  },
+  {
+   "id": "gemeentelijke-belastingen",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Gemeentelijke belastingen",
+   "definitie": "Belastingen die burgers en bedrijven aan de gemeente betalen.",
+   "weetje": "Voorbeelden: ozb, rioolheffing, afvalstoffenheffing en toeristenbelasting.",
+   "elementen": [
+    {
+     "tekst": "aan de gemeente",
+     "goed": [
+      "gemeente"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 8"
+    ]
+   },
+   "volgorde": 40
+  },
+  {
+   "id": "onroerendezaakbelasting",
+   "hoofdstuk": 5,
+   "paragraaf": "5.4",
+   "begrip": "Onroerendezaakbelasting (ozb)",
+   "definitie": "Belasting die eigenaren van een woning aan de gemeente betalen.",
+   "weetje": "Hoe hoger de WOZ-waarde van je huis, hoe meer ozb je betaalt.",
+   "elementen": [
+    {
+     "tekst": "eigenaren van een woning",
+     "goed": [
+      "eigenaar",
+      "eigen huis",
+      "eigen woning",
+      "koophuis",
+      "huis",
+      "woning",
+      "onroerend",
+      "gebouw"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "aan de gemeente",
+     "goed": [
+      "gemeente"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 §4 opg. 8"
+    ]
+   },
+   "volgorde": 41
+  },
+  {
+   "id": "loonheffing",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Loonheffing",
+   "definitie": "Loonbelasting en premie volksverzekeringen die je werkgever elke maand inhoudt op je brutoloon.",
+   "weetje": "Loonheffing is een voorschot op de inkomstenbelasting.",
+   "elementen": [
+    {
+     "tekst": "Loonbelasting",
+     "goed": [
+      "loonbelasting",
+      "belasting"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "premie volksverzekeringen",
+     "goed": [
+      "premie",
+      "volksverzekering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inhoudt op je brutoloon",
+     "goed": [
+      "inhoud",
+      "ingehouden",
+      "inhouden",
+      "afgetrokken",
+      "eraf",
+      "van je loon",
+      "brutoloon",
+      "bruto"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 1",
+     "H6 §1 opg. 2"
+    ]
+   },
+   "volgorde": 42
+  },
+  {
+   "id": "inkomstenbelasting",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Inkomstenbelasting",
+   "definitie": "Belasting die je over een heel jaar over je inkomen betaalt. Het bedrag wordt vastgesteld met de aangifte.",
+   "weetje": "Werknemers betalen al vooruit via de loonheffing. Na de aangifte krijg je geld terug of betaal je bij.",
+   "elementen": [
+    {
+     "tekst": "over een heel jaar",
+     "goed": [
+      "jaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "over je inkomen",
+     "goed": [
+      "inkomen",
+      "loon",
+      "salaris",
+      "verdien"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "aangifte",
+     "goed": [
+      "aangifte"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 3",
+     "H6 §1 opg. 4",
+     "H6 §1 opg. 5"
+    ]
+   },
+   "volgorde": 43
+  },
+  {
+   "id": "belastbaar-inkomen",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Belastbaar inkomen",
+   "definitie": "Het deel van je inkomen waarover je belasting moet betalen.",
+   "weetje": "Belastbaar inkomen = inkomsten + eigenwoningforfait min aftrekposten.",
+   "elementen": [
+    {
+     "tekst": "deel van je inkomen",
+     "goed": [
+      "deel",
+      "gedeelte",
+      "stuk van",
+      "inkomen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "belasting moet betalen",
+     "goed": [
+      "belasting",
+      "belast"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 7",
+     "H6 §1 opg. 8",
+     "H6 §1 opg. 9",
+     "H6 §1 opg. 10"
+    ]
+   },
+   "volgorde": 44
+  },
+  {
+   "id": "bijtelling",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Bijtelling",
+   "definitie": "Een bedrag dat je bij je inkomen optelt, zodat je belastbaar inkomen hoger wordt.",
+   "weetje": "Voorbeelden: het eigenwoningforfait en een auto van de zaak.",
+   "elementen": [
+    {
+     "tekst": "bij je inkomen optelt",
+     "goed": [
+      "optel",
+      "erbij",
+      "bijtel",
+      "toevoeg",
+      "plus",
+      "bij je inkomen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "belastbaar inkomen hoger",
+     "goed": [
+      "hoger",
+      "meer belasting",
+      "stijgt",
+      "omhoog",
+      "groter"
+     ],
+     "tegendeel": [
+      "lager",
+      "minder",
+      "omlaag"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 7",
+     "H6 §1 opg. 8",
+     "H6 §1 opg. 9",
+     "H6 §1 opg. 10"
+    ]
+   },
+   "volgorde": 45
+  },
+  {
+   "id": "eigenwoningforfait",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Eigenwoningforfait",
+   "definitie": "Een bijtelling voor mensen met een eigen huis.",
+   "weetje": "Het bedrag is een percentage van de WOZ-waarde van je huis.",
+   "elementen": [
+    {
+     "tekst": "bijtelling",
+     "goed": [
+      "bijtel",
+      "optel",
+      "erbij",
+      "bij je inkomen",
+      "hoger"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "eigen huis",
+     "goed": [
+      "eigen huis",
+      "eigen woning",
+      "koophuis",
+      "huiseigenaar",
+      "woningeigenaar",
+      "eigenaar",
+      "huis kopen",
+      "huis gekocht"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 7",
+     "H6 §1 opg. 8",
+     "H6 §1 opg. 9",
+     "H6 §1 opg. 10"
+    ]
+   },
+   "volgorde": 46
+  },
+  {
+   "id": "aftrekposten",
+   "hoofdstuk": 6,
+   "paragraaf": "6.1",
+   "begrip": "Aftrekposten",
+   "definitie": "Kosten die je van je inkomen mag aftrekken, zodat je belastbaar inkomen lager wordt.",
+   "weetje": "Voorbeelden: hypotheekrente, giften aan goede doelen en reiskosten met het ov.",
+   "elementen": [
+    {
+     "tekst": "aftrekken",
+     "goed": [
+      "aftrek",
+      "eraf",
+      "in mindering",
+      "verminder"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "belastbaar inkomen lager",
+     "goed": [
+      "lager",
+      "minder belasting",
+      "daalt",
+      "omlaag",
+      "kleiner",
+      "minder"
+     ],
+     "tegendeel": [
+      "hoger",
+      "omhoog"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §1 opg. 7",
+     "H6 §1 opg. 8",
+     "H6 §1 opg. 9",
+     "H6 §1 opg. 10"
+    ]
+   },
+   "volgorde": 47
+  },
+  {
+   "id": "schijventarief",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Schijventarief",
+   "definitie": "Je belastbaar inkomen wordt in schijven verdeeld, met over elke volgende schijf een hoger percentage.",
+   "weetje": "Het schijventarief zorgt voor een progressief belastingstelsel.",
+   "elementen": [
+    {
+     "tekst": "in schijven verdeeld",
+     "goed": [
+      "schijf",
+      "schijven",
+      "stukken",
+      "delen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "hoger percentage",
+     "goed": [
+      "hoger",
+      "stijg",
+      "meer procent",
+      "oploop",
+      "steeds meer",
+      "groter"
+     ],
+     "tegendeel": [
+      "lager",
+      "zelfde",
+      "gelijk"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §2 opg. 5"
+    ]
+   },
+   "volgorde": 48
+  },
+  {
+   "id": "progressief-belastingstelsel",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Progressief belastingstelsel",
+   "definitie": "Hoe hoger je inkomen, hoe hoger het percentage belasting dat je betaalt.",
+   "weetje": "Nederland gebruikt een progressief stelsel: dat zie je aan het schijventarief.",
+   "elementen": [
+    {
+     "tekst": "hoger je inkomen",
+     "goed": [
+      "hoger inkomen",
+      "hoger je inkomen",
+      "meer verdien",
+      "hoger loon",
+      "rijker",
+      "rijk",
+      "hogere inkomens",
+      "hoog inkomen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "hoger het percentage",
+     "goed": [
+      "hoger percentage",
+      "hoger het percentage",
+      "hogere percentage",
+      "groter percentage",
+      "meer procent",
+      "hoger procent",
+      "percentage hoger",
+      "percentage stijgt",
+      "groter deel",
+      "hogere procent"
+     ],
+     "tegendeel": [
+      "lager percentage",
+      "lagere percentage",
+      "lager het percentage",
+      "kleiner percentage",
+      "zelfde percentage",
+      "gelijk percentage",
+      "minder procent",
+      "percentage daalt",
+      "percentage lager"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §2 opg. 5"
+    ]
+   },
+   "volgorde": 49
+  },
+  {
+   "id": "degressief-belastingstelsel",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Degressief belastingstelsel",
+   "definitie": "Hoe hoger je inkomen, hoe lager het percentage belasting dat je betaalt.",
+   "weetje": "Komt bijna nergens voor.",
+   "elementen": [
+    {
+     "tekst": "hoger je inkomen",
+     "goed": [
+      "hoger inkomen",
+      "hoger je inkomen",
+      "meer verdien",
+      "hoger loon",
+      "rijker",
+      "rijk",
+      "hogere inkomens",
+      "hoog inkomen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "lager het percentage",
+     "goed": [
+      "lager percentage",
+      "lager het percentage",
+      "lagere percentage",
+      "kleiner percentage",
+      "minder procent",
+      "lager procent",
+      "percentage lager",
+      "percentage daalt",
+      "kleiner deel",
+      "lagere procent"
+     ],
+     "tegendeel": [
+      "hoger percentage",
+      "hogere percentage",
+      "hoger het percentage",
+      "groter percentage",
+      "zelfde percentage",
+      "gelijk percentage",
+      "meer procent",
+      "percentage stijgt",
+      "percentage hoger"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §2 opg. 5"
+    ]
+   },
+   "volgorde": 50
+  },
+  {
+   "id": "proportioneel-belastingstelsel",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Proportioneel belastingstelsel",
+   "definitie": "Iedereen betaalt hetzelfde percentage belasting.",
+   "weetje": "Let op: met een hoger inkomen betaal je wel een hoger bedrag. Alleen het percentage is gelijk.",
+   "elementen": [
+    {
+     "tekst": "hetzelfde percentage",
+     "goed": [
+      "zelfde",
+      "gelijk",
+      "even hoog",
+      "vast percentage",
+      "hetzelfde",
+      "evenveel procent"
+     ],
+     "tegendeel": [
+      "hoger percentage",
+      "lager percentage"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §2 opg. 5"
+    ]
+   },
+   "volgorde": 51
+  },
+  {
+   "id": "vermogensrendementsheffing",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Vermogensrendementsheffing",
+   "definitie": "Belasting in box 3 over het inkomen uit vermogen, zoals spaargeld en beleggingen.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "box 3",
+     "goed": [
+      "box 3",
+      "box drie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vermogen",
+     "goed": [
+      "vermogen",
+      "spaargeld",
+      "sparen",
+      "beleggingen",
+      "bezit",
+      "spaarrekening"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 52
+  },
+  {
+   "id": "heffingskorting",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "begrip": "Heffingskorting",
+   "definitie": "Een korting op het bedrag dat je aan inkomstenbelasting moet betalen.",
+   "weetje": "Een voorbeeld is de arbeidskorting: een korting voor mensen die werken.",
+   "elementen": [
+    {
+     "tekst": "korting",
+     "goed": [
+      "korting",
+      "minder",
+      "aftrek",
+      "eraf",
+      "verlaging"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomstenbelasting",
+     "goed": [
+      "belasting"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §2 opg. 8",
+     "H6 §2 opg. 9"
+    ]
+   },
+   "volgorde": 53
+  },
+  {
+   "id": "actieven",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Actieven",
+   "definitie": "Mensen met betaald werk.",
+   "weetje": "Actieven betalen belasting en premies.",
+   "elementen": [
+    {
+     "tekst": "betaald werk",
+     "goed": [
+      "betaald werk",
+      "werk",
+      "baan",
+      "werken",
+      "loon",
+      "werkend"
+     ],
+     "tegendeel": [
+      "geen werk",
+      "zonder werk",
+      "geen betaald",
+      "zonder betaald",
+      "geen baan",
+      "niet werk"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 1",
+     "H6 §3 opg. 2",
+     "H6 §3 opg. 3",
+     "H6 §3 opg. 4"
+    ]
+   },
+   "volgorde": 54
+  },
+  {
+   "id": "inactieven",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Inactieven",
+   "definitie": "Mensen zonder betaald werk die een uitkering krijgen.",
+   "weetje": "Bijvoorbeeld mensen die werkloos of arbeidsongeschikt zijn, of de pensioenleeftijd hebben.",
+   "elementen": [
+    {
+     "tekst": "zonder betaald werk",
+     "goed": [
+      "zonder werk",
+      "geen werk",
+      "geen baan",
+      "niet werk",
+      "werkloos",
+      "zonder betaald",
+      "geen betaald",
+      "zonder baan"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "uitkering",
+     "goed": [
+      "uitkering",
+      "aow",
+      "pensioen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 1",
+     "H6 §3 opg. 2",
+     "H6 §3 opg. 3",
+     "H6 §3 opg. 4"
+    ]
+   },
+   "volgorde": 55
+  },
+  {
+   "id": "algemene-ouderdomswet",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Algemene Ouderdomswet (AOW)",
+   "definitie": "Mensen die werken betalen AOW-premie, zodat mensen die de pensioenleeftijd hebben een AOW-uitkering krijgen.",
+   "weetje": "De werkenden van nu betalen de AOW van de ouderen van nu. De AOW-leeftijd gaat omhoog als we gemiddeld ouder worden.",
+   "elementen": [
+    {
+     "tekst": "AOW-premie",
+     "goed": [
+      "premie",
+      "betalen",
+      "betaal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "de pensioenleeftijd",
+     "goed": [
+      "pensioen",
+      "ouderen",
+      "oud",
+      "67",
+      "bejaard",
+      "ouder",
+      "65"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "AOW-uitkering",
+     "goed": [
+      "uitkering",
+      "geld krijg"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 5",
+     "H6 §3 opg. 6"
+    ]
+   },
+   "volgorde": 56
+  },
+  {
+   "id": "vergrijzing",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Vergrijzing",
+   "definitie": "Het aandeel ouderen in de totale bevolking neemt toe.",
+   "weetje": "Het gaat om het aandeel: het deel van de bevolking dat oud is.",
+   "elementen": [
+    {
+     "tekst": "aandeel ouderen",
+     "goed": [
+      "ouderen",
+      "oude mensen",
+      "bejaarden",
+      "65",
+      "ouder",
+      "aow"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "neemt toe",
+     "goed": [
+      "toe",
+      "stijg",
+      "groei",
+      "meer",
+      "groter"
+     ],
+     "tegendeel": [
+      "neemt af",
+      "minder",
+      "daalt"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 5",
+     "H6 §3 opg. 6"
+    ]
+   },
+   "volgorde": 57
+  },
+  {
+   "id": "nivellering",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Nivellering",
+   "definitie": "De inkomensverschillen worden in procenten kleiner.",
+   "weetje": "Voorbeeld: lage inkomens stijgen met 5% en hoge inkomens met 2%.",
+   "elementen": [
+    {
+     "tekst": "inkomensverschillen",
+     "goed": [
+      "verschil",
+      "ongelijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "in procenten",
+     "goed": [
+      "procent",
+      "verhouding",
+      "relatief"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kleiner",
+     "goed": [
+      "kleiner",
+      "afnemen",
+      "nemen af",
+      "neemt af",
+      "dalen",
+      "verklein",
+      "minder"
+     ],
+     "tegendeel": [
+      "groter",
+      "toenemen",
+      "nemen toe",
+      "neemt toe",
+      "vergroot"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 7",
+     "H6 §3 opg. 8",
+     "H6 §3 opg. 9",
+     "H6 §3 opg. 10"
+    ]
+   },
+   "volgorde": 58
+  },
+  {
+   "id": "denivellering",
+   "hoofdstuk": 6,
+   "paragraaf": "6.3",
+   "begrip": "Denivellering",
+   "definitie": "De inkomensverschillen worden in procenten groter.",
+   "weetje": "Voorbeeld: hoge inkomens stijgen met 5% en lage inkomens met 2%.",
+   "elementen": [
+    {
+     "tekst": "inkomensverschillen",
+     "goed": [
+      "verschil",
+      "ongelijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "in procenten",
+     "goed": [
+      "procent",
+      "verhouding",
+      "relatief"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "groter",
+     "goed": [
+      "groter",
+      "toenemen",
+      "nemen toe",
+      "neemt toe",
+      "stijgen",
+      "vergroot"
+     ],
+     "tegendeel": [
+      "kleiner",
+      "afnemen",
+      "nemen af",
+      "neemt af",
+      "verklein"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §3 opg. 7",
+     "H6 §3 opg. 8",
+     "H6 §3 opg. 9",
+     "H6 §3 opg. 10"
+    ]
+   },
+   "volgorde": 59
+  },
+  {
+   "id": "draagkrachtbeginsel",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Draagkrachtbeginsel",
+   "definitie": "Wie meer kan betalen, moet meer betalen.",
+   "weetje": "Het progressieve belastingstelsel is een voorbeeld van het draagkrachtbeginsel.",
+   "elementen": [
+    {
+     "tekst": "Wie meer kan betalen",
+     "goed": [
+      "meer kan",
+      "veel kan",
+      "rijk",
+      "hoger inkomen",
+      "hoog inkomen",
+      "meer verdien",
+      "veel verdien",
+      "meer geld",
+      "sterkste schouders"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "moet meer betalen",
+     "goed": [
+      "meer betal",
+      "meer belasting",
+      "hogere belasting",
+      "zwaarste lasten",
+      "meer afdragen",
+      "meer bijdragen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 1",
+     "H6 §4 opg. 2",
+     "H6 §4 opg. 3",
+     "H6 §4 opg. 4",
+     "H6 §4 opg. 5"
+    ]
+   },
+   "volgorde": 60
+  },
+  {
+   "id": "profijtbeginsel",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Profijtbeginsel",
+   "definitie": "Wie gebruikmaakt van iets van de overheid, betaalt daarvoor.",
+   "weetje": "Voorbeeld: de motorrijtuigenbelasting.",
+   "elementen": [
+    {
+     "tekst": "gebruikmaakt",
+     "goed": [
+      "gebruik",
+      "profijt",
+      "voordeel",
+      "heeft van",
+      "plezier van"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "betaalt daarvoor",
+     "goed": [
+      "betaal",
+      "betalen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 6",
+     "H6 §4 opg. 7",
+     "H6 §4 opg. 8"
+    ]
+   },
+   "volgorde": 61
+  },
+  {
+   "id": "motorrijtuigenbelasting",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Motorrijtuigenbelasting",
+   "definitie": "Belasting die je betaalt omdat je een auto of motor bezit.",
+   "weetje": "Een andere naam is wegenbelasting. Je betaalt voor het bezit, niet voor hoeveel je rijdt.",
+   "elementen": [
+    {
+     "tekst": "auto of motor",
+     "goed": [
+      "auto",
+      "motor",
+      "voertuig",
+      "brommer",
+      "wagen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bezit",
+     "goed": [
+      "bezit",
+      "hebt",
+      "heeft",
+      "eigenaar",
+      "houder",
+      "hebben",
+      "in je bezit"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 6",
+     "H6 §4 opg. 7",
+     "H6 §4 opg. 8"
+    ]
+   },
+   "volgorde": 62
+  },
+  {
+   "id": "belastingontduiking",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Belastingontduiking",
+   "definitie": "De overheid opzettelijk verkeerd informeren om minder belasting te betalen. Dit is strafbaar.",
+   "weetje": "Een andere naam is belastingfraude.",
+   "elementen": [
+    {
+     "tekst": "opzettelijk verkeerd informeren",
+     "goed": [
+      "opzettelijk",
+      "verkeerd",
+      "lieg",
+      "fraude",
+      "fout invullen",
+      "verzwijg",
+      "onjuist",
+      "fraud",
+      "niet opgeven",
+      "niet opgeeft",
+      "oneerlijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "minder belasting",
+     "goed": [
+      "minder belasting",
+      "geen belasting",
+      "belasting ontlopen",
+      "minder betalen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "strafbaar",
+     "goed": [
+      "strafbaar",
+      "illegaal",
+      "verboden",
+      "niet mag",
+      "tegen de wet",
+      "straf"
+     ],
+     "tegendeel": [
+      "legaal",
+      "niet strafbaar",
+      "mag wel"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 9",
+     "H6 §4 opg. 10"
+    ]
+   },
+   "volgorde": 63
+  },
+  {
+   "id": "belastingontwijking",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Belastingontwijking",
+   "definitie": "Zo min mogelijk belasting betalen, zonder de wet te overtreden.",
+   "weetje": "Dit mag, maar veel mensen vinden het niet eerlijk.",
+   "elementen": [
+    {
+     "tekst": "Zo min mogelijk belasting",
+     "goed": [
+      "min mogelijk",
+      "minder belasting",
+      "weinig belasting",
+      "minder betalen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zonder de wet te overtreden",
+     "goed": [
+      "legaal",
+      "mag wel",
+      "binnen de wet",
+      "niet strafbaar",
+      "zonder de wet",
+      "volgens de wet",
+      "toegestaan",
+      "niet illegaal",
+      "geen wet"
+     ],
+     "tegendeel": [
+      "illegaal",
+      "strafbaar",
+      "verboden"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 9",
+     "H6 §4 opg. 10"
+    ]
+   },
+   "volgorde": 64
+  },
+  {
+   "id": "belastingvlucht",
+   "hoofdstuk": 6,
+   "paragraaf": "6.4",
+   "begrip": "Belastingvlucht",
+   "definitie": "Verhuizen naar een ander land om daar minder belasting te betalen.",
+   "weetje": "Dit is legaal, anders dan belastingontduiking.",
+   "elementen": [
+    {
+     "tekst": "Verhuizen naar een ander land",
+     "goed": [
+      "verhuiz",
+      "ander land",
+      "buitenland",
+      "emigr",
+      "vertrek"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "minder belasting",
+     "goed": [
+      "minder belasting",
+      "lagere belasting",
+      "belastingparadijs",
+      "minder betalen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 §4 opg. 9",
+     "H6 §4 opg. 10"
+    ]
+   },
+   "volgorde": 65
+  }
+ ],
+ "schemas": [
+  {
+   "id": "schema-5-1",
+   "hoofdstuk": 5,
+   "paragraaf": "5.1",
+   "type": "sectoren",
+   "titel": "Twee sectoren",
+   "opdracht": "Vul de begrippen in het schema in.",
+   "vakken": {
+    "links": {
+     "goed": [
+      "collectieve sector",
+      "publieke sector"
+     ]
+    },
+    "rechts": {
+     "goed": [
+      "particuliere sector",
+      "marktsector"
+     ]
+    },
+    "levert": {
+     "goed": [
+      "collectieve goederen",
+      "collectieve voorzieningen"
+     ]
+    },
+    "markt": {
+     "goed": [
+      "marktwerking"
+     ]
+    },
+    "naarRechts": {
+     "goed": [
+      "privatisering",
+      "privatiseren"
+     ]
+    },
+    "naarLinks": {
+     "goed": [
+      "nationalisering",
+      "nationaliseren"
+     ]
+    }
+   },
+   "vast": {
+    "linksBestaat": "de overheid en de instellingen voor sociale zekerheid",
+    "rechtsBestaat": "burgers en bedrijven",
+    "linksDoel": "geen winst",
+    "rechtsDoel": "winst maken"
+   },
+   "lokkers": [
+    "subsidie",
+    "accijns"
+   ]
+  },
+  {
+   "id": "schema-5-3",
+   "hoofdstuk": 5,
+   "paragraaf": "5.3",
+   "type": "boom-sociale-zekerheid",
+   "titel": "Sociale zekerheid",
+   "bron": "Naar boek p. 156, opgave 6",
+   "opdracht": "Vul de begrippen in het schema in.",
+   "vakken": {
+    "top": {
+     "goed": [
+      "sociale zekerheid"
+     ]
+    },
+    "verz": {
+     "goed": [
+      "sociale verzekering",
+      "sociale verzekeringen"
+     ]
+    },
+    "verzBetaald": {
+     "goed": [
+      "premies",
+      "premie",
+      "sociale premies"
+     ]
+    },
+    "voorz": {
+     "goed": [
+      "sociale voorziening",
+      "sociale voorzieningen"
+     ]
+    },
+    "voorzBetaald": {
+     "goed": [
+      "belastinggeld",
+      "belasting",
+      "belastingen"
+     ]
+    },
+    "volks": {
+     "goed": [
+      "volksverzekering",
+      "volksverzekeringen"
+     ]
+    },
+    "volksDoor": {
+     "goed": [
+      "iedereen met een inkomen",
+      "iedereen met inkomen",
+      "iedereen"
+     ]
+    },
+    "werkn": {
+     "goed": [
+      "werknemersverzekering",
+      "werknemersverzekeringen"
+     ]
+    },
+    "werknDoor": {
+     "goed": [
+      "werkgevers",
+      "werkgever"
+     ]
+    }
+   },
+   "vast": {
+    "volksVb": "AOW · Anw · Wlz",
+    "werknVb": "WW · WIA",
+    "voorzVb": "bijstandsuitkering · huurtoeslag · zorgtoeslag"
+   },
+   "lokkers": [
+    "werknemers",
+    "subsidie"
+   ]
+  },
+  {
+   "id": "schema-6-2",
+   "hoofdstuk": 6,
+   "paragraaf": "6.2",
+   "type": "drie-tarieven",
+   "titel": "Drie belastingstelsels",
+   "opdracht": "Elke grafiek laat zien welk percentage belasting je betaalt bij een hoger inkomen. Welk belastingstelsel hoort erbij?",
+   "vakken": {
+    "stijgt": {
+     "goed": [
+      "progressief",
+      "progressief belastingstelsel",
+      "progressief tarief"
+     ]
+    },
+    "gelijk": {
+     "goed": [
+      "proportioneel",
+      "proportioneel belastingstelsel",
+      "proportioneel tarief"
+     ]
+    },
+    "daalt": {
+     "goed": [
+      "degressief",
+      "degressief belastingstelsel",
+      "degressief tarief"
+     ]
+    },
+    "nl": {
+     "goed": [
+      "schijventarief",
+      "schijven tarief"
+     ]
+    }
+   },
+   "vast": {
+    "nlZin": "In Nederland zorgt het ___ in box 1 voor een progressief stelsel."
+   },
+   "lokkers": [
+    "heffingskorting",
+    "draagkrachtbeginsel"
+   ]
+  }
+ ]
+}
