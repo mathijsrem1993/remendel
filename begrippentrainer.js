@@ -256,11 +256,12 @@
         '<input class="bt-invoer bt-codeveld" id="btNrIn" placeholder="12345" inputmode="numeric" autocomplete="off" maxlength="5">' +
         '<button class="rm-cta bt-licht" id="btNrOphalen">Ophalen</button><div class="bt-melding" id="btNrInMelding"></div></div>' : "") +
       '<div class="bt-hfsten">' + rijen + "</div>" +
-      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btOpgKnop">Welke opgaven maken?</button>' + nrLink + "</div>" +
+      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btOpgKnop">Opgaven bij de begrippen</button>' + nrLink + "</div>" +
       '<div class="bt-uitleg" id="btUitleg" hidden>' +
       "<p><b>Zo werkt het.</b> Je ziet een begrip en zegt de definitie in je hoofd of hardop. Daarna vink je aan welke onderdelen je wist. Soms typ je de definitie.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over uit je hoofd. Het begrip komt later nog een keer terug.</p>" +
       "<p><b>Geleerd.</b> Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna oefen je het in de opgaven.</p>" +
+      "<p><b>Opgaven bij de begrippen.</b> Hier staan per begrip een paar opgaven waarin je het begrip toepast. Het is geen overzicht van alle stof: maak ook de andere opgaven die je docent opgeeft.</p>" +
       (perPar() && (DATA.schemas || []).length ? "<p><b>Schema.</b> Bij sommige paragrafen vul je aan het eind een schema in. Zo zie je hoe de begrippen samenhangen.</p>" : "") +
       (DATA.begrippen.some(function (b) { return b.nietInBoek; }) ? "<p><b>Niet in je boek.</b> Sommige begrippen staan niet in je boek. Je moet ze wel kennen voor de SE's en het examen.</p>" : "") +
       (online() ? "<p><b>Andere computer?</b> Na je eerste oefenronde krijg je een nummer. Vul dat in op een andere computer, dan gaat je voortgang mee.</p>" :
@@ -404,7 +405,7 @@
   function heeftOefenboekje() { return DATA.begrippen.some(function (b) { return b.opgaven && b.opgaven.oefenboekje && b.opgaven.oefenboekje.length; }); }
   // Welke opgaven horen bij de begrippen die je nog niet hebt geleerd?
   function opgavenDialoog() {
-    if (!window.jspdf) return dialoog("<h3>Welke opgaven maken?</h3><p>De pdf kan nu niet worden gemaakt. Probeer het later opnieuw.</p>", [["Sluiten", "", null]]);
+    if (!window.jspdf) return dialoog("<h3>Opgaven bij de begrippen</h3><p>De pdf kan nu niet worden gemaakt. Probeer het later opnieuw.</p>", [["Sluiten", "", null]]);
     opgavenPdf();
   }
   // Pdf: per hoofdstuk of paragraaf alle begrippen, met bij elk begrip 2 à 3 opgaven om het toe te passen
@@ -412,12 +413,15 @@
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     var L = 20, B = 170, y = 24;
     function ruimte(h) { if (y + h > 282) { doc.addPage(); y = 22; } }
-    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Welke opgaven maken?", L, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Opgaven bij de begrippen", L, y); y += 7;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
     doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + DATA.titel, L, y); y += 9;
     doc.setTextColor(0); doc.setFontSize(10.5);
-    var intro = doc.splitTextToSize("Bij elk begrip staan opgaven waarin je het begrip toepast. Begin bij de begrippen die je nog niet hebt geleerd.", B);
-    doc.text(intro, L, y); y += intro.length * 5 + 4;
+    var intro = doc.splitTextToSize("Met deze opgaven oefen je de begrippen: je past ze toe in een nieuwe situatie. Begin bij de begrippen die je nog niet hebt geleerd.", B);
+    doc.text(intro, L, y); y += intro.length * 5 + 1.5;
+    doc.setFont("helvetica", "bold");
+    var letop = doc.splitTextToSize("Let op: dit is geen overzicht van alle stof. Maak ook de andere opgaven die je docent opgeeft.", B);
+    doc.text(letop, L, y); y += letop.length * 5 + 4; doc.setFont("helvetica", "normal");
     var groepen = [];
     DATA.hoofdstukken.forEach(function (h) {
       if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
@@ -438,7 +442,7 @@
         var items = opg.map(function (a) {
           var nr = a.ref.replace(/^Oefenboekje /, "").replace(/^.* opg\. /, "");
           var waar = bron ? (/^Oefenboekje/.test(a.ref) ? "Oefenboekje " : "Boek ") : "";
-          return waar + (a.blz ? (waar ? "blz. " : "Blz. ") + a.blz + ", opgave " : (waar ? "opgave " : "Opgave ")) + nr;
+          return waar + (waar ? "opgave " : "Opgave ") + nr + (a.blz ? ", blz. " + a.blz : "");
         });
         var r = [];
         if (!items.length) r = ["Er is voor dit begrip geen oefenopdracht."];
@@ -700,7 +704,7 @@
       if (half) zin += " " + half + (half === 1 ? " begrip is bijna geleerd. Heb je het op een andere dag weer goed, dan is het geleerd." :
         " begrippen zijn bijna geleerd. Heb je ze op een andere dag weer goed, dan zijn ze geleerd.");
     }
-    var door = (opg ? "Maak nu " + opg + "." : "Ga nu verder met de opgaven.");
+    var door = (opg ? "Oefen de begrippen nu in " + opg + "." : "Oefen de begrippen nu in de opgaven.");
     actie = vink = null; sluitKnop(true);
     var ids = s.fout.slice();
     s = null;
@@ -710,7 +714,7 @@
         var o = eersteOpgave(b); return "<li><span>" + esc(b.begrip) + "</span><span>" + esc(o.charAt(0).toUpperCase() + o.slice(1)) + "</span></li>"; }).join("") + "</ul>" : "") +
       (online() ? '<p class="bt-nummer" id="btEindNr">' + (nieuwNr ? "Je krijgt zo een nummer…" : "Je voortgang is bewaard onder nummer <b>" + esc(st.nummer) + "</b>.") + "</p>" : "") +
       '<button class="rm-cta bt-breed" id="btTerug">Klaar</button>' +
-      '<div class="bt-links midden"><button class="bt-link" id="btOpgEind">Welke opgaven maken?</button>' +
+      '<div class="bt-links midden"><button class="bt-link" id="btOpgEind">Opgaven bij de begrippen</button>' +
       (fout.length ? '<button class="bt-link" id="btPdfFout">Opslaan</button>' : "") + "</div></div>";
     document.getElementById("btTerug").onclick = overzicht;
     if (fout.length) document.getElementById("btPdfFout").onclick = function () { pdfDialoog(ids); };
