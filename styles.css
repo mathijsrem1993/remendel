@@ -979,3 +979,4 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-cel.goed .bt-kaartje { color: #2c5a3c; cursor: default; }
 .bt-cel.fout .bt-kaartje { color: #8a3d22; }
 .bt-kaartje:disabled { cursor: default; }
+.bt-door-knop { display: block; margin-top: 10px; }
