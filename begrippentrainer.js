@@ -293,19 +293,34 @@
   // Gelijke teksten (bijv. "Homogeen") zijn uitwisselbaar: een kenmerk is goed als de tekst in die cel hoort.
   function tabelRij(t) {
     var gedaan = st.tabel && st.tabel[t.id];
+    var bezig = Object.keys((st.tabelStand || {})[t.id] || {}).length, totaal = t.rijen.length * t.kolommen.length;
+    var tekst = bezig ? "Je bent al begonnen: " + bezig + " van de " + totaal + " vakjes ingevuld." :
+      gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : "Sleep de kenmerken naar de juiste marktvorm.";
     return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(t.titel) + "</div>" +
-      '<div class="bt-zacht klein">' + (gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : "Sleep de kenmerken naar de juiste marktvorm.") + "</div></div>" +
-      '<button class="rm-cta' + (gedaan ? " bt-licht" : "") + '" data-tabel="' + esc(t.id) + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button></div>';
+      '<div class="bt-zacht klein">' + tekst + "</div></div>" +
+      '<button class="rm-cta' + (gedaan && !bezig ? " bt-licht" : "") + '" data-tabel="' + esc(t.id) + '">' + (bezig ? "Verder" : "Oefenen") +
+      ' <span class="rm-arrow" aria-hidden="true">→</span></button></div>';
   }
   function tabelOefening(t) {
     s = null; actie = vink = null; sluitKnop(false);
     var kaartjes = [];
     t.rijen.forEach(function (r) { r.cellen.forEach(function (c) { kaartjes.push(c); }); });
     kaartjes = schud(kaartjes.map(function (c, i) { return { id: i, tekst: c }; }));
+    // Eerder (deels) ingevulde tabel? Die komt terug. Per vakje "r-c": [kaartje-id, tekst]
+    st.tabelStand = st.tabelStand || {};
+    var stand = st.tabelStand[t.id] || {};
+    var bewaarStand = function () {
+      var x = {};
+      doos.querySelectorAll(".bt-cel").forEach(function (c) {
+        var k = c.querySelector(".bt-kaartje"); if (k) x[c.dataset.r + "-" + c.dataset.c] = [+k.dataset.id, k.textContent];
+      });
+      st.tabelStand[t.id] = x; bewaar();
+    };
     var gekozen = null;
     var cel = function (ri, ci) { return '<div class="bt-cel" data-r="' + ri + '" data-c="' + ci + '"></div>'; };
     doos.innerHTML = '<div class="bt-sleep">' +
-      '<div class="bt-sessiebalk"><button class="bt-link" id="btTabelTerug">Stoppen</button><span class="bt-zacht klein" id="btTabelTeller"></span></div>' +
+      '<div class="bt-sessiebalk"><button class="bt-link" id="btTabelTerug">Stoppen</button><span class="bt-zacht klein"><span id="btTabelTeller"></span>' +
+      (Object.keys(stand).length ? ' · <button class="bt-link" id="btTabelOpnieuw">Opnieuw beginnen</button>' : "") + "</span></div>" +
       '<h3 class="bt-sleep-titel">' + esc(t.titel) + "</h3>" +
       '<p class="bt-zacht">' + esc(t.uitleg) + "</p>" +
       '<div class="bt-tabelwrap"><div class="bt-tabel" style="grid-template-columns: 11em repeat(' + t.kolommen.length + ', minmax(7.5em, 1fr))">' +
@@ -332,19 +347,24 @@
     };
     var terug = function (el) {
       var c = el.parentNode; el.classList.remove("fout", "goed", "gekozen"); bak.appendChild(el);
-      if (c && c.classList) c.classList.remove("fout", "goed"); tel();
+      if (c && c.classList) c.classList.remove("fout", "goed"); tel(); bewaarStand();
     };
     var zet = function (el, c) {
       var oud = c.querySelector(".bt-kaartje"); if (oud && oud !== el) terug(oud);
       var van = el.parentNode; if (van && van.classList && van.classList.contains("bt-cel")) van.classList.remove("fout", "goed");
       el.classList.remove("gekozen", "fout", "goed"); c.classList.remove("fout", "goed"); c.appendChild(el); gekozen = null;
-      document.getElementById("btTabelMelding").textContent = ""; tel();
+      document.getElementById("btTabelMelding").textContent = ""; tel(); bewaarStand();
     };
     var tel = function () {
       var n = doos.querySelectorAll(".bt-cel .bt-kaartje").length, tot = doos.querySelectorAll(".bt-cel").length;
       document.getElementById("btTabelTeller").textContent = n + " / " + tot + " geplaatst";
     };
     kaartjes.forEach(function (k) { bak.appendChild(maak(k)); });
+    Object.keys(stand).forEach(function (key) {
+      var rc = key.split("-"), c = doos.querySelector('.bt-cel[data-r="' + rc[0] + '"][data-c="' + rc[1] + '"]');
+      var k = bak.querySelector('.bt-kaartje[data-id="' + stand[key][0] + '"]');
+      if (c && k && k.textContent === stand[key][1]) c.appendChild(k);     // alleen als de tabel niet is veranderd
+    });
     doos.querySelectorAll(".bt-cel").forEach(function (c) {
       c.addEventListener("dragover", function (e) { e.preventDefault(); c.classList.add("over"); });
       c.addEventListener("dragleave", function () { c.classList.remove("over"); });
@@ -360,6 +380,8 @@
     });
     tel();
     document.getElementById("btTabelTerug").onclick = overzicht;
+    var opnieuw = document.getElementById("btTabelOpnieuw");
+    if (opnieuw) opnieuw.onclick = function () { delete st.tabelStand[t.id]; bewaar(); tabelOefening(t); };
     document.getElementById("btTabelCheck").onclick = function () {
       var cellen = doos.querySelectorAll(".bt-cel"), goed = 0, leeg = 0, fout = 0;
       cellen.forEach(function (c) {
@@ -370,7 +392,7 @@
       });
       var m = document.getElementById("btTabelMelding");
       if (goed === cellen.length) {
-        st.tabel = st.tabel || {}; st.tabel[t.id] = true; bewaar();
+        st.tabel = st.tabel || {}; st.tabel[t.id] = true; delete st.tabelStand[t.id]; bewaar();
         m.textContent = "";
         var knop = document.getElementById("btTabelCheck");
         knop.textContent = "Helemaal goed! Terug naar het overzicht"; knop.onclick = overzicht;
