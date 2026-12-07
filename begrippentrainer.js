@@ -750,16 +750,21 @@
       '<div class="bt-sch-blok">' + vak("links") + '<p><b>bestaat uit</b>' + esc(f.linksBestaat) + '</p><p><b>doel</b>' + esc(f.linksDoel) + '</p><p><b>levert</b>' + vak("levert") + "</p></div>" +
       '<div class="bt-sch-pijlen"><div>' + vak("naarRechts") + '<span class="bt-sch-pijl">→</span></div><div><span class="bt-sch-pijl">←</span>' + vak("naarLinks") + "</div></div>" +
       '<div class="bt-sch-blok">' + vak("rechts") + '<p><b>bestaat uit</b>' + esc(f.rechtsBestaat) + '</p><p><b>doel</b>' + esc(f.rechtsDoel) + '</p><p><b>concurrentie heet</b>' + vak("markt") + "</p></div></div>";
-    if (sc.type === "boom-sociale-zekerheid") return '<div class="bt-sch-boom">' +
-      '<div class="bt-sch-top">' + vak("top") + "</div>" +
-      '<div class="bt-sch-twee">' +
-        '<div class="bt-sch-tak">' + vak("verz") + '<div class="bt-sch-geel">betaald met' + vak("verzBetaald") + "</div>" +
-          '<div class="bt-sch-twee gelijk">' +
-            '<div class="bt-sch-tak">' + vak("volks") + '<div class="bt-sch-geel">betaald door' + vak("volksDoor") + '</div><div class="bt-sch-vb">' + esc(f.volksVb) + "</div></div>" +
-            '<div class="bt-sch-tak">' + vak("werkn") + '<div class="bt-sch-geel">betaald door' + vak("werknDoor") + '</div><div class="bt-sch-vb">' + esc(f.werknVb) + "</div></div>" +
-          "</div></div>" +
-        '<div class="bt-sch-tak">' + vak("voorz") + '<div class="bt-sch-geel">betaald met' + vak("voorzBetaald") + '</div><div class="bt-sch-vb">' + esc(f.voorzVb) + "</div></div>" +
-      "</div></div>";
+    if (sc.type === "boom-sociale-zekerheid") {
+      // Zelfde opbouw als het boek (p. 156): blauwe vakken, gele "betaald met/door"-vakken, pijlen ertussen.
+      var blauw = function (id, k, pos) { return '<div class="bt-bz-blauw" id="' + id + '" style="' + pos + '">' + vak(k) + "</div>"; };
+      var geel = function (id, label, k, pos) { return '<div class="bt-bz-geel" id="' + id + '" style="' + pos + '"><span>' + label + "</span>" + vak(k) + "</div>"; };
+      var vb = function (id, tekst, pos) { return '<div class="bt-bz-vb" id="' + id + '" style="' + pos + '">' + esc(tekst).split(" · ").join("<br>") + "</div>"; };
+      return '<div class="bt-bz-wrap"><div class="bt-bz" id="btBoom">' +
+        blauw("bzTop", "top", "grid-column:1/4;grid-row:1") +
+        blauw("bzVerz", "verz", "grid-column:1/3;grid-row:2") + blauw("bzVoorz", "voorz", "grid-column:3;grid-row:2") +
+        geel("bzVerzB", "betaald met:", "verzBetaald", "grid-column:1/3;grid-row:3") + geel("bzVoorzB", "betaald met:", "voorzBetaald", "grid-column:3;grid-row:3") +
+        blauw("bzVolks", "volks", "grid-column:1;grid-row:4") + blauw("bzWerkn", "werkn", "grid-column:2;grid-row:4") +
+        geel("bzVolksB", "betaald door:", "volksDoor", "grid-column:1;grid-row:5") + geel("bzWerknB", "betaald door:", "werknDoor", "grid-column:2;grid-row:5") +
+        vb("bzVolksVb", f.volksVb, "grid-column:1;grid-row:6") + vb("bzWerknVb", f.werknVb, "grid-column:2;grid-row:6") +
+        vb("bzVoorzVb", f.voorzVb, "grid-column:3;grid-row:6") +
+        '<svg class="bt-bz-pijlen" aria-hidden="true"></svg></div></div>';
+    }
     if (sc.type === "drie-tarieven") {
       var lijn = { stijgt: "M14 70 L112 18", gelijk: "M14 44 L112 44", daalt: "M14 18 L112 70" };
       var graf = function (k) {
@@ -772,6 +777,28 @@
         '<p class="bt-sch-zin">' + zin[0] + vak("nl") + (zin[1] || "") + "</p>";
     }
     return "";
+  }
+  // Pijlen tussen de vakken van de boom: van midden-onder naar midden-boven, opnieuw getekend als de breedte verandert.
+  var PIJLEN = [["bzTop", "bzVerz"], ["bzTop", "bzVoorz"], ["bzVerz", "bzVerzB"], ["bzVoorz", "bzVoorzB"], ["bzVerzB", "bzVolks"], ["bzVerzB", "bzWerkn"],
+    ["bzVolks", "bzVolksB"], ["bzWerkn", "bzWerknB"], ["bzVolksB", "bzVolksVb"], ["bzWerknB", "bzWerknVb"], ["bzVoorzB", "bzVoorzVb"]];
+  function pijlenBoom() {
+    var boom = document.getElementById("btBoom"); if (!boom) return;
+    var svg = boom.querySelector(".bt-bz-pijlen");
+    var teken = function () {
+      if (!document.body.contains(boom)) return;
+      var r0 = boom.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + r0.width + " " + r0.height);
+      svg.innerHTML = '<defs><marker id="bzPunt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#4D5A9C"/></marker></defs>' +
+        PIJLEN.map(function (p) {
+          var a = document.getElementById(p[0]).getBoundingClientRect(), b = document.getElementById(p[1]).getBoundingClientRect();
+          var x1 = a.left + a.width / 2 - r0.left, y1 = a.bottom - r0.top, x2 = b.left + b.width / 2 - r0.left, y2 = b.top - r0.top - 2;
+          if (Math.abs(x1 - x2) < 40) x2 = x1;   // recht naar beneden
+          return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#4D5A9C" stroke-width="1.6" marker-end="url(#bzPunt)"/>';
+        }).join("");
+    };
+    teken();
+    if (window.ResizeObserver) new ResizeObserver(teken).observe(boom); else window.addEventListener("resize", teken);
   }
   function toonSchema(sc, daarna) {
     actie = vink = null; sluitKnop(false);
@@ -786,6 +813,7 @@
       '<div class="bt-melding" id="btSchMelding"></div>' +
       knop("Controleer", "btVerder") + "</div>";
     document.getElementById("btStop").onclick = function () { if (daarna) daarna(); else overzicht(); };
+    if (sc.type === "boom-sociale-zekerheid") pijlenBoom();
     var velden = [].slice.call(doos.querySelectorAll(".bt-vak"));
     velden.forEach(function (v, i) {
       v.addEventListener("focus", function () { laatste = v; });
