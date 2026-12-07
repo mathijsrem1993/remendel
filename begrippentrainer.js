@@ -314,7 +314,7 @@
       doos.querySelectorAll(".bt-cel").forEach(function (c) {
         var k = c.querySelector(".bt-kaartje"); if (k) x[c.dataset.r + "-" + c.dataset.c] = [+k.dataset.id, k.textContent];
       });
-      st.tabelStand[t.id] = x; bewaar();
+      st.tabelStand[t.id] = x; bewaar(); tabelVuil = true;
     };
     var gekozen = null;
     var cel = function (ri, ci) { return '<div class="bt-cel" data-r="' + ri + '" data-c="' + ci + '"></div>'; };
@@ -379,7 +379,7 @@
       e.preventDefault(); var el = doos.querySelector('.bt-kaartje[data-id="' + e.dataTransfer.getData("text/plain") + '"]'); if (el) terug(el);
     });
     tel();
-    document.getElementById("btTabelTerug").onclick = overzicht;
+    document.getElementById("btTabelTerug").onclick = function () { stuurStand(); overzicht(); };
     var opnieuw = document.getElementById("btTabelOpnieuw");
     if (opnieuw) opnieuw.onclick = function () { delete st.tabelStand[t.id]; bewaar(); tabelOefening(t); };
     document.getElementById("btTabelCheck").onclick = function () {
@@ -392,7 +392,7 @@
       });
       var m = document.getElementById("btTabelMelding");
       if (goed === cellen.length) {
-        st.tabel = st.tabel || {}; st.tabel[t.id] = true; delete st.tabelStand[t.id]; bewaar();
+        st.tabel = st.tabel || {}; st.tabel[t.id] = true; delete st.tabelStand[t.id]; bewaar(); stuurStand();
         m.textContent = "";
         var knop = document.getElementById("btTabelCheck");
         knop.textContent = "Helemaal goed! Terug naar het overzicht"; knop.onclick = overzicht;
@@ -926,11 +926,45 @@
     if (data !== 0n) return null;
     return st3;
   }
+  // Sleeptabellen in de online stand: "marktvormen:1AB-C...". Eerste teken: 1 = helemaal goed gedaan.
+  // Daarna per vakje (rij voor rij) het kaartje dat erin ligt, als teken uit TEKENS, of "-" als het leeg is.
+  function tabelCode() {
+    return (DATA.tabellen || []).map(function (t) {
+      var stand = (st.tabelStand || {})[t.id] || {}, gedaan = st.tabel && st.tabel[t.id];
+      if (!gedaan && !Object.keys(stand).length) return "";
+      var cellen = "";
+      t.rijen.forEach(function (rij, ri) { rij.cellen.forEach(function (c, ci) { var x = stand[ri + "-" + ci]; cellen += x ? TEKENS[x[0]] : "-"; }); });
+      return t.id + ":" + (gedaan ? "1" : "0") + cellen;
+    }).filter(Boolean).join(",");
+  }
+  function leesTabelCode(tekst) {
+    var uit = {};
+    String(tekst || "").split(",").forEach(function (deel) {
+      var m = deel.match(/^([a-z0-9-]+):([01])(.*)$/); if (!m) return;
+      var t = (DATA.tabellen || []).filter(function (x) { return x.id === m[1]; })[0]; if (!t) return;
+      var plat = []; t.rijen.forEach(function (rij) { rij.cellen.forEach(function (c) { plat.push(c); }); });
+      if (m[3].length !== plat.length) return;                       // tabel is veranderd: niet gebruiken
+      var stand = {};
+      for (var j = 0; j < m[3].length; j++) {
+        var k = TEKENS.indexOf(m[3][j]);
+        if (k >= 0 && k < plat.length) stand[Math.floor(j / t.kolommen.length) + "-" + (j % t.kolommen.length)] = [k, plat[k]];
+      }
+      uit[t.id] = { gedaan: m[2] === "1", stand: stand };
+    });
+    return uit;
+  }
   function voegSamen(st3) {
     var n = 0;
     DATA.begrippen.forEach(function (b, i) {
       var nieuw = st3[i], oud = st.b[b.id] || (st.b[b.id] = { s: 0, dag: "", f: 0 });
       if (nieuw > (oud.s || 0)) { oud.s = nieuw; oud.goedDag = ""; if (!oud.dag) oud.dag = "teruggezet"; n++; }
+    });
+    var tab = st3.tabellen || {};
+    Object.keys(tab).forEach(function (id) {
+      st.tabel = st.tabel || {}; st.tabelStand = st.tabelStand || {};
+      if (tab[id].gedaan && !st.tabel[id]) { st.tabel[id] = true; n++; }
+      var hier = Object.keys(st.tabelStand[id] || {}).length, daar = Object.keys(tab[id].stand).length;
+      if (daar > hier) { st.tabelStand[id] = tab[id].stand; n++; }
     });
     (DATA.schemas || []).forEach(function (sc, i) {
       if (st3.schema && st3.schema[i] && !(st.schema && st.schema[sc.id])) { st.schema = st.schema || {}; st.schema[sc.id] = { dag: "teruggezet" }; n++; }
@@ -965,12 +999,21 @@
   // Google Formulier naar een spreadsheet en wordt daar met dat nummer weer opgehaald (zie docs/google-formulieren.md).
   // In de spreadsheet staat per regel: "nummer|module|code". Er staan geen namen in.
   function online() { return !!(VOORTGANG_GOOGLE.formulier && VOORTGANG_GOOGLE.veld && VOORTGANG_GOOGLE.spreadsheet); }
+  function standBody() {
+    var body = new URLSearchParams(), tc = tabelCode();
+    body.append(VOORTGANG_GOOGLE.veld, st.nummer + "|" + MODULE + "|" + maakCode().replace(/-/g, "") + (tc ? "|" + tc : ""));
+    return body;
+  }
+  // Bij het sluiten van de pagina: nog snel versturen (sendBeacon werkt ook als de pagina al weggaat)
+  var tabelVuil = false;   // tabel veranderd sinds de laatste keer versturen
+  function stuurStandBijSluiten() {
+    if (online() && st && st.nummer && navigator.sendBeacon) { try { navigator.sendBeacon(VOORTGANG_GOOGLE.formulier, standBody()); } catch (e) {} }
+  }
   function stuurStand() {
     if (!online() || !st.nummer) return Promise.resolve(false);
-    var body = new URLSearchParams();
-    body.append(VOORTGANG_GOOGLE.veld, st.nummer + "|" + MODULE + "|" + maakCode().replace(/-/g, ""));
+    var body = standBody();
     return fetch(VOORTGANG_GOOGLE.formulier, { method: "POST", mode: "no-cors", body: body })
-      .then(function () { st.verstuurd = new Date().toISOString(); bewaar(); return true; }, function () { return false; });
+      .then(function () { tabelVuil = false; st.verstuurd = new Date().toISOString(); bewaar(); return true; }, function () { return false; });
   }
   var vraagTeller = 0;
   function vraagSheet(query) {
@@ -993,7 +1036,12 @@
   }
   function haalStand(nummer) {
     return vraagSheet("select B where B starts with '" + nummer + "|" + MODULE + "|' order by A desc limit 1")
-      .then(function (r) { return r.length ? leesCode(String(r[0]).split("|")[2]) : null; });
+      .then(function (r) {
+        if (!r.length) return null;
+        var delen = String(r[0]).split("|"), d = leesCode(delen[2]);
+        if (d) d.tabellen = leesTabelCode(delen[3]);
+        return d;
+      });
   }
   function nieuwNummer(poging) {
     var n = String(10000 + Math.floor(Math.random() * 90000));
@@ -1012,7 +1060,7 @@
       var n = voegSamen(d);
       st.nummer = v; bewaar(); stuurStand();
       overzicht();
-      dialoog("<h3>Voortgang opgehaald</h3><p>" + (n ? n + (n === 1 ? " begrip is" : " begrippen zijn") + " bijgewerkt." : "Je had hier al dezelfde voortgang.") +
+      dialoog("<h3>Voortgang opgehaald</h3><p>" + (n ? "Je voortgang is bijgewerkt." : "Je had hier al dezelfde voortgang.") +
         " Je nummer is <b>" + v + "</b>.</p>", [["Klaar", "", null]]);
     }, function () { m.textContent = "Het lukt nu niet om je voortgang op te halen. Probeer het later opnieuw."; });
   }
@@ -1158,6 +1206,7 @@
   }
 
   /* ---------------- sneltoetsen ---------------- */
+  window.addEventListener("pagehide", function () { if (tabelVuil) { stuurStandBijSluiten(); tabelVuil = false; } });
   document.addEventListener("keydown", function (e) {
     if (document.getElementById("btDialoog")) return;
     if (e.target.matches && e.target.matches("textarea, input")) return;
