@@ -59,7 +59,11 @@
   function perPar() { return !!(DATA && DATA.hoofdstukken.some(function (h) { return h.paragrafen && h.paragrafen.length; })); }
   function woord() { return perPar() ? "paragraaf" : "hoofdstuk"; }
   function eenheidVan(b) { return perPar() ? b.paragraaf : b.hoofdstuk; }
-  function eenheidNaam(e) { return perPar() ? "§" + e : "hoofdstuk " + e; }
+  function eenheidNaam(e) { return perPar() ? (isVoorkennis(e) ? "Weet je het nog?" : "§" + e) : "hoofdstuk " + e; }
+  // Voorkennis ("Weet je het nog?" in Pincode) staat in de data als paragraaf x.0 met voorkennis: true
+  function parInfo(e) { var r = null; DATA.hoofdstukken.forEach(function (h) { (h.paragrafen || []).forEach(function (p) { if (p.nr === e) r = p; }); }); return r; }
+  function isVoorkennis(e) { var p = parInfo(e); return !!(p && p.voorkennis); }
+  function parKop(p) { return p.voorkennis ? p.titel + " (voorkennis)" : "§" + p.nr + " " + p.titel; }
   function schemaVan(e) { return perPar() ? (DATA.schemas || []).filter(function (x) { return x.paragraaf === e; })[0] : null; }
   function ruim() { return !!(DATA && DATA.typfouten === "ruim"); }
 
@@ -249,7 +253,7 @@
     var rijen = hfsten().map(function (h) {
       if (!perPar()) return rij(h.nr, "Hoofdstuk " + h.nr, h.titel) + tabellenNa(h.nr);
       return '<div class="bt-hkop">Hoofdstuk ' + h.nr + " <span>" + esc(h.titel) + "</span></div>" +
-        (h.paragrafen || []).map(function (p) { return rij(p.nr, "§" + p.nr, p.titel) + tabellenNaPar(p.nr); }).join("") + tabellenNa(h.nr);
+        (h.paragrafen || []).map(function (p) { return rij(p.nr, p.voorkennis ? "Voorkennis" : "§" + p.nr, p.titel) + tabellenNaPar(p.nr); }).join("") + tabellenNa(h.nr);
     }).join("");
     var nogNiets = !DATA.begrippen.some(function (b) { return bs(b.id).dag; });
     var balk = online() && !st.nummer;
@@ -269,6 +273,8 @@
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over uit je hoofd. Het begrip komt later nog een keer terug.</p>" +
       "<p><b>Geleerd.</b> Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna oefen je het in de opgaven.</p>" +
       "<p><b>Opgaven bij de begrippen.</b> Hier staan per begrip een paar opgaven waarin je het begrip toepast. Het is geen overzicht van alle stof: maak ook de andere opgaven die je docent opgeeft.</p>" +
+      (perPar() && DATA.hoofdstukken.some(function (h) { return (h.paragrafen || []).some(function (p) { return p.voorkennis; }); }) ?
+        "<p><b>Voorkennis.</b> Deze begrippen ken je al uit klas 2 of 3. Weet je ze nog goed? Dan kun je dit blok overslaan.</p>" : "") +
       (perPar() && (DATA.schemas || []).length ? "<p><b>Schema.</b> Bij sommige paragrafen vul je aan het eind een schema in. Zo zie je hoe de begrippen samenhangen.</p>" : "") +
       (DATA.begrippen.some(function (b) { return b.nietInBoek; }) ? "<p><b>Niet in je boek.</b> Sommige begrippen staan niet in je boek. Je moet ze wel kennen voor de SE's en het examen.</p>" : "") +
       (online() ? "<p><b>Andere computer?</b> Na je eerste oefenronde krijg je een nummer. Vul dat in op een andere computer, dan gaat je voortgang mee.</p>" :
@@ -460,7 +466,7 @@
     doc.text(letop, L, y); y += letop.length * 5 + 4; doc.setFont("helvetica", "normal");
     var groepen = [];
     hfsten().forEach(function (h) {
-      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
+      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: parKop(p) }); });
       else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
     });
     groepen.forEach(function (g) {
@@ -652,6 +658,8 @@
 
   // "H5 §1 opg. 3" wordt "opgave 3 van §5.1" (Pincode) of "H5 §1 opgave 3" (PE).
   function ref(r) {
+    var v = r.match(/^H(\d+) weet je het nog opg\. (\S+)$/);
+    if (v) return "opgave " + v[2] + " van Weet je het nog? (hoofdstuk " + v[1] + ")";
     var m = r.match(/^H(\d+) §(\d+) opg\. (\d+)$/);
     if (m && perPar()) return "opgave " + m[3] + " van §" + m[1] + "." + m[2];
     return r.replace("opg.", "opgave");
@@ -663,6 +671,7 @@
     var m;
     if ((m = ref.match(/^Oefenboekje (.+)$/))) return "opgave " + m[1] + " uit het oefenboekje";
     if ((m = ref.match(/^Boek H(\d+) §(\d+) opg\. (.+)$/))) return "opgave " + m[3] + " van " + (perPar() ? "§" + m[1] + "." + m[2] : "H" + m[1] + " §" + m[2]) + " in het boek";
+    if ((m = ref.match(/^Boek H(\d+) Weet je het nog\? opg\. (.+)$/))) return "opgave " + m[2] + " van Weet je het nog? (hoofdstuk " + m[1] + ") in het boek";
     if ((m = ref.match(/^Boek (H\d+ )?(.+?) opg\. (.+)$/))) return "opgave " + m[3] + " van de " + m[2] + (m[1] ? " van " + m[1].trim() : "") + " in het boek";
     return ref;
   }
@@ -966,7 +975,10 @@
   // een overschrijffout wordt herkend. Let op: verander je de begrippenlijst, dan kloppen oude codes niet meer.
   var TEKENS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
   // Bij meer dan 48 begrippen past het niet in 16 tekens: dan wordt de code langer (steeds 4 tekens erbij).
-  function codeLengte() { var bits = DATA.begrippen.length * Math.log2(3) + (DATA.schemas || []).length + 3; return Math.max(16, Math.ceil(bits / 5 / 4) * 4); }
+  function codeLengte(nB, nS) {
+    if (nB === undefined) { nB = DATA.begrippen.length; nS = (DATA.schemas || []).length; }
+    var bits = nB * Math.log2(3) + nS + 3; return Math.max(16, Math.ceil(bits / 5 / 4) * 4);
+  }
   function maakCode() {
     var n = 0n;
     DATA.begrippen.forEach(function (b) { var x = st.b[b.id]; n = n * 3n + BigInt(x ? Math.min(x.s || 0, 2) : 0); });
@@ -977,17 +989,28 @@
     for (var i = 0; i < codeLengte(); i++) { t = TEKENS[Number(n % 32n)] + t; n = n / 32n; }
     return t.match(/.{4}/g).join("-");
   }
+  // Kwamen er begrippen bij (bijv. voorkennis), dan staat in de data "vorigeCodeIds": de begrippen in de oude
+  // volgorde. Een oude code wordt daarmee nog gelezen en omgezet naar de nieuwe volgorde.
   function leesCode(tekst) {
     var t = String(tekst).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V");
-    if (t.length !== codeLengte()) return null;
+    var nS = (DATA.schemas || []).length;
+    var r = decodeer(t, DATA.begrippen.length, nS);
+    if (r || !DATA.vorigeCodeIds) return r;
+    var oud = decodeer(t, DATA.vorigeCodeIds.length, nS); if (!oud) return null;
+    var st3 = DATA.begrippen.map(function (b) { var i = DATA.vorigeCodeIds.indexOf(b.id); return i >= 0 ? oud[i] : 0; });
+    st3.schema = oud.schema;
+    return st3;
+  }
+  function decodeer(t, nB, nS) {
+    if (t.length !== codeLengte(nB, nS)) return null;
     var n = 0n;
     for (var i = 0; i < t.length; i++) { var k = TEKENS.indexOf(t[i]); if (k < 0) return null; n = n * 32n + BigInt(k); }
     var c = n % 8n, data = n / 8n;
     if (data % 7n !== c) return null;
-    var st3 = [], sch = (DATA.schemas || []).map(function () { return 0; });
-    for (var q = sch.length - 1; q >= 0; q--) { sch[q] = Number(data % 2n); data = data / 2n; }
+    var st3 = [], sch = []; for (var q0 = 0; q0 < nS; q0++) sch.push(0);
+    for (var q = nS - 1; q >= 0; q--) { sch[q] = Number(data % 2n); data = data / 2n; }
     st3.schema = sch;
-    for (var j = DATA.begrippen.length - 1; j >= 0; j--) { st3[j] = Number(data % 3n); data = data / 3n; }
+    for (var j = nB - 1; j >= 0; j--) { st3[j] = Number(data % 3n); data = data / 3n; }
     if (data !== 0n) return null;
     return st3;
   }
@@ -1260,7 +1283,7 @@
     doc.text(intro, L, y); y += intro.length * 5 + 4;
     var groepen = [];
     hfsten().forEach(function (h) {
-      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
+      if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: parKop(p) }); });
       else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
     });
     groepen.forEach(function (h) {

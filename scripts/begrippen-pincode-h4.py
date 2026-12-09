@@ -10,19 +10,70 @@ def E(tekst, goed, tegendeel=None):
 
 def B(par, begrip, definitie, elementen, weetje="", opg=(), nietInBoek=False):
     h, p = par.split(".")
+    ref = ("H%s weet je het nog opg. %%s" % h) if p == "0" else ("H%s §%s opg. %%s" % (h, p))
     for e in elementen:
         assert e["tekst"] in definitie, (begrip, e["tekst"])
     return {
         "id": re.sub(r"[^a-z0-9]+", "-", begrip.lower().replace("'", "").split(" (")[0]).strip("-"),
         "hoofdstuk": int(h), "paragraaf": par, "begrip": begrip, "definitie": definitie,
         "weetje": weetje, "elementen": elementen, "nietInBoek": nietInBoek,
-        "opgaven": {"oefenboekje": [], "boek": ["H%s §%s opg. %s" % (h, p, n) for n in opg]},
+        "opgaven": {"oefenboekje": [], "boek": [ref % n for n in opg]},
     }
 
 OVERHEID = ["overheid", "staat", "regering"]
 WERKLOOSHEID = ["werkloos", "zonder werk", "geen werk", "geen baan"]
 
 begrippen = [
+  # ---------------- 4.0 Voorkennis: Weet je het nog? (p. 110) ----------------
+  B("4.0", "Arbeidsovereenkomst", "Contract tussen werkgever en werknemer over het werk, het loon en de arbeidsvoorwaarden.",
+    [E("Contract", ["contract", "afspra", "overeenkomst"]), E("werkgever en werknemer", ["werkgever", "werknemer", "baas"]),
+     E("het werk, het loon en de arbeidsvoorwaarden", ["loon", "arbeidsvoorwaarde", "werk", "salaris", "uren", "voorwaarden"])],
+    "Voor bepaalde of onbepaalde tijd.", (3,)),
+  B("4.0", "Werknemer", "Persoon die in loondienst werkt.",
+    [E("in loondienst", ["loondienst", "werkgever", "baas", "in dienst", "voor een bedrijf", "loon"])], "", (3,)),
+  B("4.0", "Werkgever", "Bedrijf dat werknemers in loondienst heeft.",
+    [E("werknemers in loondienst heeft", ["werknemer", "personeel", "in dienst", "loondienst", "mensen"])], "", (3,)),
+  B("4.0", "Brutoloon", "Het loon dat je met je werkgever afspreekt, vóór de inhoudingen.",
+    [E("afspreekt", ["afspreekt", "afgesproken", "afspra", "met je werkgever"]),
+     E("vóór de inhoudingen", ["voor de inhouding", "niets ingehouden", "niks ingehouden", "voor belasting", "zonder inhouding", "voordat", "voor aftrek", "voor de belasting", "zonder aftrek"],
+       ["na de inhouding", "na aftrek", "nadat"])],
+    "Staat bovenaan je loonstrook.", (3,)),
+  B("4.0", "Nettoloon", "Het loon dat overblijft nadat de loonheffing is ingehouden.",
+    [E("overblijft", ["overblijft", "over blijft", "ontvang", "krijg", "op je rekening", "uitbetaald", "overhoud"]),
+     E("nadat de loonheffing is ingehouden", ["loonheffing", "belasting", "ingehouden", "inhouding", "na aftrek", "eraf"], ["voor de inhouding", "voordat", "voor aftrek"])],
+    "Brutoloon min loonheffing is nettoloon.", (3,)),
+  B("4.0", "Voltijdbaan", "Je werkt tussen de 36 en 40 uur per week.",
+    [E("36 en 40 uur", ["36", "38", "40", "volledig", "hele week", "fulltime", "voltijd"], ["minder dan 36"])], "Een voltijdbaan is 1,0 fte.", (2,)),
+  B("4.0", "Deeltijdbaan", "Je werkt minder dan 36 uur per week.",
+    [E("minder dan 36 uur", ["minder dan 36", "minder dan 40", "minder uren", "minder dan een volledig", "parttime", "niet de hele week", "deel van de week", "minder dan voltijd"],
+       ["meer dan 36", "36 tot 40", "36 en 40"])], "Een deeltijdbaan is minder dan 1,0 fte.", (2,)),
+  B("4.0", "Tijdelijke baan", "Baan met een contract voor bepaalde tijd.",
+    [E("bepaalde tijd", ["bepaalde tijd", "einddatum", "tijdelijk", "stopt", "eindigt", "afgesproken tijd"])], "Stopt vanzelf op de einddatum.", (3,)),
+  B("4.0", "Geschoold werk", "Werk waarvoor je een opleiding of diploma nodig hebt.",
+    [E("opleiding of diploma", ["opleiding", "diploma", "school", "studie", "cursus", "geleerd"])], "Levert meestal een hoger loon op.", (4,)),
+  B("4.0", "Technologische ontwikkeling", "Verbeteren van bestaande en opzetten van nieuwe productieprocessen.",
+    [E("Verbeteren", ["verbeter", "beter", "nieuw", "uitvind", "vernieuw"]), E("productieprocessen", ["produc", "techniek", "machine", "manier van maken", "maken"])],
+    "Door technologische ontwikkeling heb je voor steeds meer banen een opleiding nodig.", (4,)),
+  B("4.0", "Arbowet", "Wet met regels om de gezondheid, veiligheid en het welzijn van werknemers te beschermen.",
+    [E("gezondheid, veiligheid en het welzijn", ["gezond", "veilig", "welzijn", "arbeidsomstandigheden", "ongeluk"])], "", (5,)),
+  B("4.0", "Arbeidstijdenwet", "Wet met regels over werktijden, rusttijden, pauzes en nachtdiensten.",
+    [E("werktijden, rusttijden, pauzes en nachtdiensten", ["werktijd", "rusttijd", "pauze", "nacht", "uren", "hoe lang", "werkuren", "rust"])], "", (5,)),
+  B("4.0", "Beroepsbevolking", "Iedereen van vijftien jaar tot de pensioenleeftijd die kan, wil en mag werken.",
+    [E("vijftien jaar tot de pensioenleeftijd", ["15", "vijftien", "pensioen", "67", "aow"]),
+     E("kan, wil en mag werken", ["kan", "wil", "mag", "werkt", "werken", "werk zoek", "werkloos", "baan"])],
+    "Dit zijn mensen die een baan hebben of een baan zoeken.", (1,)),
+  B("4.0", "Arbeidsparticipatie", "Het percentage van de bevolking dat werkt of wil werken.",
+    [E("percentage", ["procent", "percentage", "deel", "%"]), E("bevolking", ["bevolking", "mensen", "inwoners"]), E("werkt of wil werken", ["werk", "beroepsbevolking"])],
+    "", (8,)),
+  B("4.0", "Vacatures", "Banen die nog niet vervuld zijn.",
+    [E("nog niet vervuld", ["niet vervuld", "onvervuld", "open", "nog niemand", "vrij", "gezocht", "zoeken iemand", "iemand gezocht", "nog leeg"])], "", (6,)),
+  B("4.0", "Werkloos", "Je hebt geen betaald werk, je zoekt ernaar en je bent direct beschikbaar.",
+    [E("geen betaald werk", ["geen werk", "geen baan", "zonder werk", "geen betaald", "zonder baan"]), E("je zoekt ernaar", ["zoek"]),
+     E("direct beschikbaar", ["beschikbaar", "direct", "meteen", "kan beginnen", "per direct"])],
+    "Wie niet zoekt, telt niet mee als werkloze.", (1, 7)),
+  B("4.0", "UWV", "Uitvoeringsinstituut Werknemersverzekeringen: de instelling die werklozen helpt bij het vinden van werk en de WW-uitkering regelt.",
+    [E("helpt bij het vinden van werk", ["werk vinden", "baan vinden", "helpt", "bemiddel", "vacature", "werk zoeken", "aan het werk"]), E("WW-uitkering", ["uitkering", "ww"])],
+    "Bij het UWV schrijf je je in als werkzoekende.", (7,)),
   # ---------------- 4.1 Sta je sterk in je werk? ----------------
   B("4.1", "Minimumloon", "Het loon dat een werknemer minstens per uur moet verdienen.",
     [E("minstens", ["minstens", "minimaal", "minimum", "laagste", "ten minste", "niet minder"]), E("per uur", ["uur"]),
@@ -224,7 +275,7 @@ data = {
   "typfouten": "ruim",
   "hoofdstukken": [
     {"nr": 4, "titel": "Werk aan de winkel!", "paragrafen": [
-      {"nr": "4.1", "titel": "Sta je sterk in je werk?"}, {"nr": "4.2", "titel": "Wat voor werk wil jij?"},
+      {"nr": "4.0", "titel": "Weet je het nog?", "voorkennis": True}, {"nr": "4.1", "titel": "Sta je sterk in je werk?"}, {"nr": "4.2", "titel": "Wat voor werk wil jij?"},
       {"nr": "4.3", "titel": "Kun je aan het werk?"}, {"nr": "4.4", "titel": "Werk voor iedereen?"}]},
   ],
   "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",

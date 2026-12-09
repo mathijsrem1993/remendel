@@ -10,6 +10,11 @@
    "titel": "Werk aan de winkel!",
    "paragrafen": [
     {
+     "nr": "4.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
+    {
      "nr": "4.1",
      "titel": "Sta je sterk in je werk?"
     },
@@ -30,6 +35,645 @@
  ],
  "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
  "begrippen": [
+  {
+   "id": "arbeidsovereenkomst",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Arbeidsovereenkomst",
+   "definitie": "Contract tussen werkgever en werknemer over het werk, het loon en de arbeidsvoorwaarden.",
+   "weetje": "Voor bepaalde of onbepaalde tijd.",
+   "elementen": [
+    {
+     "tekst": "Contract",
+     "goed": [
+      "contract",
+      "afspra",
+      "overeenkomst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werkgever en werknemer",
+     "goed": [
+      "werkgever",
+      "werknemer",
+      "baas"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "het werk, het loon en de arbeidsvoorwaarden",
+     "goed": [
+      "loon",
+      "arbeidsvoorwaarde",
+      "werk",
+      "salaris",
+      "uren",
+      "voorwaarden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "werknemer",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Werknemer",
+   "definitie": "Persoon die in loondienst werkt.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "in loondienst",
+     "goed": [
+      "loondienst",
+      "werkgever",
+      "baas",
+      "in dienst",
+      "voor een bedrijf",
+      "loon"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "werkgever",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Werkgever",
+   "definitie": "Bedrijf dat werknemers in loondienst heeft.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "werknemers in loondienst heeft",
+     "goed": [
+      "werknemer",
+      "personeel",
+      "in dienst",
+      "loondienst",
+      "mensen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "brutoloon",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Brutoloon",
+   "definitie": "Het loon dat je met je werkgever afspreekt, vóór de inhoudingen.",
+   "weetje": "Staat bovenaan je loonstrook.",
+   "elementen": [
+    {
+     "tekst": "afspreekt",
+     "goed": [
+      "afspreekt",
+      "afgesproken",
+      "afspra",
+      "met je werkgever"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vóór de inhoudingen",
+     "goed": [
+      "voor de inhouding",
+      "niets ingehouden",
+      "niks ingehouden",
+      "voor belasting",
+      "zonder inhouding",
+      "voordat",
+      "voor aftrek",
+      "voor de belasting",
+      "zonder aftrek"
+     ],
+     "tegendeel": [
+      "na de inhouding",
+      "na aftrek",
+      "nadat"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "nettoloon",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Nettoloon",
+   "definitie": "Het loon dat overblijft nadat de loonheffing is ingehouden.",
+   "weetje": "Brutoloon min loonheffing is nettoloon.",
+   "elementen": [
+    {
+     "tekst": "overblijft",
+     "goed": [
+      "overblijft",
+      "over blijft",
+      "ontvang",
+      "krijg",
+      "op je rekening",
+      "uitbetaald",
+      "overhoud"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "nadat de loonheffing is ingehouden",
+     "goed": [
+      "loonheffing",
+      "belasting",
+      "ingehouden",
+      "inhouding",
+      "na aftrek",
+      "eraf"
+     ],
+     "tegendeel": [
+      "voor de inhouding",
+      "voordat",
+      "voor aftrek"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "voltijdbaan",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Voltijdbaan",
+   "definitie": "Je werkt tussen de 36 en 40 uur per week.",
+   "weetje": "Een voltijdbaan is 1,0 fte.",
+   "elementen": [
+    {
+     "tekst": "36 en 40 uur",
+     "goed": [
+      "36",
+      "38",
+      "40",
+      "volledig",
+      "hele week",
+      "fulltime",
+      "voltijd"
+     ],
+     "tegendeel": [
+      "minder dan 36"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 2"
+    ]
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "deeltijdbaan",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Deeltijdbaan",
+   "definitie": "Je werkt minder dan 36 uur per week.",
+   "weetje": "Een deeltijdbaan is minder dan 1,0 fte.",
+   "elementen": [
+    {
+     "tekst": "minder dan 36 uur",
+     "goed": [
+      "minder dan 36",
+      "minder dan 40",
+      "minder uren",
+      "minder dan een volledig",
+      "parttime",
+      "niet de hele week",
+      "deel van de week",
+      "minder dan voltijd"
+     ],
+     "tegendeel": [
+      "meer dan 36",
+      "36 tot 40",
+      "36 en 40"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 2"
+    ]
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "tijdelijke-baan",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Tijdelijke baan",
+   "definitie": "Baan met een contract voor bepaalde tijd.",
+   "weetje": "Stopt vanzelf op de einddatum.",
+   "elementen": [
+    {
+     "tekst": "bepaalde tijd",
+     "goed": [
+      "bepaalde tijd",
+      "einddatum",
+      "tijdelijk",
+      "stopt",
+      "eindigt",
+      "afgesproken tijd"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 3"
+    ]
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "geschoold-werk",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Geschoold werk",
+   "definitie": "Werk waarvoor je een opleiding of diploma nodig hebt.",
+   "weetje": "Levert meestal een hoger loon op.",
+   "elementen": [
+    {
+     "tekst": "opleiding of diploma",
+     "goed": [
+      "opleiding",
+      "diploma",
+      "school",
+      "studie",
+      "cursus",
+      "geleerd"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 4"
+    ]
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "technologische-ontwikkeling",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Technologische ontwikkeling",
+   "definitie": "Verbeteren van bestaande en opzetten van nieuwe productieprocessen.",
+   "weetje": "Door technologische ontwikkeling heb je voor steeds meer banen een opleiding nodig.",
+   "elementen": [
+    {
+     "tekst": "Verbeteren",
+     "goed": [
+      "verbeter",
+      "beter",
+      "nieuw",
+      "uitvind",
+      "vernieuw"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "productieprocessen",
+     "goed": [
+      "produc",
+      "techniek",
+      "machine",
+      "manier van maken",
+      "maken"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 4"
+    ]
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "arbowet",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Arbowet",
+   "definitie": "Wet met regels om de gezondheid, veiligheid en het welzijn van werknemers te beschermen.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "gezondheid, veiligheid en het welzijn",
+     "goed": [
+      "gezond",
+      "veilig",
+      "welzijn",
+      "arbeidsomstandigheden",
+      "ongeluk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 5"
+    ]
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "arbeidstijdenwet",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Arbeidstijdenwet",
+   "definitie": "Wet met regels over werktijden, rusttijden, pauzes en nachtdiensten.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "werktijden, rusttijden, pauzes en nachtdiensten",
+     "goed": [
+      "werktijd",
+      "rusttijd",
+      "pauze",
+      "nacht",
+      "uren",
+      "hoe lang",
+      "werkuren",
+      "rust"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 5"
+    ]
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "beroepsbevolking",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Beroepsbevolking",
+   "definitie": "Iedereen van vijftien jaar tot de pensioenleeftijd die kan, wil en mag werken.",
+   "weetje": "Dit zijn mensen die een baan hebben of een baan zoeken.",
+   "elementen": [
+    {
+     "tekst": "vijftien jaar tot de pensioenleeftijd",
+     "goed": [
+      "15",
+      "vijftien",
+      "pensioen",
+      "67",
+      "aow"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kan, wil en mag werken",
+     "goed": [
+      "kan",
+      "wil",
+      "mag",
+      "werkt",
+      "werken",
+      "werk zoek",
+      "werkloos",
+      "baan"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 13
+  },
+  {
+   "id": "arbeidsparticipatie",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Arbeidsparticipatie",
+   "definitie": "Het percentage van de bevolking dat werkt of wil werken.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "percentage",
+     "goed": [
+      "procent",
+      "percentage",
+      "deel",
+      "%"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bevolking",
+     "goed": [
+      "bevolking",
+      "mensen",
+      "inwoners"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werkt of wil werken",
+     "goed": [
+      "werk",
+      "beroepsbevolking"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 8"
+    ]
+   },
+   "volgorde": 14
+  },
+  {
+   "id": "vacatures",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Vacatures",
+   "definitie": "Banen die nog niet vervuld zijn.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "nog niet vervuld",
+     "goed": [
+      "niet vervuld",
+      "onvervuld",
+      "open",
+      "nog niemand",
+      "vrij",
+      "gezocht",
+      "zoeken iemand",
+      "iemand gezocht",
+      "nog leeg"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 6"
+    ]
+   },
+   "volgorde": 15
+  },
+  {
+   "id": "werkloos",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "Werkloos",
+   "definitie": "Je hebt geen betaald werk, je zoekt ernaar en je bent direct beschikbaar.",
+   "weetje": "Wie niet zoekt, telt niet mee als werkloze.",
+   "elementen": [
+    {
+     "tekst": "geen betaald werk",
+     "goed": [
+      "geen werk",
+      "geen baan",
+      "zonder werk",
+      "geen betaald",
+      "zonder baan"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "je zoekt ernaar",
+     "goed": [
+      "zoek"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "direct beschikbaar",
+     "goed": [
+      "beschikbaar",
+      "direct",
+      "meteen",
+      "kan beginnen",
+      "per direct"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 1",
+     "H4 weet je het nog opg. 7"
+    ]
+   },
+   "volgorde": 16
+  },
+  {
+   "id": "uwv",
+   "hoofdstuk": 4,
+   "paragraaf": "4.0",
+   "begrip": "UWV",
+   "definitie": "Uitvoeringsinstituut Werknemersverzekeringen: de instelling die werklozen helpt bij het vinden van werk en de WW-uitkering regelt.",
+   "weetje": "Bij het UWV schrijf je je in als werkzoekende.",
+   "elementen": [
+    {
+     "tekst": "helpt bij het vinden van werk",
+     "goed": [
+      "werk vinden",
+      "baan vinden",
+      "helpt",
+      "bemiddel",
+      "vacature",
+      "werk zoeken",
+      "aan het werk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "WW-uitkering",
+     "goed": [
+      "uitkering",
+      "ww"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 weet je het nog opg. 7"
+    ]
+   },
+   "volgorde": 17
+  },
   {
    "id": "minimumloon",
    "hoofdstuk": 4,
@@ -76,7 +720,7 @@
      "H4 §1 opg. 2"
     ]
    },
-   "volgorde": 1
+   "volgorde": 18
   },
   {
    "id": "cao",
@@ -127,7 +771,7 @@
      "H4 §1 opg. 2"
     ]
    },
-   "volgorde": 2
+   "volgorde": 19
   },
   {
    "id": "algemene-wet-gelijke-behandeling",
@@ -179,7 +823,7 @@
      "H4 §1 opg. 6"
     ]
    },
-   "volgorde": 3
+   "volgorde": 20
   },
   {
    "id": "arbeidstijd",
@@ -217,7 +861,7 @@
      "H4 §1 opg. 2"
     ]
    },
-   "volgorde": 4
+   "volgorde": 21
   },
   {
    "id": "arbeidsmotieven",
@@ -255,7 +899,7 @@
      "H4 §1 opg. 9"
     ]
    },
-   "volgorde": 5
+   "volgorde": 22
   },
   {
    "id": "onbetaald-werk",
@@ -302,7 +946,7 @@
      "H4 §1 opg. 9"
     ]
    },
-   "volgorde": 6
+   "volgorde": 23
   },
   {
    "id": "zwart-werk",
@@ -347,7 +991,7 @@
      "H4 §1 opg. 9"
     ]
    },
-   "volgorde": 7
+   "volgorde": 24
   },
   {
    "id": "werk-in-de-informele-sector",
@@ -382,7 +1026,7 @@
      "H4 §1 opg. 9"
     ]
    },
-   "volgorde": 8
+   "volgorde": 25
   },
   {
    "id": "vaste-baan",
@@ -427,7 +1071,7 @@
      "H4 §1 opg. 10"
     ]
    },
-   "volgorde": 9
+   "volgorde": 26
   },
   {
    "id": "flexibele-baan",
@@ -460,7 +1104,7 @@
      "H4 §1 opg. 10"
     ]
    },
-   "volgorde": 10
+   "volgorde": 27
   },
   {
    "id": "arbeidsverdeling",
@@ -507,7 +1151,7 @@
      "H4 §2 opg. 4"
     ]
    },
-   "volgorde": 11
+   "volgorde": 28
   },
   {
    "id": "primaire-sector",
@@ -548,7 +1192,7 @@
      "H4 §2 opg. 4"
     ]
    },
-   "volgorde": 12
+   "volgorde": 29
   },
   {
    "id": "secundaire-sector",
@@ -588,7 +1232,7 @@
      "H4 §2 opg. 4"
     ]
    },
-   "volgorde": 13
+   "volgorde": 30
   },
   {
    "id": "tertiaire-sector",
@@ -630,7 +1274,7 @@
      "H4 §2 opg. 4"
     ]
    },
-   "volgorde": 14
+   "volgorde": 31
   },
   {
    "id": "quartaire-sector",
@@ -670,7 +1314,7 @@
      "H4 §2 opg. 4"
     ]
    },
-   "volgorde": 15
+   "volgorde": 32
   },
   {
    "id": "zelfstandige",
@@ -711,7 +1355,7 @@
      "H4 §2 opg. 7"
     ]
    },
-   "volgorde": 16
+   "volgorde": 33
   },
   {
    "id": "zzper",
@@ -754,7 +1398,7 @@
      "H4 §2 opg. 7"
     ]
    },
-   "volgorde": 17
+   "volgorde": 34
   },
   {
    "id": "werknemersverzekeringen",
@@ -810,7 +1454,7 @@
      "H4 §2 opg. 7"
     ]
    },
-   "volgorde": 18
+   "volgorde": 35
   },
   {
    "id": "eenmanszaak",
@@ -845,7 +1489,7 @@
      "H4 §2 opg. 8"
     ]
    },
-   "volgorde": 19
+   "volgorde": 36
   },
   {
    "id": "vennootschap-onder-firma",
@@ -888,7 +1532,7 @@
      "H4 §2 opg. 8"
     ]
    },
-   "volgorde": 20
+   "volgorde": 37
   },
   {
    "id": "besloten-vennootschap",
@@ -932,7 +1576,7 @@
      "H4 §2 opg. 10"
     ]
    },
-   "volgorde": 21
+   "volgorde": 38
   },
   {
    "id": "naamloze-vennootschap",
@@ -974,7 +1618,7 @@
      "H4 §2 opg. 10"
     ]
    },
-   "volgorde": 22
+   "volgorde": 39
   },
   {
    "id": "dividend",
@@ -1007,7 +1651,7 @@
      "H4 §2 opg. 10"
     ]
    },
-   "volgorde": 23
+   "volgorde": 40
   },
   {
    "id": "stichting",
@@ -1048,7 +1692,7 @@
      "H4 §2 opg. 11"
     ]
    },
-   "volgorde": 24
+   "volgorde": 41
   },
   {
    "id": "loon",
@@ -1086,7 +1730,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 25
+   "volgorde": 42
   },
   {
    "id": "arbeidsmarkt",
@@ -1119,7 +1763,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 26
+   "volgorde": 43
   },
   {
    "id": "aanbod-van-arbeid",
@@ -1159,7 +1803,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 27
+   "volgorde": 44
   },
   {
    "id": "vraag-naar-arbeid",
@@ -1199,7 +1843,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 28
+   "volgorde": 45
   },
   {
    "id": "werkgelegenheid",
@@ -1239,7 +1883,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 29
+   "volgorde": 46
   },
   {
    "id": "arbeidsjaar",
@@ -1277,7 +1921,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 30
+   "volgorde": 47
   },
   {
    "id": "werkzoekenden",
@@ -1306,7 +1950,7 @@
      "H4 §3 opg. 2"
     ]
    },
-   "volgorde": 31
+   "volgorde": 48
   },
   {
    "id": "krappe-arbeidsmarkt",
@@ -1356,7 +2000,7 @@
      "H4 §3 opg. 6"
     ]
    },
-   "volgorde": 32
+   "volgorde": 49
   },
   {
    "id": "ruime-arbeidsmarkt",
@@ -1404,7 +2048,7 @@
      "H4 §3 opg. 6"
     ]
    },
-   "volgorde": 33
+   "volgorde": 50
   },
   {
    "id": "werkloosheid",
@@ -1447,7 +2091,7 @@
      "H4 §3 opg. 8"
     ]
    },
-   "volgorde": 34
+   "volgorde": 51
   },
   {
    "id": "geregistreerd-werkloos",
@@ -1496,7 +2140,7 @@
      "H4 §3 opg. 8"
     ]
    },
-   "volgorde": 35
+   "volgorde": 52
   },
   {
    "id": "verborgen-werkloos",
@@ -1539,7 +2183,7 @@
      "H4 §3 opg. 8"
     ]
    },
-   "volgorde": 36
+   "volgorde": 53
   },
   {
    "id": "conjuncturele-werkloosheid",
@@ -1593,7 +2237,7 @@
      "H4 §4 opg. 5"
     ]
    },
-   "volgorde": 37
+   "volgorde": 54
   },
   {
    "id": "structurele-werkloosheid",
@@ -1647,7 +2291,7 @@
      "H4 §4 opg. 10"
     ]
    },
-   "volgorde": 38
+   "volgorde": 55
   },
   {
    "id": "frictiewerkloosheid",
@@ -1690,7 +2334,7 @@
      "H4 §4 opg. 13"
     ]
    },
-   "volgorde": 39
+   "volgorde": 56
   },
   {
    "id": "seizoenwerkloosheid",
@@ -1722,7 +2366,7 @@
      "H4 §4 opg. 13"
     ]
    },
-   "volgorde": 40
+   "volgorde": 57
   },
   {
    "id": "regionale-werkloosheid",
@@ -1765,7 +2409,7 @@
      "H4 §4 opg. 13"
     ]
    },
-   "volgorde": 41
+   "volgorde": 58
   },
   {
    "id": "loonkosten-per-eenheid-product",
@@ -1808,7 +2452,7 @@
      "H4 §4 opg. 10"
     ]
    },
-   "volgorde": 42
+   "volgorde": 59
   },
   {
    "id": "loonmatiging",
@@ -1854,7 +2498,7 @@
      "H4 §4 opg. 5"
     ]
    },
-   "volgorde": 43
+   "volgorde": 60
   },
   {
    "id": "loonkostensubsidie",
@@ -1902,7 +2546,7 @@
      "H4 §4 opg. 10"
     ]
    },
-   "volgorde": 44
+   "volgorde": 61
   },
   {
    "id": "kapitaalintensief",
@@ -1940,7 +2584,7 @@
      "H4 §4 opg. 10"
     ]
    },
-   "volgorde": 45
+   "volgorde": 62
   },
   {
    "id": "arbeidsintensief",
@@ -1978,7 +2622,7 @@
      "H4 §4 opg. 10"
     ]
    },
-   "volgorde": 46
+   "volgorde": 63
   }
  ],
  "tabellen": [

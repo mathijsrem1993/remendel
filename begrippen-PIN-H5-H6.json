@@ -10,6 +10,11 @@
    "titel": "Hoe werkt de overheid?",
    "paragrafen": [
     {
+     "nr": "5.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
+    {
      "nr": "5.1",
      "titel": "Overheid, burgers en bedrijven"
     },
@@ -31,6 +36,11 @@
    "nr": 6,
    "titel": "Iedereen betaalt belasting",
    "paragrafen": [
+    {
+     "nr": "6.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
     {
      "nr": "6.1",
      "titel": "Je inkomen wordt belast"
@@ -2889,7 +2899,429 @@
     ]
    },
    "volgorde": 65
+  },
+  {
+   "id": "overheid",
+   "hoofdstuk": 5,
+   "paragraaf": "5.0",
+   "begrip": "Overheid",
+   "definitie": "De rijksoverheid, de provincies en de gemeenten samen.",
+   "weetje": "De overheid stelt regels vast, levert collectieve goederen en int belasting.",
+   "elementen": [
+    {
+     "tekst": "rijksoverheid",
+     "goed": [
+      "rijk",
+      "regering",
+      "den haag",
+      "kabinet",
+      "landelijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "provincies",
+     "goed": [
+      "provincie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "gemeenten",
+     "goed": [
+      "gemeente"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 66
+  },
+  {
+   "id": "rijksoverheid",
+   "hoofdstuk": 5,
+   "paragraaf": "5.0",
+   "begrip": "Rijksoverheid",
+   "definitie": "De centrale overheid die vanuit Den Haag zaken regelt voor heel het land.",
+   "weetje": "Wordt ook wel het Rijk genoemd.",
+   "elementen": [
+    {
+     "tekst": "centrale overheid",
+     "goed": [
+      "centraal",
+      "centrale",
+      "rijk",
+      "regering",
+      "kabinet",
+      "landelijk",
+      "nationaal",
+      "den haag"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "heel het land",
+     "goed": [
+      "heel het land",
+      "hele land",
+      "nederland",
+      "landelijk",
+      "heel nederland",
+      "nationaal"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 67
+  },
+  {
+   "id": "provincie",
+   "hoofdstuk": 5,
+   "paragraaf": "5.0",
+   "begrip": "Provincie",
+   "definitie": "Het bestuur van een deel van het land, tussen het Rijk en de gemeente in.",
+   "weetje": "Gaat onder andere over wegen en natuur.",
+   "elementen": [
+    {
+     "tekst": "deel van het land",
+     "goed": [
+      "deel van het land",
+      "regio",
+      "gebied",
+      "tussen",
+      "stuk van het land"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 68
+  },
+  {
+   "id": "gemeente",
+   "hoofdstuk": 5,
+   "paragraaf": "5.0",
+   "begrip": "Gemeente",
+   "definitie": "De lokale overheid: de overheid in je woonplaats.",
+   "weetje": "Heft eigen belastingen, zoals de ozb.",
+   "elementen": [
+    {
+     "tekst": "lokale overheid",
+     "goed": [
+      "lokaal",
+      "lokale",
+      "woonplaats",
+      "stad",
+      "dorp",
+      "plaats",
+      "waar je woont"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 69
+  },
+  {
+   "id": "infrastructuur",
+   "hoofdstuk": 5,
+   "paragraaf": "5.0",
+   "begrip": "Infrastructuur",
+   "definitie": "Alle voorzieningen die het vervoer van mensen, goederen en informatie mogelijk maken.",
+   "weetje": "Bijvoorbeeld wegen, spoor, havens en internet.",
+   "elementen": [
+    {
+     "tekst": "vervoer van mensen, goederen en informatie",
+     "goed": [
+      "vervoer",
+      "wegen",
+      "weg",
+      "spoor",
+      "transport",
+      "verkeer",
+      "informatie",
+      "internet",
+      "communicatie",
+      "netwerk",
+      "havens",
+      "bruggen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H5 weet je het nog opg. 2"
+    ]
+   },
+   "volgorde": 70
+  },
+  {
+   "id": "bruto-inkomen",
+   "hoofdstuk": 6,
+   "paragraaf": "6.0",
+   "begrip": "Bruto inkomen",
+   "definitie": "Het inkomen voordat er belasting en premies zijn ingehouden.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "voordat",
+     "goed": [
+      "voordat",
+      "voor de",
+      "zonder aftrek",
+      "niets ingehouden",
+      "niks ingehouden",
+      "voor aftrek",
+      "voor inhouding",
+      "nog niets"
+     ],
+     "tegendeel": [
+      "nadat",
+      "na aftrek",
+      "na inhouding",
+      "na de"
+     ]
+    },
+    {
+     "tekst": "belasting en premies",
+     "goed": [
+      "belasting",
+      "premie",
+      "loonheffing",
+      "inhouding",
+      "ingehouden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 71
+  },
+  {
+   "id": "netto-inkomen",
+   "hoofdstuk": 6,
+   "paragraaf": "6.0",
+   "begrip": "Netto inkomen",
+   "definitie": "Het inkomen dat overblijft nadat belasting en premies zijn ingehouden.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "overblijft",
+     "goed": [
+      "overblijft",
+      "over blijft",
+      "ontvang",
+      "krijg",
+      "overhoud",
+      "houdt over",
+      "uitbetaald",
+      "op je rekening"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "nadat belasting en premies zijn ingehouden",
+     "goed": [
+      "nadat",
+      "na aftrek",
+      "ingehouden",
+      "eraf",
+      "belasting",
+      "loonheffing",
+      "premie"
+     ],
+     "tegendeel": [
+      "voordat",
+      "voor aftrek"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 weet je het nog opg. 1"
+    ]
+   },
+   "volgorde": 72
+  },
+  {
+   "id": "huurtoeslag",
+   "hoofdstuk": 6,
+   "paragraaf": "6.0",
+   "begrip": "Huurtoeslag",
+   "definitie": "Bijdrage van de overheid in je huur als die hoog is ten opzichte van je inkomen.",
+   "weetje": "Een inkomen uit overdrachten.",
+   "elementen": [
+    {
+     "tekst": "Bijdrage van de overheid",
+     "goed": [
+      "overheid",
+      "bijdrage",
+      "geld",
+      "subsidie",
+      "toeslag",
+      "belastingdienst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "huur",
+     "goed": [
+      "huur"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 weet je het nog opg. 6"
+    ]
+   },
+   "volgorde": 73
+  },
+  {
+   "id": "zorgtoeslag",
+   "hoofdstuk": 6,
+   "paragraaf": "6.0",
+   "begrip": "Zorgtoeslag",
+   "definitie": "Bijdrage van de overheid in de premie van je zorgverzekering.",
+   "weetje": "Ook een inkomen uit overdrachten.",
+   "elementen": [
+    {
+     "tekst": "Bijdrage van de overheid",
+     "goed": [
+      "overheid",
+      "bijdrage",
+      "geld",
+      "subsidie",
+      "toeslag",
+      "belastingdienst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zorgverzekering",
+     "goed": [
+      "zorg",
+      "verzekering",
+      "premie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H6 weet je het nog opg. 6"
+    ]
+   },
+   "volgorde": 74
   }
+ ],
+ "vorigeCodeIds": [
+  "departementen",
+  "parlement",
+  "collectieve-goederen",
+  "collectieve-sector",
+  "particuliere-sector",
+  "marktwerking",
+  "privatisering",
+  "nationalisering",
+  "subsidie",
+  "accijns",
+  "planeconomie",
+  "vrijemarkteconomie",
+  "sociale-markteconomie",
+  "centraal-planbureau",
+  "sociaal-economische-raad",
+  "bruto-binnenlands-product",
+  "economische-groei",
+  "recessie",
+  "economische-crisis",
+  "solidariteitsbeginsel",
+  "sociale-verzekeringen",
+  "volksverzekeringen",
+  "werknemersverzekeringen",
+  "sociale-voorzieningen",
+  "bijstandsuitkering",
+  "sociale-zekerheid",
+  "sociaal-minimum",
+  "verzorgingsstaat",
+  "rijksbegroting",
+  "miljoenennota",
+  "begrotingstekort",
+  "begrotingsoverschot",
+  "staatsschuld",
+  "staatsschuldquote",
+  "belasting",
+  "directe-belastingen",
+  "indirecte-belastingen",
+  "vennootschapsbelasting",
+  "niet-belastingontvangsten",
+  "gemeentelijke-belastingen",
+  "onroerendezaakbelasting",
+  "loonheffing",
+  "inkomstenbelasting",
+  "belastbaar-inkomen",
+  "bijtelling",
+  "eigenwoningforfait",
+  "aftrekposten",
+  "schijventarief",
+  "progressief-belastingstelsel",
+  "degressief-belastingstelsel",
+  "proportioneel-belastingstelsel",
+  "vermogensrendementsheffing",
+  "heffingskorting",
+  "actieven",
+  "inactieven",
+  "algemene-ouderdomswet",
+  "vergrijzing",
+  "nivellering",
+  "denivellering",
+  "draagkrachtbeginsel",
+  "profijtbeginsel",
+  "motorrijtuigenbelasting",
+  "belastingontduiking",
+  "belastingontwijking",
+  "belastingvlucht"
  ],
  "schemas": [
   {
