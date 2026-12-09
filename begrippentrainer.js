@@ -47,7 +47,12 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function vandaag() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function schud(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function moduleNr() { if (DATA && DATA.label) return DATA.label; var m = MODULE.match(/M(\d+)/); return m ? "Module " + m[1] : MODULE; }
+  // Eén databestand kan meer hoofdstukken bevatten (PIN-H5-H6). Kiest de leerling in het menu één hoofdstuk,
+  // dan toont de trainer alleen dat hoofdstuk (FILTER_H). De voortgang blijft van het hele bestand.
+  var FILTER_H = null;
+  function hfsten() { return DATA.hoofdstukken.filter(function (h) { return !FILTER_H || h.nr === FILTER_H; }); }
+  function titelNu() { return FILTER_H ? (hfsten()[0] || {}).titel || DATA.titel : DATA.titel; }
+  function moduleNr() { if (FILTER_H) return "Hoofdstuk " + FILTER_H; if (DATA && DATA.label) return DATA.label; var m = MODULE.match(/M(\d+)/); return m ? "Module " + m[1] : MODULE; }
 
   /* ---------------- per hoofdstuk of per paragraaf ---------------- */
   // Heeft de data paragrafen (zoals Pincode), dan oefen je per paragraaf. Anders per hoofdstuk (zoals PE).
@@ -192,11 +197,11 @@
   function actief(b) { return b.elementen && b.elementen.length > 0; }
   function inEenheid(e) { return DATA.begrippen.filter(function (b) { return eenheidVan(b) === e && actief(b); }); }
   /* ---------------- module openen (aangeroepen door keuzemenu.js) ---------------- */
-  window.KEUZE_TOON = function (item) { openModule(item.module); };
+  window.KEUZE_TOON = function (item) { openModule(item.module, item.hoofdstuk); };
   window.KEUZE_SLUIT = function () { s = null; actie = vink = null; doos.innerHTML = ""; };
 
-  function openModule(code) {
-    MODULE = code;
+  function openModule(code, hoofdstuk) {
+    MODULE = code; FILTER_H = hoofdstuk || null;
     doos.innerHTML = '<p class="bt-zacht">Begrippen laden...</p>';
     var klaar = function (data) {
       DATA = data; st = laad(); overzicht();
@@ -239,11 +244,12 @@
         (sch ? ' · <button class="bt-link klein" data-schema="' + e + '">' + (schBezig ? "Schema: ga verder" : "Schema" + (schKlaar ? " ✓" : "")) + "</button>" : "") + "</div></div>" + knop + "</div>";
     }
     // Sleeptabellen (bijv. overzicht marktvormen) staan direct na hun hoofdstuk
-    function tabellenNa(nr) { return (DATA.tabellen || []).filter(function (t) { return t.na_hoofdstuk === nr; }).map(tabelRij).join(""); }
-    var rijen = DATA.hoofdstukken.map(function (h) {
+    function tabellenNa(nr) { return (DATA.tabellen || []).filter(function (t) { return t.na_hoofdstuk === nr && !(perPar() && t.na_paragraaf); }).map(tabelRij).join(""); }
+    function tabellenNaPar(nr) { return (DATA.tabellen || []).filter(function (t) { return t.na_paragraaf === nr; }).map(tabelRij).join(""); }
+    var rijen = hfsten().map(function (h) {
       if (!perPar()) return rij(h.nr, "Hoofdstuk " + h.nr, h.titel) + tabellenNa(h.nr);
       return '<div class="bt-hkop">Hoofdstuk ' + h.nr + " <span>" + esc(h.titel) + "</span></div>" +
-        (h.paragrafen || []).map(function (p) { return rij(p.nr, "§" + p.nr, p.titel); }).join("") + tabellenNa(h.nr);
+        (h.paragrafen || []).map(function (p) { return rij(p.nr, "§" + p.nr, p.titel) + tabellenNaPar(p.nr); }).join("") + tabellenNa(h.nr);
     }).join("");
     var nogNiets = !DATA.begrippen.some(function (b) { return bs(b.id).dag; });
     var balk = online() && !st.nummer;
@@ -285,7 +291,14 @@
     }
     document.getElementById("btWisKnop").onclick = function () {
       dialoog("<h3>Voortgang wissen?</h3><p>Al je voortgang voor " + esc(moduleNr()) + " wordt gewist. Dit kun je niet terugdraaien.</p>",
-        [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam, nummer: st.nummer }; bewaar(); overzicht(); }]]);
+        [["Annuleren", "bt-licht", null], ["Wissen", "bt-terra", function () {
+          if (FILTER_H) {   // alleen dit hoofdstuk wissen, de andere hoofdstukken in hetzelfde bestand blijven staan
+            DATA.begrippen.forEach(function (b) { if (b.hoofdstuk === FILTER_H) delete st.b[b.id]; });
+            (DATA.schemas || []).forEach(function (sc) { if (sc.hoofdstuk === FILTER_H) { if (st.schema) delete st.schema[sc.id]; if (st.schemaStand) delete st.schemaStand[sc.id]; } });
+            (DATA.tabellen || []).forEach(function (t) { if (t.na_hoofdstuk === FILTER_H) { if (st.tabel) delete st.tabel[t.id]; if (st.tabelStand) delete st.tabelStand[t.id]; } });
+          } else { var naam = st.naam; st = { v: 3, b: {}, steek: {}, naam: naam, nummer: st.nummer }; }
+          bewaar(); stuurStand(); overzicht();
+        }]]);
     };
   }
 
@@ -296,7 +309,7 @@
     var gedaan = st.tabel && st.tabel[t.id];
     var bezig = Object.keys((st.tabelStand || {})[t.id] || {}).length, totaal = t.rijen.length * t.kolommen.length;
     var tekst = bezig ? "Je bent al begonnen: " + bezig + " van de " + totaal + " vakjes ingevuld." :
-      gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : "Sleep de kenmerken naar de juiste marktvorm.";
+      gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : (t.kort || "Sleep de kenmerken naar de juiste marktvorm.");
     return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(t.titel) + "</div>" +
       '<div class="bt-zacht klein">' + tekst + "</div></div>" +
       '<button class="rm-cta' + (gedaan && !bezig ? " bt-licht" : "") + '" data-tabel="' + esc(t.id) + '">' + (bezig ? "Verder" : "Oefenen") +
@@ -325,7 +338,7 @@
       '<h3 class="bt-sleep-titel">' + esc(t.titel) + "</h3>" +
       '<p class="bt-zacht">' + esc(t.uitleg) + "</p>" +
       '<div class="bt-tabelwrap"><div class="bt-tabel" style="grid-template-columns: 11em repeat(' + t.kolommen.length + ', minmax(7.5em, 1fr))">' +
-      '<div class="bt-th">Marktvorm</div>' + t.kolommen.map(function (k) { return '<div class="bt-th">' + esc(k) + "</div>"; }).join("") +
+      '<div class="bt-th">' + esc(t.rijkop || "Marktvorm") + '</div>' + t.kolommen.map(function (k) { return '<div class="bt-th">' + esc(k) + "</div>"; }).join("") +
       t.rijen.map(function (r, ri) { return '<div class="bt-rkop">' + esc(r.kop) + "</div>" + r.cellen.map(function (c, ci) { return cel(ri, ci); }).join(""); }).join("") +
       "</div></div>" +
       '<div class="bt-bak" id="btBak"></div>' +
@@ -438,7 +451,7 @@
     function ruimte(h) { if (y + h > 282) { doc.addPage(); y = 22; } }
     doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Opgaven bij de begrippen", L, y); y += 7;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
-    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + DATA.titel, L, y); y += 9;
+    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + titelNu(), L, y); y += 9;
     doc.setTextColor(0); doc.setFontSize(10.5);
     var intro = doc.splitTextToSize("Met deze opgaven oefen je de begrippen: je past ze toe in een nieuwe situatie. Begin bij de begrippen die je nog niet hebt geleerd.", B);
     doc.text(intro, L, y); y += intro.length * 5 + 1.5;
@@ -446,7 +459,7 @@
     var letop = doc.splitTextToSize("Let op: dit is geen overzicht van alle stof. Maak ook de andere opgaven die je docent opgeeft.", B);
     doc.text(letop, L, y); y += letop.length * 5 + 4; doc.setFont("helvetica", "normal");
     var groepen = [];
-    DATA.hoofdstukken.forEach(function (h) {
+    hfsten().forEach(function (h) {
       if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
       else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
     });
@@ -1241,12 +1254,12 @@
     doc.text(naam ? "Begrippen om te leren: " + naam : "Begrippen om te leren", L, y); y += 7;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
     var datum = new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
-    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + DATA.titel + " · " + datum, L, y); y += 9;
+    doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + titelNu() + " · " + datum, L, y); y += 9;
     doc.setTextColor(0); doc.setFontSize(10.5);
     var intro = doc.splitTextToSize("Leer deze definities: de vetgedrukte onderdelen moeten in je antwoord staan.", B);
     doc.text(intro, L, y); y += intro.length * 5 + 4;
     var groepen = [];
-    DATA.hoofdstukken.forEach(function (h) {
+    hfsten().forEach(function (h) {
       if (perPar()) (h.paragrafen || []).forEach(function (p) { groepen.push({ nr: p.nr, titel: "§" + p.nr + " " + p.titel }); });
       else groepen.push({ nr: h.nr, titel: "Hoofdstuk " + h.nr + ": " + h.titel });
     });
@@ -1295,16 +1308,16 @@
   });
 
   /* ---------------- directe link: begrippentrainer.html?module=PE-M3 ---------------- */
-  var gevraagd = new URLSearchParams(location.search).get("module");
+  var gevraagd = new URLSearchParams(location.search).get("module"), gevraagdH = +new URLSearchParams(location.search).get("h") || null;
   if (gevraagd) {
     var item = null;
-    (window.KEUZE_DATA || []).forEach(function (n) { n.klassen.forEach(function (k) { (k.items || []).forEach(function (i) { if (i.module === gevraagd) item = i; }); }); });
+    (window.KEUZE_DATA || []).forEach(function (n) { n.klassen.forEach(function (k) { (k.items || []).forEach(function (i) { if (i.module === gevraagd && (!gevraagdH || i.hoofdstuk === gevraagdH) && !item) item = i; }); }); });
     if (item) {
       document.addEventListener("DOMContentLoaded", function () {
         var v = document.getElementById("oefViewer"), t = document.getElementById("oefViewerTitel");
         if (t) t.textContent = item.titel;
         if (v) v.hidden = false;
-        openModule(item.module);
+        openModule(item.module, item.hoofdstuk);
       });
     }
   }

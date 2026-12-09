@@ -1,0 +1,2054 @@
+{
+ "module": "PIN-H4",
+ "titel": "Werk aan de winkel!",
+ "label": "Hoofdstuk 4",
+ "klas": "4 mavo",
+ "typfouten": "ruim",
+ "hoofdstukken": [
+  {
+   "nr": 4,
+   "titel": "Werk aan de winkel!",
+   "paragrafen": [
+    {
+     "nr": "4.1",
+     "titel": "Sta je sterk in je werk?"
+    },
+    {
+     "nr": "4.2",
+     "titel": "Wat voor werk wil jij?"
+    },
+    {
+     "nr": "4.3",
+     "titel": "Kun je aan het werk?"
+    },
+    {
+     "nr": "4.4",
+     "titel": "Werk voor iedereen?"
+    }
+   ]
+  }
+ ],
+ "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
+ "begrippen": [
+  {
+   "id": "minimumloon",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Minimumloon",
+   "definitie": "Het loon dat een werknemer minstens per uur moet verdienen.",
+   "weetje": "Het minimumloon geldt vanaf 21 jaar. Ben je jonger, dan krijg je het minimumjeugdloon.",
+   "elementen": [
+    {
+     "tekst": "minstens",
+     "goed": [
+      "minstens",
+      "minimaal",
+      "minimum",
+      "laagste",
+      "ten minste",
+      "niet minder"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "per uur",
+     "goed": [
+      "uur"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "loon",
+     "goed": [
+      "loon",
+      "verdien",
+      "salaris",
+      "betaald"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 1",
+     "H4 §1 opg. 2"
+    ]
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "cao",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Cao",
+   "definitie": "Collectieve arbeidsovereenkomst: afspraken per bedrijfstak over de arbeidsvoorwaarden.",
+   "weetje": "Een cao geldt voor alle werknemers in die bedrijfstak.",
+   "elementen": [
+    {
+     "tekst": "afspraken",
+     "goed": [
+      "afspra",
+      "regels",
+      "contract",
+      "overeenkomst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "per bedrijfstak",
+     "goed": [
+      "bedrijfstak",
+      "sector",
+      "branche",
+      "alle werknemers",
+      "alle bedrijven"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "arbeidsvoorwaarden",
+     "goed": [
+      "arbeidsvoorwaarde",
+      "loon",
+      "werktijd",
+      "vakantie",
+      "voorwaarden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 1",
+     "H4 §1 opg. 2"
+    ]
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "algemene-wet-gelijke-behandeling",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Algemene wet gelijke behandeling",
+   "definitie": "Wet die verbiedt om onderscheid te maken op basis van leeftijd, gender, afkomst, religie of seksuele geaardheid.",
+   "weetje": "Een werkgever mag je bijvoorbeeld niet afwijzen omdat je een vrouw bent of een hoofddoek draagt.",
+   "elementen": [
+    {
+     "tekst": "verbiedt om onderscheid te maken",
+     "goed": [
+      "onderscheid",
+      "discrimin",
+      "gelijk behandel",
+      "gelijke behandeling",
+      "verbied",
+      "verbod",
+      "niet anders behandel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "leeftijd, gender, afkomst, religie of seksuele geaardheid",
+     "goed": [
+      "leeftijd",
+      "gender",
+      "geslacht",
+      "afkomst",
+      "ras",
+      "huidskleur",
+      "religie",
+      "geloof",
+      "godsdienst",
+      "geaardheid",
+      "homo",
+      "man of vrouw"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 3",
+     "H4 §1 opg. 4",
+     "H4 §1 opg. 5",
+     "H4 §1 opg. 6"
+    ]
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "arbeidstijd",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Arbeidstijd",
+   "definitie": "Het aantal uren dat een werknemer werkt.",
+   "weetje": "De Arbeidstijdenwet regelt hoe lang je mag werken en hoeveel pauze je krijgt.",
+   "elementen": [
+    {
+     "tekst": "aantal uren",
+     "goed": [
+      "uren",
+      "uur",
+      "tijd",
+      "hoelang",
+      "hoe lang"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werkt",
+     "goed": [
+      "werk",
+      "arbeid"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 1",
+     "H4 §1 opg. 2"
+    ]
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "arbeidsmotieven",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Arbeidsmotieven",
+   "definitie": "Redenen om te willen werken.",
+   "weetje": "Bijvoorbeeld: geld verdienen, sociale contacten en iets nuttigs doen.",
+   "elementen": [
+    {
+     "tekst": "Redenen",
+     "goed": [
+      "reden",
+      "waarom",
+      "motief",
+      "motivatie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werken",
+     "goed": [
+      "werk",
+      "baan"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 7",
+     "H4 §1 opg. 8",
+     "H4 §1 opg. 9"
+    ]
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "onbetaald-werk",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Onbetaald werk",
+   "definitie": "Werk waarvoor je geen loon krijgt, zoals vrijwilligerswerk en het huishouden.",
+   "weetje": "Niet hetzelfde als zwart werk: daarvoor krijg je wel geld. Onbetaald werk telt niet mee in het nationaal inkomen.",
+   "elementen": [
+    {
+     "tekst": "geen loon",
+     "goed": [
+      "geen loon",
+      "niet betaald",
+      "onbetaald",
+      "geen geld",
+      "gratis",
+      "geen salaris",
+      "zonder loon",
+      "zonder geld",
+      "niks voor krijgt",
+      "niets voor krijgt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vrijwilligerswerk en het huishouden",
+     "goed": [
+      "vrijwillig",
+      "huishoud",
+      "mantelzorg",
+      "oppassen",
+      "zorgen voor"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 7",
+     "H4 §1 opg. 8",
+     "H4 §1 opg. 9"
+    ]
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "zwart-werk",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Zwart werk",
+   "definitie": "Betaald werk waarover geen belasting wordt betaald.",
+   "weetje": "Zwart werk is verboden. Het telt niet mee in het nationaal inkomen.",
+   "elementen": [
+    {
+     "tekst": "Betaald werk",
+     "goed": [
+      "betaald",
+      "geld",
+      "loon",
+      "verdien",
+      "werk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "geen belasting",
+     "goed": [
+      "geen belasting",
+      "zonder belasting",
+      "belasting ontduik",
+      "niet aan de belasting",
+      "niet opgeven",
+      "niet opgegeven",
+      "niet gemeld",
+      "zwart"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 7",
+     "H4 §1 opg. 8",
+     "H4 §1 opg. 9"
+    ]
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "werk-in-de-informele-sector",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Werk in de informele sector",
+   "definitie": "Werk dat niet geregistreerd is.",
+   "weetje": "Bijvoorbeeld zwart werk en werken in het huishouden.",
+   "elementen": [
+    {
+     "tekst": "niet geregistreerd",
+     "goed": [
+      "niet geregistreerd",
+      "niet officieel",
+      "niet bekend",
+      "niet geteld",
+      "niet gemeld",
+      "niet ingeschreven",
+      "niet opgeschreven",
+      "niet in de cijfers",
+      "niet bijgehouden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 7",
+     "H4 §1 opg. 8",
+     "H4 §1 opg. 9"
+    ]
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "vaste-baan",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Vaste baan",
+   "definitie": "Een arbeidsovereenkomst voor onbepaalde tijd, dus zonder einddatum.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "onbepaalde tijd",
+     "goed": [
+      "onbepaalde",
+      "zonder einddatum",
+      "geen einddatum",
+      "geen eind",
+      "altijd",
+      "blijvend",
+      "voor altijd"
+     ],
+     "tegendeel": [
+      "bepaalde tijd",
+      "einddatum heeft",
+      "met einddatum"
+     ]
+    },
+    {
+     "tekst": "arbeidsovereenkomst",
+     "goed": [
+      "arbeidsovereenkomst",
+      "contract",
+      "baan",
+      "overeenkomst"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 10"
+    ]
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "flexibele-baan",
+   "hoofdstuk": 4,
+   "paragraaf": "4.1",
+   "begrip": "Flexibele baan",
+   "definitie": "Je werkt alleen wanneer de werkgever je nodig heeft.",
+   "weetje": "Bijvoorbeeld een tijdelijke baan, een baan als uitzendkracht of een baan op oproepbasis.",
+   "elementen": [
+    {
+     "tekst": "alleen wanneer de werkgever je nodig heeft",
+     "goed": [
+      "nodig heeft",
+      "nodig is",
+      "wanneer het moet",
+      "als het druk is",
+      "oproep",
+      "opgeroepen",
+      "als ze je nodig",
+      "als er werk is",
+      "soms"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §1 opg. 10"
+    ]
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "arbeidsverdeling",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Arbeidsverdeling",
+   "definitie": "Personen of bedrijven doen het werk waarin zij gespecialiseerd zijn.",
+   "weetje": "Doordat iedereen zich specialiseert, wordt er meer en beter geproduceerd.",
+   "elementen": [
+    {
+     "tekst": "Personen of bedrijven",
+     "goed": [
+      "personen",
+      "persoon",
+      "bedrijv",
+      "mensen",
+      "iedereen",
+      "werknemers"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "gespecialiseerd",
+     "goed": [
+      "specialis",
+      "goed in",
+      "eigen taak",
+      "taken verdel",
+      "verdeeld",
+      "verdelen",
+      "eigen vak",
+      "een deel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 1",
+     "H4 §2 opg. 2",
+     "H4 §2 opg. 3",
+     "H4 §2 opg. 4"
+    ]
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "primaire-sector",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Primaire sector",
+   "definitie": "Het deel van de economie dat voor grondstoffen en voedsel zorgt.",
+   "weetje": "Bijvoorbeeld landbouw, visserij en mijnbouw.",
+   "elementen": [
+    {
+     "tekst": "grondstoffen",
+     "goed": [
+      "grondstof",
+      "natuur",
+      "delfstof"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "voedsel",
+     "goed": [
+      "voedsel",
+      "eten",
+      "landbouw",
+      "visserij",
+      "boer"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 1",
+     "H4 §2 opg. 2",
+     "H4 §2 opg. 3",
+     "H4 §2 opg. 4"
+    ]
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "secundaire-sector",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Secundaire sector",
+   "definitie": "Bedrijven die grondstoffen uit de primaire sector verwerken tot producten.",
+   "weetje": "Bijvoorbeeld de auto-industrie en de bouw.",
+   "elementen": [
+    {
+     "tekst": "grondstoffen",
+     "goed": [
+      "grondstof",
+      "primaire"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verwerken",
+     "goed": [
+      "verwerk",
+      "maken",
+      "industrie",
+      "fabriek",
+      "bewerk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 1",
+     "H4 §2 opg. 2",
+     "H4 §2 opg. 3",
+     "H4 §2 opg. 4"
+    ]
+   },
+   "volgorde": 13
+  },
+  {
+   "id": "tertiaire-sector",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Tertiaire sector",
+   "definitie": "Commerciële dienstverlening.",
+   "weetje": "Bijvoorbeeld de horeca, winkels en ICT-bedrijven.",
+   "elementen": [
+    {
+     "tekst": "Commerciële",
+     "goed": [
+      "commerci",
+      "winst",
+      "verdienen",
+      "betaal"
+     ],
+     "tegendeel": [
+      "niet commerci",
+      "niet-commerci",
+      "geen winst"
+     ]
+    },
+    {
+     "tekst": "dienstverlening",
+     "goed": [
+      "dienst"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 1",
+     "H4 §2 opg. 2",
+     "H4 §2 opg. 3",
+     "H4 §2 opg. 4"
+    ]
+   },
+   "volgorde": 14
+  },
+  {
+   "id": "quartaire-sector",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Quartaire sector",
+   "definitie": "Niet-commerciële dienstverlening.",
+   "weetje": "Bijvoorbeeld onderwijs, defensie en de politie.",
+   "elementen": [
+    {
+     "tekst": "Niet-commerciële",
+     "goed": [
+      "niet commerci",
+      "niet-commerci",
+      "geen winst",
+      "overheid",
+      "gratis",
+      "zonder winst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "dienstverlening",
+     "goed": [
+      "dienst"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 1",
+     "H4 §2 opg. 2",
+     "H4 §2 opg. 3",
+     "H4 §2 opg. 4"
+    ]
+   },
+   "volgorde": 15
+  },
+  {
+   "id": "zelfstandige",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Zelfstandige",
+   "definitie": "Iemand die met een eigen bedrijf een inkomen verdient.",
+   "weetje": "Een zelfstandige is niet in loondienst. Hij is zelf verantwoordelijk voor zijn inkomen.",
+   "elementen": [
+    {
+     "tekst": "eigen bedrijf",
+     "goed": [
+      "eigen bedrijf",
+      "eigen zaak",
+      "voor zichzelf",
+      "eigen baas",
+      "ondernemer",
+      "eigen onderneming"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomen verdient",
+     "goed": [
+      "inkomen",
+      "verdien",
+      "geld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 5",
+     "H4 §2 opg. 6",
+     "H4 §2 opg. 7"
+    ]
+   },
+   "volgorde": 16
+  },
+  {
+   "id": "zzper",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Zzp'er",
+   "definitie": "Een zelfstandige zonder personeel.",
+   "weetje": "Een zzp'er heeft meestal een eenmanszaak.",
+   "elementen": [
+    {
+     "tekst": "zelfstandige",
+     "goed": [
+      "zelfstandig",
+      "eigen bedrijf",
+      "voor zichzelf",
+      "eigen baas",
+      "ondernemer"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zonder personeel",
+     "goed": [
+      "zonder personeel",
+      "geen personeel",
+      "niemand in dienst",
+      "geen werknemers",
+      "alleen",
+      "in je eentje"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 5",
+     "H4 §2 opg. 6",
+     "H4 §2 opg. 7"
+    ]
+   },
+   "volgorde": 17
+  },
+  {
+   "id": "werknemersverzekeringen",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Werknemersverzekeringen",
+   "definitie": "Verzekeringen voor werknemers tegen inkomensverlies als ze werkloos, ziek of arbeidsongeschikt worden.",
+   "weetje": "Bijvoorbeeld de WW en de WIA. Een zelfstandige heeft deze verzekeringen niet.",
+   "elementen": [
+    {
+     "tekst": "werknemers",
+     "goed": [
+      "werknemer",
+      "loondienst",
+      "werkenden",
+      "werken"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomensverlies",
+     "goed": [
+      "inkomen",
+      "geld",
+      "uitkering",
+      "loon",
+      "geen inkomen",
+      "zonder inkomen",
+      "geen loon",
+      "geen geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werkloos, ziek of arbeidsongeschikt",
+     "goed": [
+      "werkloos",
+      "ziek",
+      "arbeidsongeschikt",
+      "ontslagen",
+      "geen werk",
+      "niet kan werken"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 5",
+     "H4 §2 opg. 6",
+     "H4 §2 opg. 7"
+    ]
+   },
+   "volgorde": 18
+  },
+  {
+   "id": "eenmanszaak",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Eenmanszaak",
+   "definitie": "Onderneming met één eigenaar, die zelf de leiding heeft.",
+   "weetje": "De eigenaar betaalt inkomstenbelasting over de winst en is ook met zijn privévermogen aansprakelijk.",
+   "elementen": [
+    {
+     "tekst": "één eigenaar",
+     "goed": [
+      "een eigenaar",
+      "1 eigenaar",
+      "een persoon",
+      "een ondernemer",
+      "alleen",
+      "één eigenaar",
+      "één persoon"
+     ],
+     "tegendeel": [
+      "meer eigenaren",
+      "meerdere eigenaren",
+      "twee of meer"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 8"
+    ]
+   },
+   "volgorde": 19
+  },
+  {
+   "id": "vennootschap-onder-firma",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Vennootschap onder firma (vof)",
+   "definitie": "Onderneming met twee of meer eigenaren die samen de leiding hebben.",
+   "weetje": "De eigenaren heten vennoten. Ze betalen inkomstenbelasting en zijn met hun privévermogen aansprakelijk.",
+   "elementen": [
+    {
+     "tekst": "twee of meer eigenaren",
+     "goed": [
+      "twee of meer",
+      "meer eigenaren",
+      "meerdere eigenaren",
+      "meer dan een",
+      "vennoten",
+      "meerdere personen",
+      "samen eigenaar"
+     ],
+     "tegendeel": [
+      "een eigenaar",
+      "1 eigenaar"
+     ]
+    },
+    {
+     "tekst": "samen de leiding",
+     "goed": [
+      "samen",
+      "leiding",
+      "vennoten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 8"
+    ]
+   },
+   "volgorde": 20
+  },
+  {
+   "id": "besloten-vennootschap",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Besloten vennootschap (bv)",
+   "definitie": "Onderneming met één of meer eigenaren die aandeelhouder zijn. De aandelen worden niet vrij verhandeld.",
+   "weetje": "Een bv betaalt vennootschapsbelasting. De aandeelhouder verliest hoogstens zijn aandeel.",
+   "elementen": [
+    {
+     "tekst": "aandeelhouder",
+     "goed": [
+      "aandeel",
+      "aandelen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet vrij verhandeld",
+     "goed": [
+      "niet vrij",
+      "niet voor iedereen",
+      "niet iedereen",
+      "niet te koop",
+      "niet op de beurs",
+      "besloten",
+      "niet verhandeld"
+     ],
+     "tegendeel": [
+      "vrij verhandel",
+      "op de beurs",
+      "iedereen kan"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 9",
+     "H4 §2 opg. 10"
+    ]
+   },
+   "volgorde": 21
+  },
+  {
+   "id": "naamloze-vennootschap",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Naamloze vennootschap (nv)",
+   "definitie": "Onderneming met meerdere eigenaren die aandeelhouder zijn. De aandelen worden verhandeld op de effectenbeurs.",
+   "weetje": "Grote ondernemingen zijn vaak een nv. Een nv betaalt vennootschapsbelasting.",
+   "elementen": [
+    {
+     "tekst": "aandeelhouder",
+     "goed": [
+      "aandeel",
+      "aandelen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verhandeld op de effectenbeurs",
+     "goed": [
+      "beurs",
+      "iedereen kan",
+      "vrij verhandel",
+      "vrij te koop",
+      "voor iedereen"
+     ],
+     "tegendeel": [
+      "niet op de beurs",
+      "niet vrij",
+      "niet voor iedereen"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 9",
+     "H4 §2 opg. 10"
+    ]
+   },
+   "volgorde": 22
+  },
+  {
+   "id": "dividend",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Dividend",
+   "definitie": "Het deel van de winst dat een bv of nv uitkeert aan de aandeelhouders.",
+   "weetje": "Niet alle winst wordt uitgekeerd: een deel kan het bedrijf investeren of gebruiken om schulden af te lossen.",
+   "elementen": [
+    {
+     "tekst": "deel van de winst",
+     "goed": [
+      "winst"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "aandeelhouders",
+     "goed": [
+      "aandeel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 9",
+     "H4 §2 opg. 10"
+    ]
+   },
+   "volgorde": 23
+  },
+  {
+   "id": "stichting",
+   "hoofdstuk": 4,
+   "paragraaf": "4.2",
+   "begrip": "Stichting",
+   "definitie": "Instelling die opgericht is om een maatschappelijk of ideëel doel te realiseren en die niet op winst gericht is.",
+   "weetje": "Een stichting heeft een bestuur en kan donaties of subsidie krijgen. Winst mag alleen gebruikt worden voor het doel.",
+   "elementen": [
+    {
+     "tekst": "maatschappelijk of ideëel doel",
+     "goed": [
+      "doel",
+      "goede doel",
+      "maatschappelijk",
+      "ideeel",
+      "helpen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet op winst gericht",
+     "goed": [
+      "niet op winst",
+      "geen winst",
+      "niet voor de winst",
+      "zonder winst",
+      "winst is geen doel",
+      "winst niet het doel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §2 opg. 11"
+    ]
+   },
+   "volgorde": 24
+  },
+  {
+   "id": "loon",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Loon",
+   "definitie": "De prijs van arbeid: de beloning voor het werk dat je doet.",
+   "weetje": "Op een krappe arbeidsmarkt stijgen de lonen.",
+   "elementen": [
+    {
+     "tekst": "prijs van arbeid",
+     "goed": [
+      "prijs",
+      "beloning",
+      "betaling",
+      "geld",
+      "vergoeding"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "arbeid",
+     "goed": [
+      "arbeid",
+      "werk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 25
+  },
+  {
+   "id": "arbeidsmarkt",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Arbeidsmarkt",
+   "definitie": "Het geheel van vraag naar arbeid en aanbod van arbeid.",
+   "weetje": "De vraag komt van werkgevers, het aanbod komt van werkenden en werkzoekenden.",
+   "elementen": [
+    {
+     "tekst": "vraag naar arbeid",
+     "goed": [
+      "vraag"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "aanbod van arbeid",
+     "goed": [
+      "aanbod"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 26
+  },
+  {
+   "id": "aanbod-van-arbeid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Aanbod van arbeid",
+   "definitie": "Alle mensen die een baan hebben of een baan zoeken.",
+   "weetje": "Het aanbod van arbeid is de beroepsbevolking. Het komt van werkenden en werkzoekenden.",
+   "elementen": [
+    {
+     "tekst": "een baan hebben",
+     "goed": [
+      "baan hebben",
+      "werken",
+      "werkenden",
+      "baan heeft",
+      "beroepsbevolking"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "een baan zoeken",
+     "goed": [
+      "zoek",
+      "werkloos",
+      "werkzoekend",
+      "beroepsbevolking"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 27
+  },
+  {
+   "id": "vraag-naar-arbeid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Vraag naar arbeid",
+   "definitie": "Alle vervulde en onvervulde banen in een land.",
+   "weetje": "De vraag naar arbeid komt van werkgevers. Een ander woord is werkgelegenheid.",
+   "elementen": [
+    {
+     "tekst": "vervulde",
+     "goed": [
+      "vervuld",
+      "bezet",
+      "banen",
+      "arbeidsplaats",
+      "werkgevers"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "onvervulde",
+     "goed": [
+      "onvervuld",
+      "vacature",
+      "open",
+      "niet vervuld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 28
+  },
+  {
+   "id": "werkgelegenheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Werkgelegenheid",
+   "definitie": "Alle arbeidsplaatsen bij bedrijven en de overheid, bezet of niet bezet.",
+   "weetje": "Werkgelegenheid is hetzelfde als de vraag naar arbeid. Je kunt het meten in personen of in arbeidsjaren.",
+   "elementen": [
+    {
+     "tekst": "arbeidsplaatsen",
+     "goed": [
+      "arbeidsplaats",
+      "banen",
+      "plekken",
+      "vacature",
+      "werkplek"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bedrijven en de overheid",
+     "goed": [
+      "bedrijv",
+      "overheid",
+      "werkgever",
+      "land"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 29
+  },
+  {
+   "id": "arbeidsjaar",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Arbeidsjaar",
+   "definitie": "Eén volledige baan van één werknemer gedurende een jaar.",
+   "weetje": "Wordt ook fte genoemd. Twee mensen die elk halve dagen werken, samen een jaar lang, zijn samen één arbeidsjaar.",
+   "elementen": [
+    {
+     "tekst": "volledige baan",
+     "goed": [
+      "volledige",
+      "voltijd",
+      "fulltime",
+      "hele baan",
+      "1 fte",
+      "een fte"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "een jaar",
+     "goed": [
+      "jaar"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 30
+  },
+  {
+   "id": "werkzoekenden",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Werkzoekenden",
+   "definitie": "Mensen die op zoek zijn naar een baan.",
+   "weetje": "Werklozen horen bij de werkzoekenden. Ze horen bij het aanbod van arbeid.",
+   "elementen": [
+    {
+     "tekst": "op zoek zijn naar een baan",
+     "goed": [
+      "zoek",
+      "willen werken",
+      "baan willen",
+      "solliciteren"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 1",
+     "H4 §3 opg. 2"
+    ]
+   },
+   "volgorde": 31
+  },
+  {
+   "id": "krappe-arbeidsmarkt",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Krappe arbeidsmarkt",
+   "definitie": "De vraag naar arbeid is groter dan het aanbod van arbeid.",
+   "weetje": "Lonen stijgen, en werkgevers moeten soms mensen aannemen die minder geschikt zijn.",
+   "elementen": [
+    {
+     "tekst": "vraag naar arbeid is groter dan het aanbod",
+     "goed": [
+      "vraag groter",
+      "vraag naar arbeid groter",
+      "vraag is groter",
+      "meer vraag",
+      "aanbod kleiner",
+      "aanbod lager",
+      "minder aanbod",
+      "meer vacatures",
+      "meer banen dan",
+      "te weinig personeel",
+      "te weinig werknemers",
+      "weinig werklozen",
+      "tekort aan personeel",
+      "tekort aan werknemers"
+     ],
+     "tegendeel": [
+      "aanbod groter",
+      "aanbod is groter",
+      "vraag kleiner",
+      "meer aanbod",
+      "minder vraag",
+      "te weinig banen",
+      "te weinig werk",
+      "veel werklozen"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 3",
+     "H4 §3 opg. 4",
+     "H4 §3 opg. 5",
+     "H4 §3 opg. 6"
+    ]
+   },
+   "volgorde": 32
+  },
+  {
+   "id": "ruime-arbeidsmarkt",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Ruime arbeidsmarkt",
+   "definitie": "Het aanbod van arbeid is groter dan de vraag naar arbeid.",
+   "weetje": "Lonen dalen, en werkgevers kunnen kiezen uit veel goed geschikte mensen.",
+   "elementen": [
+    {
+     "tekst": "aanbod van arbeid is groter dan de vraag",
+     "goed": [
+      "aanbod groter",
+      "aanbod is groter",
+      "aanbod van arbeid groter",
+      "meer aanbod",
+      "vraag kleiner",
+      "vraag lager",
+      "minder vraag",
+      "te weinig banen",
+      "te weinig werk",
+      "meer mensen dan banen",
+      "veel werklozen",
+      "weinig vacatures"
+     ],
+     "tegendeel": [
+      "vraag groter",
+      "vraag is groter",
+      "meer vraag",
+      "aanbod kleiner",
+      "minder aanbod",
+      "te weinig personeel",
+      "veel vacatures",
+      "weinig werklozen"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 3",
+     "H4 §3 opg. 4",
+     "H4 §3 opg. 5",
+     "H4 §3 opg. 6"
+    ]
+   },
+   "volgorde": 33
+  },
+  {
+   "id": "werkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Werkloosheid",
+   "definitie": "Het aanbod van arbeid is groter dan de vraag: er zijn mensen die willen werken, maar geen baan hebben.",
+   "weetje": "Werkloos ben je als je geen betaald werk hebt, ernaar zoekt en direct kunt beginnen.",
+   "elementen": [
+    {
+     "tekst": "aanbod van arbeid is groter dan de vraag",
+     "goed": [
+      "aanbod groter",
+      "aanbod is groter",
+      "meer aanbod",
+      "vraag kleiner",
+      "minder vraag",
+      "te weinig banen",
+      "te weinig werk",
+      "willen werken",
+      "geen baan",
+      "geen werk",
+      "zonder werk",
+      "baan zoeken",
+      "zoeken werk",
+      "werk zoeken"
+     ],
+     "tegendeel": [
+      "vraag groter",
+      "meer vraag",
+      "te weinig personeel"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 7",
+     "H4 §3 opg. 8"
+    ]
+   },
+   "volgorde": 34
+  },
+  {
+   "id": "geregistreerd-werkloos",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Geregistreerd werkloos",
+   "definitie": "Je bent werkloos en ingeschreven bij het UWV.",
+   "weetje": "Alleen geregistreerde werklozen tellen mee in de werkloosheidscijfers van het UWV.",
+   "elementen": [
+    {
+     "tekst": "werkloos",
+     "goed": [
+      "werkloos",
+      "zonder werk",
+      "geen werk",
+      "geen baan",
+      "werkzoekend",
+      "zoekt werk",
+      "zoek werk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "ingeschreven bij het UWV",
+     "goed": [
+      "ingeschreven",
+      "inschrijven",
+      "geregistreerd",
+      "uwv",
+      "aangemeld",
+      "staat bij"
+     ],
+     "tegendeel": [
+      "niet ingeschreven",
+      "niet geregistreerd",
+      "niet bij het uwv",
+      "niet aangemeld"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 7",
+     "H4 §3 opg. 8"
+    ]
+   },
+   "volgorde": 35
+  },
+  {
+   "id": "verborgen-werkloos",
+   "hoofdstuk": 4,
+   "paragraaf": "4.3",
+   "begrip": "Verborgen werkloos",
+   "definitie": "Je bent werkloos maar niet ingeschreven bij het UWV.",
+   "weetje": "Verborgen werklozen tellen niet mee in de werkloosheidscijfers.",
+   "elementen": [
+    {
+     "tekst": "werkloos",
+     "goed": [
+      "werkloos",
+      "zonder werk",
+      "geen werk",
+      "geen baan",
+      "werkzoekend",
+      "geen werk voor"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet ingeschreven bij het UWV",
+     "goed": [
+      "niet ingeschreven",
+      "niet geregistreerd",
+      "niet bij het uwv",
+      "niet aangemeld",
+      "niet bekend",
+      "staat niet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §3 opg. 7",
+     "H4 §3 opg. 8"
+    ]
+   },
+   "volgorde": 36
+  },
+  {
+   "id": "conjuncturele-werkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Conjuncturele werkloosheid",
+   "definitie": "Werkloosheid door minder vraag naar goederen en diensten, omdat er minder wordt besteed.",
+   "weetje": "Oplossing: de bestedingen stimuleren, bijvoorbeeld door minder loonheffing.",
+   "elementen": [
+    {
+     "tekst": "minder vraag naar goederen en diensten",
+     "goed": [
+      "minder vraag",
+      "minder gekocht",
+      "minder kopen",
+      "minder consumptie",
+      "minder consumeren",
+      "minder geconsumeerd",
+      "minder verkoop",
+      "minder verkocht",
+      "minder produc",
+      "vraag daalt",
+      "vraag naar producten",
+      "slecht met de economie",
+      "laagconjunctuur",
+      "crisis",
+      "recessie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "minder wordt besteed",
+     "goed": [
+      "besteed",
+      "bested",
+      "uitgeven",
+      "uitgegeven",
+      "kopen",
+      "gekocht",
+      "consum",
+      "economie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 4",
+     "H4 §4 opg. 5"
+    ]
+   },
+   "volgorde": 37
+  },
+  {
+   "id": "structurele-werkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Structurele werkloosheid",
+   "definitie": "Werkloosheid doordat vraag naar en aanbod van arbeid niet op elkaar aansluiten.",
+   "weetje": "Bijvoorbeeld door robots of nieuwe technieken. Oplossing: scholing en omscholing.",
+   "elementen": [
+    {
+     "tekst": "niet op elkaar aansluiten",
+     "goed": [
+      "niet aansl",
+      "sluit niet",
+      "sluiten niet",
+      "past niet",
+      "passen niet",
+      "niet past",
+      "niet passen",
+      "verkeerde opleiding",
+      "andere opleiding",
+      "niet de goede",
+      "niet geschikt",
+      "mismatch",
+      "kennis",
+      "vaardigheden"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vraag naar en aanbod van arbeid",
+     "goed": [
+      "vraag",
+      "aanbod",
+      "banen",
+      "werklozen",
+      "werkgevers",
+      "werkzoekenden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 6",
+     "H4 §4 opg. 7",
+     "H4 §4 opg. 8",
+     "H4 §4 opg. 9",
+     "H4 §4 opg. 10"
+    ]
+   },
+   "volgorde": 38
+  },
+  {
+   "id": "frictiewerkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Frictiewerkloosheid",
+   "definitie": "Kortdurende werkloosheid doordat het tijd kost om een (nieuwe) baan te vinden.",
+   "weetje": "Bijvoorbeeld na je opleiding, of als je van baan wisselt.",
+   "elementen": [
+    {
+     "tekst": "Kortdurende",
+     "goed": [
+      "kort",
+      "even",
+      "tijdelijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "tijd kost om een (nieuwe) baan te vinden",
+     "goed": [
+      "tijd",
+      "tussen",
+      "nieuwe baan",
+      "zoeken",
+      "na je opleiding",
+      "na school",
+      "wisselen",
+      "andere baan"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 11",
+     "H4 §4 opg. 12",
+     "H4 §4 opg. 13"
+    ]
+   },
+   "volgorde": 39
+  },
+  {
+   "id": "seizoenwerkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Seizoenwerkloosheid",
+   "definitie": "Werkloosheid doordat sommig werk alleen in een bepaald seizoen gedaan kan worden.",
+   "weetje": "Bijvoorbeeld in de bouw, de landbouw of de toeristensector.",
+   "elementen": [
+    {
+     "tekst": "bepaald seizoen",
+     "goed": [
+      "seizoen",
+      "zomer",
+      "winter",
+      "deel van het jaar",
+      "periode",
+      "jaargetijde"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 11",
+     "H4 §4 opg. 12",
+     "H4 §4 opg. 13"
+    ]
+   },
+   "volgorde": 40
+  },
+  {
+   "id": "regionale-werkloosheid",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Regionale werkloosheid",
+   "definitie": "Werkloosheid die in een bepaald gebied hoger is dan gemiddeld in het land.",
+   "weetje": "",
+   "elementen": [
+    {
+     "tekst": "bepaald gebied",
+     "goed": [
+      "gebied",
+      "regio",
+      "streek",
+      "provincie",
+      "plaats",
+      "deel van het land",
+      "plek"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "hoger is dan gemiddeld",
+     "goed": [
+      "hoger",
+      "meer",
+      "groter",
+      "gemiddeld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 11",
+     "H4 §4 opg. 12",
+     "H4 §4 opg. 13"
+    ]
+   },
+   "volgorde": 41
+  },
+  {
+   "id": "loonkosten-per-eenheid-product",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Loonkosten per eenheid product",
+   "definitie": "De loonkosten die een bedrijf maakt om één product te maken.",
+   "weetje": "Loonkosten per eenheid product = totale loonkosten ÷ productie. Ze dalen als de arbeidsproductiviteit stijgt.",
+   "elementen": [
+    {
+     "tekst": "loonkosten",
+     "goed": [
+      "loonkosten",
+      "loon",
+      "kosten"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "één product",
+     "goed": [
+      "een product",
+      "1 product",
+      "per product",
+      "elk product",
+      "één product",
+      "eenheid"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 6",
+     "H4 §4 opg. 7",
+     "H4 §4 opg. 8",
+     "H4 §4 opg. 9",
+     "H4 §4 opg. 10"
+    ]
+   },
+   "volgorde": 42
+  },
+  {
+   "id": "loonmatiging",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Loonmatiging",
+   "definitie": "Afspraak om de lonen minder hard te laten stijgen dan zou kunnen.",
+   "weetje": "Voordeel: de loonkosten blijven laag, dat is goed voor de werkgelegenheid. Nadeel: de koopkracht blijft achter.",
+   "elementen": [
+    {
+     "tekst": "Afspraak",
+     "goed": [
+      "afspra",
+      "besluit",
+      "afgesproken",
+      "bewust",
+      "akkoord"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "lonen minder hard te laten stijgen",
+     "goed": [
+      "minder stijg",
+      "minder hard",
+      "minder snel",
+      "niet te veel stijg",
+      "niet te hard",
+      "lager houden",
+      "laag houden",
+      "minder omhoog",
+      "matig",
+      "beperkt stijg"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 4",
+     "H4 §4 opg. 5"
+    ]
+   },
+   "volgorde": 43
+  },
+  {
+   "id": "loonkostensubsidie",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Loonkostensubsidie",
+   "definitie": "Een bijdrage van de overheid aan de werkgever in de loonkosten van een werknemer.",
+   "weetje": "Zo krijgen mensen met weinig kans op werk makkelijker een baan.",
+   "elementen": [
+    {
+     "tekst": "bijdrage van de overheid",
+     "goed": [
+      "overheid",
+      "subsidie",
+      "staat",
+      "gemeente"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "aan de werkgever",
+     "goed": [
+      "werkgever",
+      "bedrijf"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "loonkosten",
+     "goed": [
+      "loon",
+      "salaris"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 6",
+     "H4 §4 opg. 7",
+     "H4 §4 opg. 8",
+     "H4 §4 opg. 9",
+     "H4 §4 opg. 10"
+    ]
+   },
+   "volgorde": 44
+  },
+  {
+   "id": "kapitaalintensief",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Kapitaalintensief",
+   "definitie": "Bij het produceren worden vooral veel kapitaalgoederen gebruikt, zoals machines.",
+   "weetje": "Het omgekeerde is arbeidsintensief.",
+   "elementen": [
+    {
+     "tekst": "kapitaalgoederen",
+     "goed": [
+      "kapitaalgoed",
+      "machine",
+      "robot",
+      "computer",
+      "apparat",
+      "kapitaal"
+     ],
+     "tegendeel": [
+      "veel arbeid",
+      "veel mensen",
+      "veel personeel"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 6",
+     "H4 §4 opg. 7",
+     "H4 §4 opg. 8",
+     "H4 §4 opg. 9",
+     "H4 §4 opg. 10"
+    ]
+   },
+   "volgorde": 45
+  },
+  {
+   "id": "arbeidsintensief",
+   "hoofdstuk": 4,
+   "paragraaf": "4.4",
+   "begrip": "Arbeidsintensief",
+   "definitie": "Bij het produceren wordt vooral veel arbeid ingezet.",
+   "weetje": "Het omgekeerde is kapitaalintensief.",
+   "elementen": [
+    {
+     "tekst": "arbeid ingezet",
+     "goed": [
+      "arbeid",
+      "mensen",
+      "personeel",
+      "werknemers",
+      "handwerk",
+      "met de hand"
+     ],
+     "tegendeel": [
+      "veel machines",
+      "veel kapitaal",
+      "robots"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": [
+     "H4 §4 opg. 6",
+     "H4 §4 opg. 7",
+     "H4 §4 opg. 8",
+     "H4 §4 opg. 9",
+     "H4 §4 opg. 10"
+    ]
+   },
+   "volgorde": 46
+  }
+ ],
+ "tabellen": [
+  {
+   "id": "ondernemingsvormen",
+   "na_hoofdstuk": 4,
+   "na_paragraaf": "4.2",
+   "titel": "Overzicht ondernemingsvormen",
+   "kort": "Sleep de kenmerken naar de juiste ondernemingsvorm.",
+   "rijkop": "Ondernemingsvorm",
+   "uitleg": "Sleep elk kenmerk naar de juiste ondernemingsvorm. Je kunt ook op een kenmerk klikken en daarna op een vakje.",
+   "kolommen": [
+    "Eigendom",
+    "Leiding",
+    "Privé aansprakelijk?",
+    "Winst",
+    "Belasting over de winst"
+   ],
+   "rijen": [
+    {
+     "kop": "Eenmanszaak",
+     "cellen": [
+      "Eén eigenaar",
+      "De eigenaar zelf",
+      "Ja, ook met privévermogen",
+      "Inkomen voor de eigenaar",
+      "Inkomstenbelasting"
+     ]
+    },
+    {
+     "kop": "Vof",
+     "cellen": [
+      "Twee of meer vennoten",
+      "De vennoten samen",
+      "Ja, ook met privévermogen",
+      "Verdeeld onder de vennoten",
+      "Inkomstenbelasting"
+     ]
+    },
+    {
+     "kop": "Bv",
+     "cellen": [
+      "Aandeelhouders, aandelen niet vrij te koop",
+      "Directie, vaak de eigenaar zelf",
+      "Nee, hoogstens je aandeel kwijt",
+      "Deels dividend voor de aandeelhouders",
+      "Vennootschapsbelasting"
+     ]
+    },
+    {
+     "kop": "Nv",
+     "cellen": [
+      "Aandeelhouders, aandelen op de beurs",
+      "Gekozen directie",
+      "Nee, hoogstens je aandeel kwijt",
+      "Deels dividend voor de aandeelhouders",
+      "Vennootschapsbelasting"
+     ]
+    },
+    {
+     "kop": "Stichting",
+     "cellen": [
+      "Geen eigenaren",
+      "Bestuur",
+      "Nee, de stichting zelf",
+      "Alleen voor het doel van de stichting",
+      "Geen, tenzij de stichting een onderneming heeft"
+     ]
+    }
+   ]
+  }
+ ]
+}
