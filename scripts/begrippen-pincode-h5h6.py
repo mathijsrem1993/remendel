@@ -9,13 +9,14 @@ def E(tekst, goed, fout=None):
 
 def B(par, begrip, definitie, elementen, weetje="", opg=(), nietInBoek=False):
     h, p = par.split(".")
+    ref = ("H%s weet je het nog opg. %%s" % h) if p == "0" else ("H%s §%s opg. %%s" % (h, p))
     for e in elementen:
         assert e["tekst"] in definitie, (begrip, e["tekst"])
     return {
         "id": re.sub(r"[^a-z0-9]+", "-", begrip.lower().split(" (")[0]).strip("-"),
         "hoofdstuk": int(h), "paragraaf": par, "begrip": begrip, "definitie": definitie,
         "weetje": weetje, "elementen": elementen, "nietInBoek": nietInBoek,
-        "opgaven": {"oefenboekje": [], "boek": ["H%s §%s opg. %s" % (h, p, n) for n in opg]},
+        "opgaven": {"oefenboekje": [], "boek": [ref % n for n in opg]},
     }
 
 OVERHEID = ["overheid", "staat", "regering", "rijk$"]
@@ -107,8 +108,8 @@ begrippen = [
     [E("alle inwoners", ["iedereen", "alle inwoners", "alle mensen", "alle nederlanders", "inwoner", "hele volk", "heel nederland"]),
      E("premies van iedereen met een inkomen", ["premie"])],
     "De belangrijkste: AOW (ouderdom), Anw (nabestaanden) en Wlz (langdurige zorg).", (4, 5)),
-  B("5.3", "Werknemersverzekeringen", "Sociale verzekeringen voor mensen die in loondienst werken of gewerkt hebben, betaald met premies van werkgevers.",
-    [E("in loondienst", ["loondienst", "werknemer", "werken", "baan", "werk"]), E("premies van werkgevers", ["werkgever", "baas"])],
+  B("5.3", "Werknemersverzekeringen", "Sociale verzekeringen voor werknemers tegen inkomensverlies bij werkloosheid, ziekte of arbeidsongeschiktheid, betaald met premies van werkgevers.",
+    [E("werknemers", ["loondienst", "werknemer", "werken", "baan", "werk"]), E("premies van werkgevers", ["werkgever", "baas"])],
     "De belangrijkste: WW (werkloos) en WIA (ziek of arbeidsongeschikt).", (4, 5)),
   B("5.3", "Sociale voorzieningen", "Uitkeringen die de overheid betaalt met belastinggeld.",
     [E("Uitkeringen", ["uitkering", "toeslag", "steun"]), E("belastinggeld", ["belasting"], ["premie"])],
@@ -274,6 +275,40 @@ begrippen = [
     [E("Verhuizen naar een ander land", ["verhuiz", "ander land", "buitenland", "emigr", "vertrek"]), E("minder belasting", ["minder belasting", "lagere belasting", "belastingparadijs", "minder betalen"])],
     "Dit is legaal, anders dan belastingontduiking.", (9, 10), True),
 ]
+# Voorkennis (Weet je het nog?). Deze staan achteraan, zodat de volgorde van de andere begrippen gelijk blijft;
+# met vorigeCodeIds kan de trainer oude voortgangscodes (zonder voorkennis) nog lezen.
+voorkennis = [
+  B("5.0", "Overheid", "De rijksoverheid, de provincies en de gemeenten samen.",
+    [E("rijksoverheid", ["rijk", "regering", "den haag", "kabinet", "landelijk"]), E("provincies", ["provincie"]), E("gemeenten", ["gemeente"])],
+    "De overheid stelt regels vast, levert collectieve goederen en int belasting.", (1,)),
+  B("5.0", "Rijksoverheid", "De centrale overheid die vanuit Den Haag zaken regelt voor heel het land.",
+    [E("centrale overheid", ["centraal", "centrale", "rijk", "regering", "kabinet", "landelijk", "nationaal", "den haag"]),
+     E("heel het land", ["heel het land", "hele land", "nederland", "landelijk", "heel nederland", "nationaal"])],
+    "Wordt ook wel het Rijk genoemd.", (1,), True),
+  B("5.0", "Provincie", "Het bestuur van een deel van het land, tussen het Rijk en de gemeente in.",
+    [E("deel van het land", ["deel van het land", "regio", "gebied", "tussen", "stuk van het land"])], "Gaat onder andere over wegen en natuur.", (1,)),
+  B("5.0", "Gemeente", "De lokale overheid: de overheid in je woonplaats.",
+    [E("lokale overheid", ["lokaal", "lokale", "woonplaats", "stad", "dorp", "plaats", "waar je woont"])], "Heft eigen belastingen, zoals de ozb.", (1,)),
+  B("5.0", "Infrastructuur", "Alle voorzieningen die het vervoer van mensen, goederen en informatie mogelijk maken.",
+    [E("vervoer van mensen, goederen en informatie", ["vervoer", "wegen", "weg", "spoor", "transport", "verkeer", "informatie", "internet", "communicatie", "netwerk", "havens", "bruggen"])],
+    "Bijvoorbeeld wegen, spoor, havens en internet.", (2,)),
+  B("6.0", "Bruto inkomen", "Het inkomen voordat er belasting en premies zijn ingehouden.",
+    [E("voordat", ["voordat", "voor de", "zonder aftrek", "niets ingehouden", "niks ingehouden", "voor aftrek", "voor inhouding", "nog niets"], ["nadat", "na aftrek", "na inhouding", "na de"]),
+     E("belasting en premies", ["belasting", "premie", "loonheffing", "inhouding", "ingehouden"])],
+    "", (1,)),
+  B("6.0", "Netto inkomen", "Het inkomen dat overblijft nadat belasting en premies zijn ingehouden.",
+    [E("overblijft", ["overblijft", "over blijft", "ontvang", "krijg", "overhoud", "houdt over", "uitbetaald", "op je rekening"]),
+     E("nadat belasting en premies zijn ingehouden", ["nadat", "na aftrek", "ingehouden", "eraf", "belasting", "loonheffing", "premie"], ["voordat", "voor aftrek"])],
+    "", (1,)),
+  B("6.0", "Huurtoeslag", "Bijdrage van de overheid in je huur als die hoog is ten opzichte van je inkomen.",
+    [E("Bijdrage van de overheid", ["overheid", "bijdrage", "geld", "subsidie", "toeslag", "belastingdienst"]), E("huur", ["huur"])],
+    "Een inkomen uit overdrachten.", (6,)),
+  B("6.0", "Zorgtoeslag", "Bijdrage van de overheid in de premie van je zorgverzekering.",
+    [E("Bijdrage van de overheid", ["overheid", "bijdrage", "geld", "subsidie", "toeslag", "belastingdienst"]), E("zorgverzekering", ["zorg", "verzekering", "premie"])],
+    "Ook een inkomen uit overdrachten.", (6,)),
+]
+vorigeCodeIds = [b["id"] for b in begrippen]
+begrippen = begrippen + voorkennis
 for i, b in enumerate(begrippen):
     b["volgorde"] = i + 1
 ids = [b["id"] for b in begrippen]
@@ -337,14 +372,15 @@ data = {
   "typfouten": "ruim",
   "hoofdstukken": [
     {"nr": 5, "titel": "Hoe werkt de overheid?", "paragrafen": [
-      {"nr": "5.1", "titel": "Overheid, burgers en bedrijven"}, {"nr": "5.2", "titel": "De overheid en de economie"},
+      {"nr": "5.0", "titel": "Weet je het nog?", "voorkennis": True}, {"nr": "5.1", "titel": "Overheid, burgers en bedrijven"}, {"nr": "5.2", "titel": "De overheid en de economie"},
       {"nr": "5.3", "titel": "Zijn wij sociaal?"}, {"nr": "5.4", "titel": "Geld genoeg?"}]},
     {"nr": 6, "titel": "Iedereen betaalt belasting", "paragrafen": [
-      {"nr": "6.1", "titel": "Je inkomen wordt belast"}, {"nr": "6.2", "titel": "Hoeveel belasting betaal je?"},
+      {"nr": "6.0", "titel": "Weet je het nog?", "voorkennis": True}, {"nr": "6.1", "titel": "Je inkomen wordt belast"}, {"nr": "6.2", "titel": "Hoeveel belasting betaal je?"},
       {"nr": "6.3", "titel": "Eerlijk zullen we alles delen?"}, {"nr": "6.4", "titel": "Iedereen betaalt mee"}]}
   ],
   "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
   "begrippen": begrippen,
+  "vorigeCodeIds": vorigeCodeIds,
   "schemas": schemas,
 }
 out = sys.argv[1] if len(sys.argv) > 1 else "begrippen-PIN-H5-H6.json"

@@ -66,6 +66,15 @@
   "motorrijtuigenbelasting": {"begrip": "Motorrijtuigenbelasting", "vast": false, "opgaven": [{"ref": "Boek H6 §4 opg. 6a", "blz": 194, "wat": "Bepalen of het profijtbeginsel sterker werkt bij motorrijtuigenbelasting of rekeningrijden, met uitleg"}, {"ref": "Boek H6 §4 opg. 8a", "blz": 194, "wat": "Rekenen: totaal betaald aan motorrijtuigenbelasting en brandstof berekenen"}, {"ref": "Boek H6 herhalingsopdrachten opg. 18b", "blz": 199, "wat": "Factoren aankruisen die de hoogte van de motorrijtuigenbelasting bepalen"}]},
   "belastingontduiking": {"begrip": "Belastingontduiking", "vast": false, "opgaven": [{"ref": "Boek H6 plusopdrachten opg. 15", "blz": 201, "wat": "Verklaring geven voor het effect van belastingontduiking op de motivatie van anderen"}, {"ref": "Boek H6 §4 opg. 9b", "blz": 195, "wat": "Ander woord voor belastingontduiking noemen"}, {"ref": "Boek H6 herhalingsopdrachten opg. 19", "blz": 199, "wat": "Juist of onjuist bepalen bij vier uitspraken over belastingontduiking en -fraude"}]},
   "belastingontwijking": {"begrip": "Belastingontwijking", "vast": false, "opgaven": []},
-  "belastingvlucht": {"begrip": "Belastingvlucht", "vast": false, "opgaven": []}
+  "belastingvlucht": {"begrip": "Belastingvlucht", "vast": false, "opgaven": []},
+  "overheid": {"begrip": "Overheid", "vast": true, "opgaven": [{"ref": "Boek H5 Weet je het nog? opg. 1", "blz": 145, "wat": "Bij welke overheid besluiten horen aankruisen"}]},
+  "rijksoverheid": {"begrip": "Rijksoverheid", "vast": true, "opgaven": [{"ref": "Boek H5 Weet je het nog? opg. 1", "blz": 145, "wat": "Bij welke overheid besluiten horen aankruisen"}]},
+  "provincie": {"begrip": "Provincie", "vast": true, "opgaven": [{"ref": "Boek H5 Weet je het nog? opg. 1", "blz": 145, "wat": "Bij welke overheid besluiten horen aankruisen"}]},
+  "gemeente": {"begrip": "Gemeente", "vast": true, "opgaven": [{"ref": "Boek H5 Weet je het nog? opg. 1", "blz": 145, "wat": "Bij welke overheid besluiten horen aankruisen"}]},
+  "infrastructuur": {"begrip": "Infrastructuur", "vast": true, "opgaven": [{"ref": "Boek H5 Weet je het nog? opg. 2", "blz": 145, "wat": "Drie voorbeelden van infrastructuur noemen"}]},
+  "bruto-inkomen": {"begrip": "Bruto inkomen", "vast": true, "opgaven": [{"ref": "Boek H6 Weet je het nog? opg. 1", "blz": 179, "wat": "Rekenen: nettoloon berekenen"}]},
+  "netto-inkomen": {"begrip": "Netto inkomen", "vast": true, "opgaven": [{"ref": "Boek H6 Weet je het nog? opg. 1", "blz": 179, "wat": "Rekenen: nettoloon berekenen"}]},
+  "huurtoeslag": {"begrip": "Huurtoeslag", "vast": true, "opgaven": [{"ref": "Boek H6 Weet je het nog? opg. 6", "blz": 179, "wat": "Twee sociale voorzieningen noemen"}]},
+  "zorgtoeslag": {"begrip": "Zorgtoeslag", "vast": true, "opgaven": [{"ref": "Boek H6 Weet je het nog? opg. 6", "blz": 179, "wat": "Twee sociale voorzieningen noemen"}]}
  }
 }
