@@ -761,7 +761,7 @@
    "hoofdstuk": 4,
    "paragraaf": "4.2",
    "begrip": "Werknemersverzekeringen",
-   "definitie": "Verzekeringen voor werknemers tegen inkomensverlies als ze werkloos, ziek of arbeidsongeschikt worden.",
+   "definitie": "Sociale verzekeringen voor werknemers tegen inkomensverlies bij werkloosheid, ziekte of arbeidsongeschiktheid, betaald met premies van werkgevers.",
    "weetje": "Bijvoorbeeld de WW en de WIA. Een zelfstandige heeft deze verzekeringen niet.",
    "elementen": [
     {
@@ -789,7 +789,7 @@
      "tegendeel": []
     },
     {
-     "tekst": "werkloos, ziek of arbeidsongeschikt",
+     "tekst": "werkloosheid, ziekte of arbeidsongeschiktheid",
      "goed": [
       "werkloos",
       "ziek",
