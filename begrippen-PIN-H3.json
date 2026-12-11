@@ -2198,16 +2198,18 @@
    "voorbeelden": [
     {
      "titel": "Voorbeeld 1: een fietsenwinkel",
-     "uitleg": "De winkel verkoopt dit jaar 120 fietsen voor € 500 per stuk (zonder btw). De inkoopprijs is € 300 per fiets. De bedrijfskosten zijn € 15.000.",
+     "uitleg": "De omzet is dit jaar € 60.000. De inkoopwaarde is € 36.000 en de bedrijfskosten zijn € 15.000.",
      "regels": [
       {
        "label": "Omzet",
-       "bedrag": "60.000"
+       "bedrag": "60.000",
+       "gegeven": true
       },
       {
        "label": "Inkoopwaarde",
        "bedrag": "36.000",
-       "teken": "−"
+       "teken": "−",
+       "gegeven": true
       },
       {
        "label": "Brutowinst",
@@ -2281,16 +2283,6 @@
     "r4": {
      "goed": [
       "Nettoresultaat"
-     ]
-    },
-    "v0-0": {
-     "goed": [
-      "60.000"
-     ]
-    },
-    "v0-1": {
-     "goed": [
-      "36.000"
      ]
     },
     "v0-2": {
