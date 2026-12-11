@@ -259,7 +259,7 @@
       (nogNiets ? "" : '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>')) :
       '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>';
     doos.innerHTML =
-      '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
+      '<p class="bt-zacht bt-stap1">De definities kennen is stap één. Op de toets moet je ze in een nieuwe situatie toepassen. Maak daarom veel opdrachten.</p>' +
       (nogNiets ? '<p class="bt-zacht bt-intro">Je ziet een begrip, zegt de definitie en kijkt of je hem goed had. Een begrip is geleerd als je het op twee dagen goed hebt.</p>' : "") +
       (balk ? '<div class="bt-ophaal"><label for="btNrIn">Al eerder geoefend? Vul je nummer in.</label>' +
         '<input class="bt-invoer bt-codeveld" id="btNrIn" placeholder="12345" inputmode="numeric" autocomplete="off" maxlength="5">' +
