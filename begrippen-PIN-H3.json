@@ -2019,8 +2019,9 @@
    "id": "schema-3-1",
    "paragraaf": "3.1",
    "type": "berekening",
-   "titel": "Van inkoopprijs naar consumentenprijs",
+   "titel": "Opbouw consumentenprijs",
    "opdracht": "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit.",
+   "kort": "Zet de berekening in de goede volgorde en reken twee voorbeelden uit.",
    "regels": [
     {
      "tekst": "Inkoopprijs"
@@ -2172,8 +2173,9 @@
    "id": "schema-3-2",
    "paragraaf": "3.2",
    "type": "berekening",
-   "titel": "Van omzet naar nettoresultaat",
+   "titel": "Opbouw nettoresultaat",
    "opdracht": "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit.",
+   "kort": "Zet de berekening in de goede volgorde en reken twee voorbeelden uit.",
    "regels": [
     {
      "tekst": "Omzet"

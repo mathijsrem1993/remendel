@@ -617,6 +617,7 @@ def berekening(id, par, titel, regels, voorbeelden, opdracht):
             if not r.get("gegeven"):
                 vakken["v%d-%d" % (vi, ri)] = {"goed": [r["bedrag"]]}
     return {"id": id, "paragraaf": par, "type": "berekening", "titel": titel, "opdracht": opdracht,
+            "kort": "Zet de berekening in de goede volgorde en reken twee voorbeelden uit.",
             "regels": regels, "voorbeelden": voorbeelden, "vakken": vakken}
 
 def check(v, stappen):
@@ -627,10 +628,11 @@ def check(v, stappen):
         assert abs(verwacht - bedragen[i]) < 0.005, (v["titel"], i, verwacht, bedragen[i])
 
 SCHEMAS = {
-  2: [{"id": "schema-2-4", "paragraaf": "2.4", "type": "keten", "titel": "Wat gebeurt er als de rente daalt?",
-       "opdracht": "Kies in elk vak het goede woord.", "vakken": keten()}],
+  2: [{"id": "schema-2-4", "paragraaf": "2.4", "type": "keten", "titel": "Rentebeleid ECB",
+       "kort": "Wat gebeurt er als de rente daalt? Kies in elk vak het goede woord.",
+       "opdracht": "Wat gebeurt er als de ECB de rente verlaagt? Kies in elk vak het goede woord.", "vakken": keten()}],
   3: [
-    berekening("schema-3-1", "3.1", "Van inkoopprijs naar consumentenprijs",
+    berekening("schema-3-1", "3.1", "Opbouw consumentenprijs",
       [{"tekst": "Inkoopprijs"}, {"tekst": "Brutowinstopslag", "teken": "+"}, {"tekst": "Verkoopprijs"}, {"tekst": "Btw", "teken": "+"}, {"tekst": "Consumentenprijs"}],
       [{"titel": "Voorbeeld 1: een winkel verkoopt koptelefoons", "uitleg": "De inkoopprijs is € 200. De brutowinstopslag is 50% van de inkoopprijs. Het btw-tarief is 21%.",
         "regels": [{"label": "Inkoopprijs", "bedrag": "200", "gegeven": True}, {"label": "Brutowinstopslag (50%)", "bedrag": "100", "teken": "+"},
@@ -639,7 +641,7 @@ SCHEMAS = {
         "regels": [{"label": "Inkoopprijs", "bedrag": "1.250"}, {"label": "Brutowinstopslag (60%)", "bedrag": "750", "teken": "+"},
                    {"label": "Verkoopprijs", "bedrag": "2.000"}, {"label": "Btw (9%)", "bedrag": "180", "teken": "+"}, {"label": "Consumentenprijs", "bedrag": "2.180", "gegeven": True}]}],
       "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit."),
-    berekening("schema-3-2", "3.2", "Van omzet naar nettoresultaat",
+    berekening("schema-3-2", "3.2", "Opbouw nettoresultaat",
       [{"tekst": "Omzet"}, {"tekst": "Inkoopwaarde", "teken": "−"}, {"tekst": "Brutowinst"}, {"tekst": "Bedrijfskosten", "teken": "−"}, {"tekst": "Nettoresultaat"}],
       [{"titel": "Voorbeeld 1: een fietsenwinkel", "uitleg": "De winkel verkoopt dit jaar 120 fietsen voor € 500 per stuk (zonder btw). De inkoopprijs is € 300 per fiets. De bedrijfskosten zijn € 15.000.",
         "regels": [{"label": "Omzet", "bedrag": "60.000"}, {"label": "Inkoopwaarde", "bedrag": "36.000", "teken": "−"},
