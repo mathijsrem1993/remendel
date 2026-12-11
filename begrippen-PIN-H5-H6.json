@@ -3326,6 +3326,7 @@
  "schemas": [
   {
    "id": "schema-5-1",
+   "kort": "Vul de begrippen in het schema van de twee sectoren in.",
    "hoofdstuk": 5,
    "paragraaf": "5.1",
    "type": "sectoren",
@@ -3381,6 +3382,7 @@
   },
   {
    "id": "schema-5-3",
+   "kort": "Vul het schema van de sociale zekerheid in.",
    "hoofdstuk": 5,
    "paragraaf": "5.3",
    "type": "boom-sociale-zekerheid",
@@ -3457,6 +3459,7 @@
   },
   {
    "id": "schema-6-2",
+   "kort": "Koppel elke grafiek aan het juiste belastingstelsel.",
    "hoofdstuk": 6,
    "paragraaf": "6.2",
    "type": "drie-tarieven",

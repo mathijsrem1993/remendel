@@ -238,14 +238,12 @@
       if (!lijst.length) return "";
       var p = lijst.filter(function (b) { return bs(b.id).s >= 2; }).length;
       var half = lijst.filter(function (b) { return bs(b.id).s === 1; }).length;
-      var sch = schemaVan(e), schKlaar = sch && st.schema && st.schema[sch.id];
-      var schBezig = sch && st.schemaStand && st.schemaStand[sch.id];
       var knop = '<button class="rm-cta" data-h="' + e + '">Oefenen <span class="rm-arrow" aria-hidden="true">→</span></button>';
       return '<div class="bt-hfst"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + naam + ' <span>' + esc(titel) + '</span></div>' +
         '<div class="bt-balk dun"><b style="width:' + (p / lijst.length * 100) + '%"></b><i style="width:' + (half / lijst.length * 100) + '%"></i></div>' +
         '<div class="bt-zacht klein">' + p + " van " + lijst.length + ' <button class="bt-woord" data-uitleg="geleerd">geleerd</button>' +
         (half ? " · " + half + ' <button class="bt-woord" data-uitleg="bijna">bijna</button>' : "") +
-        (sch ? ' · <button class="bt-link klein" data-schema="' + e + '">' + (function (w) { return schBezig ? w + ": ga verder" : w + (schKlaar ? " ✓" : ""); })(sch && sch.type === "berekening" ? "Berekening" : "Schema") + "</button>" : "") + "</div></div>" + knop + "</div>";
+"</div></div>" + knop + "</div>";
     }
     // Sleeptabellen (bijv. overzicht marktvormen) staan direct na hun hoofdstuk
     function tabellenNa(nr) { return (DATA.tabellen || []).filter(function (t) { return t.na_hoofdstuk === nr && !(perPar() && t.na_paragraaf); }).map(tabelRij).join(""); }
@@ -253,7 +251,7 @@
     var rijen = hfsten().map(function (h) {
       if (!perPar()) return rij(h.nr, "Hoofdstuk " + h.nr, h.titel) + tabellenNa(h.nr);
       return '<div class="bt-hkop">Hoofdstuk ' + h.nr + " <span>" + esc(h.titel) + "</span></div>" +
-        (h.paragrafen || []).map(function (p) { return rij(p.nr, p.voorkennis ? "Voorkennis" : "§" + p.nr, p.titel) + tabellenNaPar(p.nr); }).join("") + tabellenNa(h.nr);
+        (h.paragrafen || []).map(function (p) { return rij(p.nr, p.voorkennis ? "Voorkennis" : "§" + p.nr, p.titel) + schemaRij(schemaVan(p.nr)) + tabellenNaPar(p.nr); }).join("") + tabellenNa(h.nr);
     }).join("");
     var nogNiets = !DATA.begrippen.some(function (b) { return bs(b.id).dag; });
     var balk = online() && !st.nummer;
@@ -319,6 +317,18 @@
     return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(t.titel) + "</div>" +
       '<div class="bt-zacht klein">' + tekst + "</div></div>" +
       '<button class="rm-cta' + (gedaan && !bezig ? " bt-licht" : "") + '" data-tabel="' + esc(t.id) + '">' + (bezig ? "Verder" : "Oefenen") +
+      ' <span class="rm-arrow" aria-hidden="true">→</span></button></div>';
+  }
+  // Schema's (invulopdrachten en berekeningen) krijgen net als een sleeptabel een eigen rij na hun paragraaf.
+  function schemaRij(sc) {
+    if (!sc) return "";
+    var gedaan = st.schema && st.schema[sc.id], stand = st.schemaStand && st.schemaStand[sc.id];
+    var bezig = stand && ((stand.goed || []).length || Object.keys(stand.vakken || {}).length), totaal = Object.keys(sc.vakken).length;
+    var tekst = bezig ? "Je bent al begonnen: " + (stand.goed || []).length + " van de " + totaal + " vakken goed." :
+      gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : (sc.kort || sc.opdracht);
+    return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(sc.titel) + "</div>" +
+      '<div class="bt-zacht klein">' + esc(tekst) + "</div></div>" +
+      '<button class="rm-cta' + (gedaan && !bezig ? " bt-licht" : "") + '" data-schema="' + esc(sc.paragraaf) + '">' + (bezig ? "Verder" : "Oefenen") +
       ' <span class="rm-arrow" aria-hidden="true">→</span></button></div>';
   }
   function tabelOefening(t) {
@@ -860,7 +870,7 @@
     doos.innerHTML = '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">' + (daarna ? "Overslaan" : "Stoppen") + "</button>" +
       (stand ? '<span class="bt-zacht klein"><button class="bt-link" id="btSchOpnieuw">Opnieuw beginnen</button></span>' : "") + "</div>" +
       '<div class="bt-kaart bt-schema">' +
-      '<div class="bt-kaartkop"><span class="bt-typ">Schema · §' + esc(sc.paragraaf) + "</span></div>" +
+      '<div class="bt-kaartkop"><span class="bt-typ">§' + esc(sc.paragraaf) + "</span></div>" +
       '<div class="bt-begrip klein">' + esc(sc.titel) + "</div>" +
       '<p class="bt-zacht">' + esc(sc.opdracht) + " Typ de begrippen zelf. Lukt het niet, klik dan op Controleer: daarna krijg je een woordenbank.</p>" +
       '<div class="bt-sch">' + schemaHtml(sc) + "</div>" +
@@ -947,7 +957,7 @@
       m.textContent = "";
       document.getElementById("btBank").hidden = true;
       var knopEl = document.getElementById("btVerder");
-      knopEl.insertAdjacentHTML("beforebegin", '<div class="bt-goed"><i></i>Schema compleet</div><p class="bt-zacht">' +
+      knopEl.insertAdjacentHTML("beforebegin", '<div class="bt-goed"><i></i>Helemaal goed</div><p class="bt-zacht">' +
         (eersteKeer === sleutels.length ? "Alles in één keer goed." : eersteKeer + " van de " + sleutels.length + " vakken had je in één keer goed.") +
         " Kijk nog even naar het schema: zo hangen deze begrippen samen.</p>");
       knopEl.textContent = "Verder";
@@ -967,7 +977,7 @@
     return '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">' + (daarna ? "Overslaan" : "Stoppen") + "</button>" +
       (stand ? '<span class="bt-zacht klein"><button class="bt-link" id="btSchOpnieuw">Opnieuw beginnen</button></span>' : "") + "</div>" +
       '<div class="bt-kaart bt-schema">' +
-      '<div class="bt-kaartkop"><span class="bt-typ">' + (sc.type === "berekening" ? "Berekening" : "Schema") + " · §" + esc(sc.paragraaf) + "</span></div>" +
+      '<div class="bt-kaartkop"><span class="bt-typ">§' + esc(sc.paragraaf) + "</span></div>" +
       '<div class="bt-begrip klein">' + esc(sc.titel) + "</div>" +
       '<p class="bt-zacht">' + esc(sc.opdracht) + (uitleg ? " " + uitleg : "") + "</p>";
   }
@@ -1073,7 +1083,7 @@
         m.textContent = nog + (nog === 1 ? " vak klopt nog niet." : " vakken kloppen nog niet.") + " Verbeter de rode vakken. Volg de pijlen: wat is het gevolg van het vorige vak?";
         opslaan(); return;
       }
-      schemaAf(sc, daarna, eersteKeer, sleutels.length, "Schema compleet");
+      schemaAf(sc, daarna, eersteKeer, sleutels.length, "Helemaal goed");
     };
   }
 
@@ -1229,7 +1239,7 @@
         var f = velden.filter(function (v) { return !v.disabled; })[0]; if (f) f.focus();
         return;
       }
-      schemaAf(sc, daarna, eersteKeer + rekenEerst, sleutels.length, "Berekening compleet");
+      schemaAf(sc, daarna, eersteKeer + rekenEerst, sleutels.length, "Helemaal goed");
     };
   }
   function koppelMeld(b, getypt) {

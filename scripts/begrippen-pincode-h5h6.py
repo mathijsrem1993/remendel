@@ -316,7 +316,7 @@ assert len(ids) == len(set(ids)), "dubbele id"
 
 schemas = [
   {
-    "id": "schema-5-1", "hoofdstuk": 5, "paragraaf": "5.1", "type": "sectoren",
+    "id": "schema-5-1", "kort": "Vul de begrippen in het schema van de twee sectoren in.", "hoofdstuk": 5, "paragraaf": "5.1", "type": "sectoren",
     "titel": "Twee sectoren",
     "opdracht": "Vul de begrippen in het schema in.",
     "vakken": {
@@ -332,7 +332,7 @@ schemas = [
     "lokkers": ["subsidie", "accijns"]
   },
   {
-    "id": "schema-5-3", "hoofdstuk": 5, "paragraaf": "5.3", "type": "boom-sociale-zekerheid",
+    "id": "schema-5-3", "kort": "Vul het schema van de sociale zekerheid in.", "hoofdstuk": 5, "paragraaf": "5.3", "type": "boom-sociale-zekerheid",
     "titel": "Sociale zekerheid", "bron": "Naar boek p. 156, opgave 6",
     "opdracht": "Vul de begrippen in het schema in.",
     "vakken": {
@@ -350,7 +350,7 @@ schemas = [
     "lokkers": ["werknemers", "subsidie"]
   },
   {
-    "id": "schema-6-2", "hoofdstuk": 6, "paragraaf": "6.2", "type": "drie-tarieven",
+    "id": "schema-6-2", "kort": "Koppel elke grafiek aan het juiste belastingstelsel.", "hoofdstuk": 6, "paragraaf": "6.2", "type": "drie-tarieven",
     "titel": "Drie belastingstelsels",
     "opdracht": "Elke grafiek laat zien welk percentage belasting je betaalt bij een hoger inkomen. Welk belastingstelsel hoort erbij?",
     "vakken": {

@@ -1799,8 +1799,9 @@
    "id": "schema-2-4",
    "paragraaf": "2.4",
    "type": "keten",
-   "titel": "Wat gebeurt er als de rente daalt?",
-   "opdracht": "Kies in elk vak het goede woord.",
+   "titel": "Rentebeleid ECB",
+   "kort": "Wat gebeurt er als de rente daalt? Kies in elk vak het goede woord.",
+   "opdracht": "Wat gebeurt er als de ECB de rente verlaagt? Kies in elk vak het goede woord.",
    "vakken": {
     "sparenAantr": {
      "goed": [
