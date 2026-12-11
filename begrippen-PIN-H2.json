@@ -10,6 +10,11 @@
    "titel": "Geld genoeg?",
    "paragrafen": [
     {
+     "nr": "2.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
+    {
      "nr": "2.1",
      "titel": "Hoe geef jij je geld uit?"
     },
@@ -30,6 +35,451 @@
  ],
  "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
  "begrippen": [
+  {
+   "id": "sparen",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Sparen",
+   "definitie": "Geld dat je nu niet uitgeeft opzijzetten voor later.",
+   "weetje": "Je schuift koopkracht door naar de toekomst.",
+   "elementen": [
+    {
+     "tekst": "niet uitgeeft",
+     "goed": [
+      "niet uitgeeft",
+      "niet uitgeven",
+      "overhoud",
+      "opzij",
+      "bewaren",
+      "wegzetten",
+      "apart"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "later",
+     "goed": [
+      "later",
+      "toekomst",
+      "doel",
+      "nog niet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "lenen",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Lenen",
+   "definitie": "Geld van een ander gebruiken en het later terugbetalen.",
+   "weetje": "Je haalt koopkracht naar voren in de tijd.",
+   "elementen": [
+    {
+     "tekst": "van een ander",
+     "goed": [
+      "ander",
+      "bank",
+      "lening",
+      "krijgen",
+      "gebruik",
+      "geleend"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "later terugbetalen",
+     "goed": [
+      "terugbetal",
+      "terug betal",
+      "aflossen",
+      "later"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "krediet",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Krediet",
+   "definitie": "De mogelijkheid om iets te kopen en pas later te betalen.",
+   "weetje": "Krediet is een vorm van lenen.",
+   "elementen": [
+    {
+     "tekst": "kopen",
+     "goed": [
+      "kopen",
+      "koop",
+      "aanschaf",
+      "lenen",
+      "geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "pas later te betalen",
+     "goed": [
+      "later",
+      "achteraf",
+      "termijn",
+      "uitstel",
+      "terugbetal"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "aflossen",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Aflossen",
+   "definitie": "Het terugbetalen van (een deel van) een lening.",
+   "weetje": "Na het aflossen is je schuld kleiner, dus betaal je ook minder rente.",
+   "elementen": [
+    {
+     "tekst": "terugbetalen",
+     "goed": [
+      "terugbetal",
+      "terug betal",
+      "betalen",
+      "aflos"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "lening",
+     "goed": [
+      "lening",
+      "schuld",
+      "geleend",
+      "krediet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "kredietkosten",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Kredietkosten",
+   "definitie": "Alles wat je bovenop het geleende bedrag moet terugbetalen.",
+   "weetje": "Kredietkosten = rente + bijkomende kosten, zoals administratiekosten.",
+   "elementen": [
+    {
+     "tekst": "bovenop het geleende bedrag",
+     "goed": [
+      "bovenop",
+      "extra",
+      "meer dan",
+      "boven",
+      "naast",
+      "bij het geleende"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "terugbetalen",
+     "goed": [
+      "betalen",
+      "terugbetal",
+      "kosten",
+      "rente"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "directe-ruil",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Directe ruil",
+   "definitie": "Product tegen product ruilen, zonder geld.",
+   "weetje": "Lastig: je moet iemand vinden die precies wil hebben wat jij aanbiedt.",
+   "elementen": [
+    {
+     "tekst": "Product tegen product ruilen",
+     "goed": [
+      "product tegen product",
+      "product voor product",
+      "spullen tegen spullen",
+      "goed tegen goed",
+      "ruilhandel",
+      "zonder geld",
+      "geen geld"
+     ],
+     "tegendeel": [
+      "voor geld",
+      "tegen geld"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "indirecte-ruil",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Indirecte ruil",
+   "definitie": "Product ruilen tegen geld.",
+   "weetje": "Met het geld kun je weer iets anders kopen.",
+   "elementen": [
+    {
+     "tekst": "tegen geld",
+     "goed": [
+      "geld",
+      "betalen",
+      "voor geld",
+      "tegen geld"
+     ],
+     "tegendeel": [
+      "zonder geld",
+      "product tegen product",
+      "geen geld"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "chartaal-geld",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Chartaal geld",
+   "definitie": "Contant geld: munten en bankbiljetten.",
+   "weetje": "Je kunt het vastpakken.",
+   "elementen": [
+    {
+     "tekst": "Contant geld",
+     "goed": [
+      "contant",
+      "munt",
+      "biljet",
+      "cash",
+      "briefgeld",
+      "papiergeld",
+      "kleingeld"
+     ],
+     "tegendeel": [
+      "bankrekening",
+      "elektronisch"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "giraal-geld",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Giraal geld",
+   "definitie": "Geld op een bankrekening.",
+   "weetje": "Je betaalt ermee via pinnen, je telefoon of internetbankieren.",
+   "elementen": [
+    {
+     "tekst": "bankrekening",
+     "goed": [
+      "bankrekening",
+      "rekening",
+      "bank",
+      "elektronisch",
+      "digitaal",
+      "pin",
+      "online"
+     ],
+     "tegendeel": [
+      "contant",
+      "munt",
+      "biljet"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "elektronisch-betalen",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Elektronisch betalen",
+   "definitie": "Betalen met giraal geld, bijvoorbeeld met je pinpas, telefoon of internetbankieren.",
+   "weetje": "Er komt geen contant geld aan te pas.",
+   "elementen": [
+    {
+     "tekst": "giraal geld",
+     "goed": [
+      "giraal",
+      "bankrekening",
+      "rekening",
+      "zonder contant",
+      "geen contant",
+      "pin",
+      "telefoon",
+      "internet",
+      "app",
+      "digitaal"
+     ],
+     "tegendeel": [
+      "contant geld",
+      "munten"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "saldo",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Saldo",
+   "definitie": "Het bedrag dat op je bankrekening staat.",
+   "weetje": "Credit = tegoed, debet = rood staan.",
+   "elementen": [
+    {
+     "tekst": "bedrag",
+     "goed": [
+      "bedrag",
+      "geld",
+      "hoeveel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bankrekening",
+     "goed": [
+      "bankrekening",
+      "rekening",
+      "bank"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "debetsaldo",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Debetsaldo",
+   "definitie": "Een negatief saldo op je bankrekening: je staat rood.",
+   "weetje": "Daarover betaal je rente aan de bank.",
+   "elementen": [
+    {
+     "tekst": "negatief saldo",
+     "goed": [
+      "negatief",
+      "rood",
+      "min",
+      "tekort",
+      "schuld",
+      "onder nul"
+     ],
+     "tegendeel": [
+      "positief"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "creditsaldo",
+   "hoofdstuk": 2,
+   "paragraaf": "2.0",
+   "begrip": "Creditsaldo",
+   "definitie": "Een positief saldo op je bankrekening.",
+   "weetje": "Daarover krijg je rente van de bank.",
+   "elementen": [
+    {
+     "tekst": "positief saldo",
+     "goed": [
+      "positief",
+      "tegoed",
+      "geld op",
+      "plus",
+      "boven nul"
+     ],
+     "tegendeel": [
+      "negatief",
+      "rood"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 13
+  },
   {
    "id": "dagelijkse-uitgaven",
    "hoofdstuk": 2,
@@ -57,7 +507,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 1
+   "volgorde": 14
   },
   {
    "id": "vaste-lasten",
@@ -87,7 +537,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 2
+   "volgorde": 15
   },
   {
    "id": "incidentele-uitgaven",
@@ -129,7 +579,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 3
+   "volgorde": 16
   },
   {
    "id": "budgetplan",
@@ -166,7 +616,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 4
+   "volgorde": 17
   },
   {
    "id": "reserveren",
@@ -205,7 +655,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 5
+   "volgorde": 18
   },
   {
    "id": "nibud",
@@ -244,7 +694,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 6
+   "volgorde": 19
   },
   {
    "id": "consumentenbond",
@@ -283,46 +733,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 7
-  },
-  {
-   "id": "sparen",
-   "hoofdstuk": 2,
-   "paragraaf": "2.2",
-   "begrip": "Sparen",
-   "definitie": "Geld dat je nu niet uitgeeft opzijzetten voor later.",
-   "weetje": "Je schuift koopkracht door naar de toekomst.",
-   "elementen": [
-    {
-     "tekst": "niet uitgeeft",
-     "goed": [
-      "niet uitgeeft",
-      "niet uitgeven",
-      "overhoud",
-      "opzij",
-      "bewaren",
-      "wegzetten",
-      "apart"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "later",
-     "goed": [
-      "later",
-      "toekomst",
-      "doel",
-      "nog niet"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 8
+   "volgorde": 20
   },
   {
    "id": "spaarmotieven",
@@ -348,7 +759,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 9
+   "volgorde": 21
   },
   {
    "id": "spaardeposito",
@@ -388,7 +799,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 10
+   "volgorde": 22
   },
   {
    "id": "enkelvoudige-rente",
@@ -429,7 +840,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 11
+   "volgorde": 23
   },
   {
    "id": "samengestelde-rente",
@@ -466,7 +877,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 12
+   "volgorde": 24
   },
   {
    "id": "nominale-rente",
@@ -499,7 +910,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 13
+   "volgorde": 25
   },
   {
    "id": "reele-rente",
@@ -537,7 +948,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 14
+   "volgorde": 26
   },
   {
    "id": "beleggen",
@@ -578,7 +989,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 15
+   "volgorde": 27
   },
   {
    "id": "rendement",
@@ -607,83 +1018,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 16
-  },
-  {
-   "id": "lenen",
-   "hoofdstuk": 2,
-   "paragraaf": "2.3",
-   "begrip": "Lenen",
-   "definitie": "Geld van een ander gebruiken en het later terugbetalen.",
-   "weetje": "Je haalt koopkracht naar voren in de tijd.",
-   "elementen": [
-    {
-     "tekst": "van een ander",
-     "goed": [
-      "ander",
-      "bank",
-      "lening",
-      "krijgen",
-      "gebruik",
-      "geleend"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "later terugbetalen",
-     "goed": [
-      "terugbetal",
-      "terug betal",
-      "aflossen",
-      "later"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 17
-  },
-  {
-   "id": "krediet",
-   "hoofdstuk": 2,
-   "paragraaf": "2.3",
-   "begrip": "Krediet",
-   "definitie": "De mogelijkheid om iets te kopen en pas later te betalen.",
-   "weetje": "Krediet is een vorm van lenen.",
-   "elementen": [
-    {
-     "tekst": "kopen",
-     "goed": [
-      "kopen",
-      "koop",
-      "aanschaf",
-      "lenen",
-      "geld"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "pas later te betalen",
-     "goed": [
-      "later",
-      "achteraf",
-      "termijn",
-      "uitstel",
-      "terugbetal"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 18
+   "volgorde": 28
   },
   {
    "id": "schuld",
@@ -722,43 +1057,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 19
-  },
-  {
-   "id": "aflossen",
-   "hoofdstuk": 2,
-   "paragraaf": "2.3",
-   "begrip": "Aflossen",
-   "definitie": "Het terugbetalen van (een deel van) een lening.",
-   "weetje": "Na het aflossen is je schuld kleiner, dus betaal je ook minder rente.",
-   "elementen": [
-    {
-     "tekst": "terugbetalen",
-     "goed": [
-      "terugbetal",
-      "terug betal",
-      "betalen",
-      "aflos"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "lening",
-     "goed": [
-      "lening",
-      "schuld",
-      "geleend",
-      "krediet"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 20
+   "volgorde": 29
   },
   {
    "id": "leenmotieven",
@@ -784,45 +1083,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 21
-  },
-  {
-   "id": "kredietkosten",
-   "hoofdstuk": 2,
-   "paragraaf": "2.3",
-   "begrip": "Kredietkosten",
-   "definitie": "Alles wat je bovenop het geleende bedrag moet terugbetalen.",
-   "weetje": "Kredietkosten = rente + bijkomende kosten, zoals administratiekosten.",
-   "elementen": [
-    {
-     "tekst": "bovenop het geleende bedrag",
-     "goed": [
-      "bovenop",
-      "extra",
-      "meer dan",
-      "boven",
-      "naast",
-      "bij het geleende"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "terugbetalen",
-     "goed": [
-      "betalen",
-      "terugbetal",
-      "kosten",
-      "rente"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 22
+   "volgorde": 30
   },
   {
    "id": "consumptief-krediet",
@@ -864,7 +1125,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 23
+   "volgorde": 31
   },
   {
    "id": "persoonlijke-lening",
@@ -904,7 +1165,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 24
+   "volgorde": 32
   },
   {
    "id": "doorlopend-krediet",
@@ -945,7 +1206,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 25
+   "volgorde": 33
   },
   {
    "id": "salariskrediet",
@@ -992,7 +1253,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 26
+   "volgorde": 34
   },
   {
    "id": "koop-op-afbetaling",
@@ -1035,7 +1296,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 27
+   "volgorde": 35
   },
   {
    "id": "huurkoop",
@@ -1077,7 +1338,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 28
+   "volgorde": 36
   },
   {
    "id": "leasing",
@@ -1114,7 +1375,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 29
+   "volgorde": 37
   },
   {
    "id": "private-lease",
@@ -1154,7 +1415,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 30
+   "volgorde": 38
   },
   {
    "id": "hypothecaire-lening",
@@ -1189,7 +1450,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 31
+   "volgorde": 39
   },
   {
    "id": "geldfuncties",
@@ -1233,7 +1494,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 32
+   "volgorde": 40
   },
   {
    "id": "geld-als-ruilmiddel",
@@ -1259,7 +1520,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 33
+   "volgorde": 41
   },
   {
    "id": "geld-als-spaarmiddel",
@@ -1294,7 +1555,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 34
+   "volgorde": 42
   },
   {
    "id": "geld-als-rekenmiddel",
@@ -1314,262 +1575,6 @@
       "kost"
      ],
      "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 35
-  },
-  {
-   "id": "directe-ruil",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Directe ruil",
-   "definitie": "Product tegen product ruilen, zonder geld.",
-   "weetje": "Lastig: je moet iemand vinden die precies wil hebben wat jij aanbiedt.",
-   "elementen": [
-    {
-     "tekst": "Product tegen product ruilen",
-     "goed": [
-      "product tegen product",
-      "product voor product",
-      "spullen tegen spullen",
-      "goed tegen goed",
-      "ruilhandel",
-      "zonder geld",
-      "geen geld"
-     ],
-     "tegendeel": [
-      "voor geld",
-      "tegen geld"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 36
-  },
-  {
-   "id": "indirecte-ruil",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Indirecte ruil",
-   "definitie": "Product ruilen tegen geld.",
-   "weetje": "Met het geld kun je weer iets anders kopen.",
-   "elementen": [
-    {
-     "tekst": "tegen geld",
-     "goed": [
-      "geld",
-      "betalen",
-      "voor geld",
-      "tegen geld"
-     ],
-     "tegendeel": [
-      "zonder geld",
-      "product tegen product",
-      "geen geld"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 37
-  },
-  {
-   "id": "chartaal-geld",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Chartaal geld",
-   "definitie": "Contant geld: munten en bankbiljetten.",
-   "weetje": "Je kunt het vastpakken.",
-   "elementen": [
-    {
-     "tekst": "Contant geld",
-     "goed": [
-      "contant",
-      "munt",
-      "biljet",
-      "cash",
-      "briefgeld",
-      "papiergeld",
-      "kleingeld"
-     ],
-     "tegendeel": [
-      "bankrekening",
-      "elektronisch"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 38
-  },
-  {
-   "id": "giraal-geld",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Giraal geld",
-   "definitie": "Geld op een bankrekening.",
-   "weetje": "Je betaalt ermee via pinnen, je telefoon of internetbankieren.",
-   "elementen": [
-    {
-     "tekst": "bankrekening",
-     "goed": [
-      "bankrekening",
-      "rekening",
-      "bank",
-      "elektronisch",
-      "digitaal",
-      "pin",
-      "online"
-     ],
-     "tegendeel": [
-      "contant",
-      "munt",
-      "biljet"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 39
-  },
-  {
-   "id": "elektronisch-betalen",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Elektronisch betalen",
-   "definitie": "Betalen met giraal geld, bijvoorbeeld met je pinpas, telefoon of internetbankieren.",
-   "weetje": "Er komt geen contant geld aan te pas.",
-   "elementen": [
-    {
-     "tekst": "giraal geld",
-     "goed": [
-      "giraal",
-      "bankrekening",
-      "rekening",
-      "zonder contant",
-      "geen contant",
-      "pin",
-      "telefoon",
-      "internet",
-      "app",
-      "digitaal"
-     ],
-     "tegendeel": [
-      "contant geld",
-      "munten"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 40
-  },
-  {
-   "id": "saldo",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Saldo",
-   "definitie": "Het bedrag dat op je bankrekening staat.",
-   "weetje": "Credit = tegoed, debet = rood staan.",
-   "elementen": [
-    {
-     "tekst": "bedrag",
-     "goed": [
-      "bedrag",
-      "geld",
-      "hoeveel"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "bankrekening",
-     "goed": [
-      "bankrekening",
-      "rekening",
-      "bank"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 41
-  },
-  {
-   "id": "debetsaldo",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Debetsaldo",
-   "definitie": "Een negatief saldo op je bankrekening: je staat rood.",
-   "weetje": "Daarover betaal je rente aan de bank.",
-   "elementen": [
-    {
-     "tekst": "negatief saldo",
-     "goed": [
-      "negatief",
-      "rood",
-      "min",
-      "tekort",
-      "schuld",
-      "onder nul"
-     ],
-     "tegendeel": [
-      "positief"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 42
-  },
-  {
-   "id": "creditsaldo",
-   "hoofdstuk": 2,
-   "paragraaf": "2.4",
-   "begrip": "Creditsaldo",
-   "definitie": "Een positief saldo op je bankrekening.",
-   "weetje": "Daarover krijg je rente van de bank.",
-   "elementen": [
-    {
-     "tekst": "positief saldo",
-     "goed": [
-      "positief",
-      "tegoed",
-      "geld op",
-      "plus",
-      "boven nul"
-     ],
-     "tegendeel": [
-      "negatief",
-      "rood"
-     ]
     }
    ],
    "nietInBoek": false,
@@ -1787,6 +1792,52 @@
     "boek": []
    },
    "volgorde": 49
+  }
+ ],
+ "schemas": [
+  {
+   "id": "schema-2-4",
+   "paragraaf": "2.4",
+   "type": "keten",
+   "titel": "Wat gebeurt er als de rente daalt?",
+   "opdracht": "Kies in elk vak het goede woord.",
+   "vakken": {
+    "sparenAantr": {
+     "goed": [
+      "minder"
+     ]
+    },
+    "sparen": {
+     "goed": [
+      "minder"
+     ]
+    },
+    "lenenAantr": {
+     "goed": [
+      "meer"
+     ]
+    },
+    "lenen": {
+     "goed": [
+      "meer"
+     ]
+    },
+    "besteden": {
+     "goed": [
+      "meer"
+     ]
+    },
+    "vraag": {
+     "goed": [
+      "meer"
+     ]
+    },
+    "prijzen": {
+     "goed": [
+      "stijgen"
+     ]
+    }
+   }
   }
  ],
  "tabellen": []

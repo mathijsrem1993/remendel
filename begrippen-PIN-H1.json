@@ -10,6 +10,11 @@
    "titel": "Inkomen en welvaart",
    "paragrafen": [
     {
+     "nr": "1.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
+    {
      "nr": "1.1",
      "titel": "Hoe besteed jij je geld?"
     },
@@ -33,7 +38,7 @@
   {
    "id": "behoeften",
    "hoofdstuk": 1,
-   "paragraaf": "1.1",
+   "paragraaf": "1.0",
    "begrip": "Behoeften",
    "definitie": "Wensen die mensen hebben.",
    "weetje": "Hoe belangrijk een behoefte is, verschilt per persoon. Behoeften zijn oneindig: er is altijd wel iets wat je nog wilt.",
@@ -58,46 +63,9 @@
    "volgorde": 1
   },
   {
-   "id": "bestedingen",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Bestedingen",
-   "definitie": "Uitgaven aan goederen en diensten.",
-   "weetje": "Wat je besteedt, hangt af van je behoeften en je inkomen.",
-   "elementen": [
-    {
-     "tekst": "Uitgaven",
-     "goed": [
-      "uitgave",
-      "uitgeven",
-      "besteden",
-      "kopen",
-      "geld"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "goederen en diensten",
-     "goed": [
-      "goed",
-      "dienst",
-      "product",
-      "spullen"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 2
-  },
-  {
    "id": "primaire-behoeften",
    "hoofdstuk": 1,
-   "paragraaf": "1.1",
+   "paragraaf": "1.0",
    "begrip": "Primaire behoeften",
    "definitie": "Eerste levensbehoeften: wat je echt nodig hebt om te leven, zoals voedsel en kleding.",
    "weetje": "Worden ook basisbehoeften genoemd. Die vervul je als eerste.",
@@ -136,12 +104,12 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 3
+   "volgorde": 2
   },
   {
    "id": "secundaire-behoeften",
    "hoofdstuk": 1,
-   "paragraaf": "1.1",
+   "paragraaf": "1.0",
    "begrip": "Secundaire behoeften",
    "definitie": "Behoeften die minder noodzakelijk zijn, zoals internet of een vakantie.",
    "weetje": "Worden ook overige behoeften genoemd. Hoe hoger je inkomen, hoe meer van deze behoeften je kunt vervullen.",
@@ -168,7 +136,349 @@
     "oefenboekje": [],
     "boek": []
    },
+   "volgorde": 3
+  },
+  {
+   "id": "zelfvoorziening",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Zelfvoorziening",
+   "definitie": "Zelf produceren om in je eigen behoeften te voorzien.",
+   "weetje": "Bijvoorbeeld: zelf groente verbouwen in een moestuin.",
+   "elementen": [
+    {
+     "tekst": "Zelf produceren",
+     "goed": [
+      "zelf",
+      "eigen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "eigen behoeften",
+     "goed": [
+      "behoefte",
+      "nodig",
+      "voor jezelf",
+      "eigen gebruik",
+      "voorzien"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
    "volgorde": 4
+  },
+  {
+   "id": "commerciele-beinvloeding",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Commerciële beïnvloeding",
+   "definitie": "Invloed van bedrijven op het koopgedrag van consumenten.",
+   "weetje": "Bijvoorbeeld: reclame, aanbiedingen of de plek van een product in de winkel.",
+   "elementen": [
+    {
+     "tekst": "bedrijven",
+     "goed": [
+      "bedrijf",
+      "onderneming",
+      "producent",
+      "winkel",
+      "verkoper",
+      "aanbieder",
+      "reclame",
+      "commercie"
+     ],
+     "tegendeel": [
+      "personen",
+      "vrienden"
+     ]
+    },
+    {
+     "tekst": "koopgedrag",
+     "goed": [
+      "koopgedrag",
+      "kopen",
+      "koop",
+      "aankoop",
+      "keuze"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "sociale-beinvloeding",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Sociale beïnvloeding",
+   "definitie": "Invloed van andere mensen op het koopgedrag van consumenten.",
+   "weetje": "Bijvoorbeeld: dezelfde schoenen willen als je vrienden.",
+   "elementen": [
+    {
+     "tekst": "andere mensen",
+     "goed": [
+      "mensen",
+      "personen",
+      "vrienden",
+      "familie",
+      "omgeving",
+      "anderen",
+      "influencer",
+      "klasgenoten",
+      "ouders"
+     ],
+     "tegendeel": [
+      "bedrijven",
+      "reclame"
+     ]
+    },
+    {
+     "tekst": "koopgedrag",
+     "goed": [
+      "koopgedrag",
+      "kopen",
+      "koop",
+      "aankoop",
+      "keuze"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "commerciele-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Commerciële reclame",
+   "definitie": "Reclame van bedrijven om het koopgedrag te beïnvloeden.",
+   "weetje": "Informatieve reclame en merkreclame zijn allebei commerciële reclame.",
+   "elementen": [
+    {
+     "tekst": "bedrijven",
+     "goed": [
+      "bedrijf",
+      "onderneming",
+      "producent",
+      "winkel",
+      "verkoper",
+      "aanbieder",
+      "merk"
+     ],
+     "tegendeel": [
+      "overheid",
+      "staat",
+      "regering"
+     ]
+    },
+    {
+     "tekst": "koopgedrag te beïnvloeden",
+     "goed": [
+      "koop",
+      "verkoop",
+      "beinvloed",
+      "verleid",
+      "overhalen",
+      "aanzetten",
+      "omzet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "informatieve-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Informatieve reclame",
+   "definitie": "Reclame die consumenten informatie geeft over een product of bedrijf.",
+   "weetje": "Bijvoorbeeld: een folder met de prijzen en eigenschappen van een nieuwe telefoon.",
+   "elementen": [
+    {
+     "tekst": "informatie",
+     "goed": [
+      "informatie",
+      "informeer",
+      "kennis",
+      "uitleg",
+      "vertel",
+      "weten",
+      "eigenschap"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "product of bedrijf",
+     "goed": [
+      "product",
+      "bedrijf",
+      "dienst",
+      "goed",
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "merkreclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Merkreclame",
+   "definitie": "Reclame waarbij het merk centraal staat.",
+   "weetje": "Het doel is dat je het merk onthoudt en er een goed gevoel bij krijgt.",
+   "elementen": [
+    {
+     "tekst": "merk",
+     "goed": [
+      "merk",
+      "naam",
+      "logo",
+      "imago"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "ideele-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Ideële reclame",
+   "definitie": "Reclame, meestal van de overheid, om schadelijk gedrag te veranderen.",
+   "weetje": "Bijvoorbeeld: de campagne Rookvrije Generatie. Ideële reclame wil je niets verkopen.",
+   "elementen": [
+    {
+     "tekst": "schadelijk gedrag te veranderen",
+     "goed": [
+      "gedrag",
+      "schadelijk",
+      "ongezond",
+      "gezond",
+      "veranderen",
+      "stoppen",
+      "veilig",
+      "maatschappij",
+      "goed doel",
+      "ideaal"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "marketing",
+   "hoofdstuk": 1,
+   "paragraaf": "1.0",
+   "begrip": "Marketing",
+   "definitie": "Alle activiteiten die een bedrijf uitvoert om zijn goederen te verkopen.",
+   "weetje": "Daarvoor zet een bedrijf de marketinginstrumenten in.",
+   "elementen": [
+    {
+     "tekst": "Alle activiteiten",
+     "goed": [
+      "activiteit",
+      "alles",
+      "dingen",
+      "acties",
+      "maatregel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "afzet",
+      "klanten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "bestedingen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Bestedingen",
+   "definitie": "Uitgaven aan goederen en diensten.",
+   "weetje": "Wat je besteedt, hangt af van je behoeften en je inkomen.",
+   "elementen": [
+    {
+     "tekst": "Uitgaven",
+     "goed": [
+      "uitgave",
+      "uitgeven",
+      "besteden",
+      "kopen",
+      "geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "goederen en diensten",
+     "goed": [
+      "goed",
+      "dienst",
+      "product",
+      "spullen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 12
   },
   {
    "id": "producten",
@@ -212,7 +522,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 5
+   "volgorde": 13
   },
   {
    "id": "diensten",
@@ -254,7 +564,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 6
+   "volgorde": 14
   },
   {
    "id": "gebruiksgoederen",
@@ -290,7 +600,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 7
+   "volgorde": 15
   },
   {
    "id": "verbruiksgoederen",
@@ -324,42 +634,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 8
-  },
-  {
-   "id": "zelfvoorziening",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Zelfvoorziening",
-   "definitie": "Zelf produceren om in je eigen behoeften te voorzien.",
-   "weetje": "Bijvoorbeeld: zelf groente verbouwen in een moestuin.",
-   "elementen": [
-    {
-     "tekst": "Zelf produceren",
-     "goed": [
-      "zelf",
-      "eigen"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "eigen behoeften",
-     "goed": [
-      "behoefte",
-      "nodig",
-      "voor jezelf",
-      "eigen gebruik",
-      "voorzien"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 9
+   "volgorde": 16
   },
   {
    "id": "doelgroep",
@@ -398,7 +673,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 10
+   "volgorde": 17
   },
   {
    "id": "koopgedrag",
@@ -448,240 +723,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 11
-  },
-  {
-   "id": "commerciele-beinvloeding",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Commerciële beïnvloeding",
-   "definitie": "Invloed van bedrijven op het koopgedrag van consumenten.",
-   "weetje": "Bijvoorbeeld: reclame, aanbiedingen of de plek van een product in de winkel.",
-   "elementen": [
-    {
-     "tekst": "bedrijven",
-     "goed": [
-      "bedrijf",
-      "onderneming",
-      "producent",
-      "winkel",
-      "verkoper",
-      "aanbieder",
-      "reclame",
-      "commercie"
-     ],
-     "tegendeel": [
-      "personen",
-      "vrienden"
-     ]
-    },
-    {
-     "tekst": "koopgedrag",
-     "goed": [
-      "koopgedrag",
-      "kopen",
-      "koop",
-      "aankoop",
-      "keuze"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 12
-  },
-  {
-   "id": "sociale-beinvloeding",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Sociale beïnvloeding",
-   "definitie": "Invloed van andere mensen op het koopgedrag van consumenten.",
-   "weetje": "Bijvoorbeeld: dezelfde schoenen willen als je vrienden.",
-   "elementen": [
-    {
-     "tekst": "andere mensen",
-     "goed": [
-      "mensen",
-      "personen",
-      "vrienden",
-      "familie",
-      "omgeving",
-      "anderen",
-      "influencer",
-      "klasgenoten",
-      "ouders"
-     ],
-     "tegendeel": [
-      "bedrijven",
-      "reclame"
-     ]
-    },
-    {
-     "tekst": "koopgedrag",
-     "goed": [
-      "koopgedrag",
-      "kopen",
-      "koop",
-      "aankoop",
-      "keuze"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 13
-  },
-  {
-   "id": "commerciele-reclame",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Commerciële reclame",
-   "definitie": "Reclame van bedrijven om het koopgedrag te beïnvloeden.",
-   "weetje": "Informatieve reclame en merkreclame zijn allebei commerciële reclame.",
-   "elementen": [
-    {
-     "tekst": "bedrijven",
-     "goed": [
-      "bedrijf",
-      "onderneming",
-      "producent",
-      "winkel",
-      "verkoper",
-      "aanbieder",
-      "merk"
-     ],
-     "tegendeel": [
-      "overheid",
-      "staat",
-      "regering"
-     ]
-    },
-    {
-     "tekst": "koopgedrag te beïnvloeden",
-     "goed": [
-      "koop",
-      "verkoop",
-      "beinvloed",
-      "verleid",
-      "overhalen",
-      "aanzetten",
-      "omzet"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 14
-  },
-  {
-   "id": "informatieve-reclame",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Informatieve reclame",
-   "definitie": "Reclame die consumenten informatie geeft over een product of bedrijf.",
-   "weetje": "Bijvoorbeeld: een folder met de prijzen en eigenschappen van een nieuwe telefoon.",
-   "elementen": [
-    {
-     "tekst": "informatie",
-     "goed": [
-      "informatie",
-      "informeer",
-      "kennis",
-      "uitleg",
-      "vertel",
-      "weten",
-      "eigenschap"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "product of bedrijf",
-     "goed": [
-      "product",
-      "bedrijf",
-      "dienst",
-      "goed",
-      "prijs"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 15
-  },
-  {
-   "id": "merkreclame",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Merkreclame",
-   "definitie": "Reclame waarbij het merk centraal staat.",
-   "weetje": "Het doel is dat je het merk onthoudt en er een goed gevoel bij krijgt.",
-   "elementen": [
-    {
-     "tekst": "merk",
-     "goed": [
-      "merk",
-      "naam",
-      "logo",
-      "imago"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 16
-  },
-  {
-   "id": "ideele-reclame",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Ideële reclame",
-   "definitie": "Reclame, meestal van de overheid, om schadelijk gedrag te veranderen.",
-   "weetje": "Bijvoorbeeld: de campagne Rookvrije Generatie. Ideële reclame wil je niets verkopen.",
-   "elementen": [
-    {
-     "tekst": "schadelijk gedrag te veranderen",
-     "goed": [
-      "gedrag",
-      "schadelijk",
-      "ongezond",
-      "gezond",
-      "veranderen",
-      "stoppen",
-      "veilig",
-      "maatschappij",
-      "goed doel",
-      "ideaal"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 17
+   "volgorde": 18
   },
   {
    "id": "technologische-ontwikkeling",
@@ -710,43 +752,6 @@
       "machine",
       "manier van maken",
       "maken"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 18
-  },
-  {
-   "id": "marketing",
-   "hoofdstuk": 1,
-   "paragraaf": "1.1",
-   "begrip": "Marketing",
-   "definitie": "Alle activiteiten die een bedrijf uitvoert om zijn goederen te verkopen.",
-   "weetje": "Daarvoor zet een bedrijf de marketinginstrumenten in.",
-   "elementen": [
-    {
-     "tekst": "Alle activiteiten",
-     "goed": [
-      "activiteit",
-      "alles",
-      "dingen",
-      "acties",
-      "maatregel"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "verkopen",
-     "goed": [
-      "verkopen",
-      "verkoop",
-      "afzet",
-      "klanten"
      ],
      "tegendeel": []
     }
@@ -1851,7 +1856,7 @@
    "paragraaf": "1.3",
    "begrip": "Brede welvaart",
    "definitie": "Welvaart waarbij ook wordt gekeken naar de kwaliteit van leven.",
-   "weetje": "Ook zaken als gezondheid, veiligheid, vrije tijd en een schoon milieu tellen mee.",
+   "weetje": "Ook je welzijn telt mee: gezondheid, veiligheid, vrije tijd en een schoon milieu.",
    "elementen": [
     {
      "tekst": "kwaliteit van leven",
@@ -2396,5 +2401,6 @@
    "volgorde": 60
   }
  ],
+ "schemas": [],
  "tabellen": []
 }

@@ -10,6 +10,11 @@
    "titel": "Ben jij ondernemend?",
    "paragrafen": [
     {
+     "nr": "3.0",
+     "titel": "Weet je het nog?",
+     "voorkennis": true
+    },
+    {
      "nr": "3.1",
      "titel": "Wat zijn de kosten?"
     },
@@ -33,7 +38,7 @@
   {
    "id": "produceren",
    "hoofdstuk": 3,
-   "paragraaf": "3.1",
+   "paragraaf": "3.0",
    "begrip": "Produceren",
    "definitie": "Het maken van goederen of het leveren van diensten.",
    "weetje": "Daarvoor zijn productiefactoren nodig.",
@@ -63,6 +68,363 @@
     "boek": []
    },
    "volgorde": 1
+  },
+  {
+   "id": "brutowinstopslag",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Brutowinstopslag",
+   "definitie": "Het bedrag dat een bedrijf bovenop de inkoopprijs rekent.",
+   "weetje": "Inkoopprijs + brutowinstopslag = verkoopprijs. Wordt ook brutowinstmarge genoemd.",
+   "elementen": [
+    {
+     "tekst": "bovenop de inkoopprijs",
+     "goed": [
+      "bovenop",
+      "erbij",
+      "extra",
+      "verschil",
+      "opslag",
+      "inkoopprijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "btw",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Btw",
+   "definitie": "Belasting die over de verkoopprijs wordt geheven en die de consument uiteindelijk betaalt.",
+   "weetje": "Het tarief is 9% of 21%. Btw staat voor belasting over de toegevoegde waarde.",
+   "elementen": [
+    {
+     "tekst": "Belasting",
+     "goed": [
+      "belasting",
+      "heffing",
+      "overheid"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkoopprijs",
+     "goed": [
+      "verkoopprijs",
+      "prijs",
+      "product",
+      "aankoop",
+      "koop"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "consumentenprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Consumentenprijs",
+   "definitie": "De prijs die de consument betaalt, inclusief btw.",
+   "weetje": "Is 109% of 121% van de verkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "consument betaalt",
+     "goed": [
+      "consument",
+      "klant",
+      "koper",
+      "betaalt",
+      "jij"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inclusief btw",
+     "goed": [
+      "inclusief",
+      "incl",
+      "met btw",
+      "btw erbij",
+      "plus btw"
+     ],
+     "tegendeel": [
+      "zonder btw",
+      "excl",
+      "geen btw"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "afzet",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Afzet",
+   "definitie": "Het aantal verkochte producten.",
+   "weetje": "Omzet = afzet × verkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "aantal",
+     "goed": [
+      "aantal",
+      "hoeveel",
+      "hoeveelheid",
+      "stuks"
+     ],
+     "tegendeel": [
+      "geld",
+      "euro"
+     ]
+    },
+    {
+     "tekst": "verkochte",
+     "goed": [
+      "verkocht",
+      "verkoop",
+      "verkopen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "nettoresultaat",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Nettoresultaat",
+   "definitie": "Brutowinst min bedrijfskosten: de winst of het verlies van een bedrijf.",
+   "weetje": "Positief = nettowinst, negatief = verlies.",
+   "elementen": [
+    {
+     "tekst": "Brutowinst min bedrijfskosten",
+     "goed": [
+      "brutowinst",
+      "bedrijfskosten",
+      "min",
+      "kosten eraf",
+      "alle kosten"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "winst of het verlies",
+     "goed": [
+      "winst",
+      "verlies",
+      "wat overblijft",
+      "resultaat"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "concrete-markt",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Concrete markt",
+   "definitie": "Markt waar vragers en aanbieders elkaar echt ontmoeten.",
+   "weetje": "Bijvoorbeeld: een veemarkt of een weekmarkt.",
+   "elementen": [
+    {
+     "tekst": "vragers en aanbieders",
+     "goed": [
+      "vrager",
+      "aanbieder",
+      "kopers",
+      "verkopers",
+      "klant"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "echt ontmoeten",
+     "goed": [
+      "echt",
+      "fysiek",
+      "aanwezig",
+      "ontmoet",
+      "op een plek",
+      "bij elkaar",
+      "zichtbaar"
+     ],
+     "tegendeel": [
+      "geheel van"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "abstracte-markt",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Abstracte markt",
+   "definitie": "Het geheel van vraag naar en aanbod van een product.",
+   "weetje": "Bijvoorbeeld: de huizenmarkt.",
+   "elementen": [
+    {
+     "tekst": "geheel",
+     "goed": [
+      "geheel",
+      "alle",
+      "totaal",
+      "samen",
+      "overal",
+      "niet op een plek",
+      "niet echt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vraag naar en aanbod",
+     "goed": [
+      "vraag",
+      "aanbod",
+      "vragers",
+      "aanbieders",
+      "kopers",
+      "verkopers"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "vraag",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Vraag",
+   "definitie": "De hoeveelheid die vragers willen kopen bij een bepaalde prijs.",
+   "weetje": "Hoe hoger de prijs, hoe kleiner de vraag.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "hoeveel",
+      "aantal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "willen kopen",
+     "goed": [
+      "kopen",
+      "koop",
+      "vragers",
+      "consumenten",
+      "afnemen"
+     ],
+     "tegendeel": [
+      "verkopen",
+      "aanbieders"
+     ]
+    },
+    {
+     "tekst": "bij een bepaalde prijs",
+     "goed": [
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "aanbod",
+   "hoofdstuk": 3,
+   "paragraaf": "3.0",
+   "begrip": "Aanbod",
+   "definitie": "De hoeveelheid die aanbieders willen verkopen bij een bepaalde prijs.",
+   "weetje": "Hoe hoger de prijs, hoe groter het aanbod.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "hoeveel",
+      "aantal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "willen verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "aanbieders",
+      "producenten",
+      "aanbieden",
+      "leveren"
+     ],
+     "tegendeel": [
+      "kopen",
+      "vragers"
+     ]
+    },
+    {
+     "tekst": "bij een bepaalde prijs",
+     "goed": [
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 10
   },
   {
    "id": "productiefactoren",
@@ -101,7 +463,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 2
+   "volgorde": 11
   },
   {
    "id": "natuur",
@@ -139,7 +501,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 3
+   "volgorde": 12
   },
   {
    "id": "arbeid",
@@ -168,7 +530,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 4
+   "volgorde": 13
   },
   {
    "id": "kapitaal",
@@ -207,7 +569,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 5
+   "volgorde": 14
   },
   {
    "id": "ondernemerschap",
@@ -257,7 +619,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 6
+   "volgorde": 15
   },
   {
    "id": "toegevoegde-waarde",
@@ -295,7 +657,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 7
+   "volgorde": 16
   },
   {
    "id": "vaste-kosten",
@@ -337,7 +699,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 8
+   "volgorde": 17
   },
   {
    "id": "variabele-kosten",
@@ -381,7 +743,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 9
+   "volgorde": 18
   },
   {
    "id": "investeren",
@@ -420,7 +782,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 10
+   "volgorde": 19
   },
   {
    "id": "afschrijving",
@@ -461,7 +823,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 11
+   "volgorde": 20
   },
   {
    "id": "kostprijs",
@@ -488,7 +850,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 12
+   "volgorde": 21
   },
   {
    "id": "inkoopprijs",
@@ -519,35 +881,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 13
-  },
-  {
-   "id": "brutowinstopslag",
-   "hoofdstuk": 3,
-   "paragraaf": "3.1",
-   "begrip": "Brutowinstopslag",
-   "definitie": "Het bedrag dat een bedrijf bovenop de inkoopprijs rekent.",
-   "weetje": "Inkoopprijs + brutowinstopslag = verkoopprijs. Wordt ook brutowinstmarge genoemd.",
-   "elementen": [
-    {
-     "tekst": "bovenop de inkoopprijs",
-     "goed": [
-      "bovenop",
-      "erbij",
-      "extra",
-      "verschil",
-      "opslag",
-      "inkoopprijs"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 14
+   "volgorde": 22
   },
   {
    "id": "verkoopprijs",
@@ -587,123 +921,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 15
-  },
-  {
-   "id": "btw",
-   "hoofdstuk": 3,
-   "paragraaf": "3.1",
-   "begrip": "Btw",
-   "definitie": "Belasting die over de verkoopprijs wordt geheven en die de consument uiteindelijk betaalt.",
-   "weetje": "Het tarief is 9% of 21%. Btw staat voor belasting over de toegevoegde waarde.",
-   "elementen": [
-    {
-     "tekst": "Belasting",
-     "goed": [
-      "belasting",
-      "heffing",
-      "overheid"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "verkoopprijs",
-     "goed": [
-      "verkoopprijs",
-      "prijs",
-      "product",
-      "aankoop",
-      "koop"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 16
-  },
-  {
-   "id": "consumentenprijs",
-   "hoofdstuk": 3,
-   "paragraaf": "3.1",
-   "begrip": "Consumentenprijs",
-   "definitie": "De prijs die de consument betaalt, inclusief btw.",
-   "weetje": "Is 109% of 121% van de verkoopprijs.",
-   "elementen": [
-    {
-     "tekst": "consument betaalt",
-     "goed": [
-      "consument",
-      "klant",
-      "koper",
-      "betaalt",
-      "jij"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "inclusief btw",
-     "goed": [
-      "inclusief",
-      "incl",
-      "met btw",
-      "btw erbij",
-      "plus btw"
-     ],
-     "tegendeel": [
-      "zonder btw",
-      "excl",
-      "geen btw"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 17
-  },
-  {
-   "id": "afzet",
-   "hoofdstuk": 3,
-   "paragraaf": "3.2",
-   "begrip": "Afzet",
-   "definitie": "Het aantal verkochte producten.",
-   "weetje": "Omzet = afzet × verkoopprijs.",
-   "elementen": [
-    {
-     "tekst": "aantal",
-     "goed": [
-      "aantal",
-      "hoeveel",
-      "hoeveelheid",
-      "stuks"
-     ],
-     "tegendeel": [
-      "geld",
-      "euro"
-     ]
-    },
-    {
-     "tekst": "verkochte",
-     "goed": [
-      "verkocht",
-      "verkoop",
-      "verkopen"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 18
+   "volgorde": 23
   },
   {
    "id": "omzet",
@@ -741,7 +959,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 19
+   "volgorde": 24
   },
   {
    "id": "inkoopwaarde",
@@ -775,7 +993,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 20
+   "volgorde": 25
   },
   {
    "id": "brutowinst",
@@ -811,7 +1029,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 21
+   "volgorde": 26
   },
   {
    "id": "bedrijfskosten",
@@ -847,44 +1065,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 22
-  },
-  {
-   "id": "nettoresultaat",
-   "hoofdstuk": 3,
-   "paragraaf": "3.2",
-   "begrip": "Nettoresultaat",
-   "definitie": "Brutowinst min bedrijfskosten: de winst of het verlies van een bedrijf.",
-   "weetje": "Positief = nettowinst, negatief = verlies.",
-   "elementen": [
-    {
-     "tekst": "Brutowinst min bedrijfskosten",
-     "goed": [
-      "brutowinst",
-      "bedrijfskosten",
-      "min",
-      "kosten eraf",
-      "alle kosten"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "winst of het verlies",
-     "goed": [
-      "winst",
-      "verlies",
-      "wat overblijft",
-      "resultaat"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 23
+   "volgorde": 27
   },
   {
    "id": "arbeidsproductiviteit",
@@ -923,7 +1104,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 24
+   "volgorde": 28
   },
   {
    "id": "productiecapaciteit",
@@ -953,7 +1134,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 25
+   "volgorde": 29
   },
   {
    "id": "bezettingsgraad",
@@ -991,7 +1172,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 26
+   "volgorde": 30
   },
   {
    "id": "maatschappelijk-verantwoord-ondernemen",
@@ -1032,7 +1213,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 27
+   "volgorde": 31
   },
   {
    "id": "positieve-externe-effecten",
@@ -1086,7 +1267,7 @@
     "oefenboekje": [],
     "boek": []
    },
-   "volgorde": 28
+   "volgorde": 32
   },
   {
    "id": "negatieve-externe-effecten",
@@ -1133,182 +1314,6 @@
       "derden",
       "welvaart",
       "milieu"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 29
-  },
-  {
-   "id": "concrete-markt",
-   "hoofdstuk": 3,
-   "paragraaf": "3.3",
-   "begrip": "Concrete markt",
-   "definitie": "Markt waar vragers en aanbieders elkaar echt ontmoeten.",
-   "weetje": "Bijvoorbeeld: een veemarkt of een weekmarkt.",
-   "elementen": [
-    {
-     "tekst": "vragers en aanbieders",
-     "goed": [
-      "vrager",
-      "aanbieder",
-      "kopers",
-      "verkopers",
-      "klant"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "echt ontmoeten",
-     "goed": [
-      "echt",
-      "fysiek",
-      "aanwezig",
-      "ontmoet",
-      "op een plek",
-      "bij elkaar",
-      "zichtbaar"
-     ],
-     "tegendeel": [
-      "geheel van"
-     ]
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 30
-  },
-  {
-   "id": "abstracte-markt",
-   "hoofdstuk": 3,
-   "paragraaf": "3.3",
-   "begrip": "Abstracte markt",
-   "definitie": "Het geheel van vraag naar en aanbod van een product.",
-   "weetje": "Bijvoorbeeld: de huizenmarkt.",
-   "elementen": [
-    {
-     "tekst": "geheel",
-     "goed": [
-      "geheel",
-      "alle",
-      "totaal",
-      "samen",
-      "overal",
-      "niet op een plek",
-      "niet echt"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "vraag naar en aanbod",
-     "goed": [
-      "vraag",
-      "aanbod",
-      "vragers",
-      "aanbieders",
-      "kopers",
-      "verkopers"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 31
-  },
-  {
-   "id": "vraag",
-   "hoofdstuk": 3,
-   "paragraaf": "3.3",
-   "begrip": "Vraag",
-   "definitie": "De hoeveelheid die vragers willen kopen bij een bepaalde prijs.",
-   "weetje": "Hoe hoger de prijs, hoe kleiner de vraag.",
-   "elementen": [
-    {
-     "tekst": "hoeveelheid",
-     "goed": [
-      "hoeveelheid",
-      "hoeveel",
-      "aantal"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "willen kopen",
-     "goed": [
-      "kopen",
-      "koop",
-      "vragers",
-      "consumenten",
-      "afnemen"
-     ],
-     "tegendeel": [
-      "verkopen",
-      "aanbieders"
-     ]
-    },
-    {
-     "tekst": "bij een bepaalde prijs",
-     "goed": [
-      "prijs"
-     ],
-     "tegendeel": []
-    }
-   ],
-   "nietInBoek": false,
-   "opgaven": {
-    "oefenboekje": [],
-    "boek": []
-   },
-   "volgorde": 32
-  },
-  {
-   "id": "aanbod",
-   "hoofdstuk": 3,
-   "paragraaf": "3.3",
-   "begrip": "Aanbod",
-   "definitie": "De hoeveelheid die aanbieders willen verkopen bij een bepaalde prijs.",
-   "weetje": "Hoe hoger de prijs, hoe groter het aanbod.",
-   "elementen": [
-    {
-     "tekst": "hoeveelheid",
-     "goed": [
-      "hoeveelheid",
-      "hoeveel",
-      "aantal"
-     ],
-     "tegendeel": []
-    },
-    {
-     "tekst": "willen verkopen",
-     "goed": [
-      "verkopen",
-      "verkoop",
-      "aanbieders",
-      "producenten",
-      "aanbieden",
-      "leveren"
-     ],
-     "tegendeel": [
-      "kopen",
-      "vragers"
-     ]
-    },
-    {
-     "tekst": "bij een bepaalde prijs",
-     "goed": [
-      "prijs"
      ],
      "tegendeel": []
     }
@@ -2009,5 +2014,365 @@
    "volgorde": 52
   }
  ],
- "tabellen": []
+ "schemas": [
+  {
+   "id": "schema-3-1",
+   "paragraaf": "3.1",
+   "type": "berekening",
+   "titel": "Van inkoopprijs naar consumentenprijs",
+   "opdracht": "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit.",
+   "regels": [
+    {
+     "tekst": "Inkoopprijs"
+    },
+    {
+     "tekst": "Brutowinstopslag",
+     "teken": "+"
+    },
+    {
+     "tekst": "Verkoopprijs"
+    },
+    {
+     "tekst": "Btw",
+     "teken": "+"
+    },
+    {
+     "tekst": "Consumentenprijs"
+    }
+   ],
+   "voorbeelden": [
+    {
+     "titel": "Voorbeeld 1: een winkel verkoopt koptelefoons",
+     "uitleg": "De inkoopprijs is € 200. De brutowinstopslag is 50% van de inkoopprijs. Het btw-tarief is 21%.",
+     "regels": [
+      {
+       "label": "Inkoopprijs",
+       "bedrag": "200",
+       "gegeven": true
+      },
+      {
+       "label": "Brutowinstopslag (50%)",
+       "bedrag": "100",
+       "teken": "+"
+      },
+      {
+       "label": "Verkoopprijs",
+       "bedrag": "300"
+      },
+      {
+       "label": "Btw (21%)",
+       "bedrag": "63",
+       "teken": "+"
+      },
+      {
+       "label": "Consumentenprijs",
+       "bedrag": "363"
+      }
+     ]
+    },
+    {
+     "titel": "Voorbeeld 2: een cateraar levert het eten voor een feest",
+     "uitleg": "De klant betaalt € 2.180. Het btw-tarief is 9%. De brutowinstopslag is 60% van de inkoopprijs. Reken terug van onder naar boven.",
+     "regels": [
+      {
+       "label": "Inkoopprijs",
+       "bedrag": "1.250"
+      },
+      {
+       "label": "Brutowinstopslag (60%)",
+       "bedrag": "750",
+       "teken": "+"
+      },
+      {
+       "label": "Verkoopprijs",
+       "bedrag": "2.000"
+      },
+      {
+       "label": "Btw (9%)",
+       "bedrag": "180",
+       "teken": "+"
+      },
+      {
+       "label": "Consumentenprijs",
+       "bedrag": "2.180",
+       "gegeven": true
+      }
+     ]
+    }
+   ],
+   "vakken": {
+    "r0": {
+     "goed": [
+      "Inkoopprijs"
+     ]
+    },
+    "r1": {
+     "goed": [
+      "Brutowinstopslag"
+     ]
+    },
+    "r2": {
+     "goed": [
+      "Verkoopprijs"
+     ]
+    },
+    "r3": {
+     "goed": [
+      "Btw"
+     ]
+    },
+    "r4": {
+     "goed": [
+      "Consumentenprijs"
+     ]
+    },
+    "v0-1": {
+     "goed": [
+      "100"
+     ]
+    },
+    "v0-2": {
+     "goed": [
+      "300"
+     ]
+    },
+    "v0-3": {
+     "goed": [
+      "63"
+     ]
+    },
+    "v0-4": {
+     "goed": [
+      "363"
+     ]
+    },
+    "v1-0": {
+     "goed": [
+      "1.250"
+     ]
+    },
+    "v1-1": {
+     "goed": [
+      "750"
+     ]
+    },
+    "v1-2": {
+     "goed": [
+      "2.000"
+     ]
+    },
+    "v1-3": {
+     "goed": [
+      "180"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schema-3-2",
+   "paragraaf": "3.2",
+   "type": "berekening",
+   "titel": "Van omzet naar nettoresultaat",
+   "opdracht": "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit.",
+   "regels": [
+    {
+     "tekst": "Omzet"
+    },
+    {
+     "tekst": "Inkoopwaarde",
+     "teken": "−"
+    },
+    {
+     "tekst": "Brutowinst"
+    },
+    {
+     "tekst": "Bedrijfskosten",
+     "teken": "−"
+    },
+    {
+     "tekst": "Nettoresultaat"
+    }
+   ],
+   "voorbeelden": [
+    {
+     "titel": "Voorbeeld 1: een fietsenwinkel",
+     "uitleg": "De winkel verkoopt dit jaar 120 fietsen voor € 500 per stuk (zonder btw). De inkoopprijs is € 300 per fiets. De bedrijfskosten zijn € 15.000.",
+     "regels": [
+      {
+       "label": "Omzet",
+       "bedrag": "60.000"
+      },
+      {
+       "label": "Inkoopwaarde",
+       "bedrag": "36.000",
+       "teken": "−"
+      },
+      {
+       "label": "Brutowinst",
+       "bedrag": "24.000"
+      },
+      {
+       "label": "Bedrijfskosten",
+       "bedrag": "15.000",
+       "teken": "−",
+       "gegeven": true
+      },
+      {
+       "label": "Nettoresultaat",
+       "bedrag": "9.000"
+      }
+     ]
+    },
+    {
+     "titel": "Voorbeeld 2: een kledingwinkel",
+     "uitleg": "Het nettoresultaat is € 8.000. De bedrijfskosten zijn € 22.000 en de inkoopwaarde is € 50.000. Reken terug van onder naar boven.",
+     "regels": [
+      {
+       "label": "Omzet",
+       "bedrag": "80.000"
+      },
+      {
+       "label": "Inkoopwaarde",
+       "bedrag": "50.000",
+       "teken": "−",
+       "gegeven": true
+      },
+      {
+       "label": "Brutowinst",
+       "bedrag": "30.000"
+      },
+      {
+       "label": "Bedrijfskosten",
+       "bedrag": "22.000",
+       "teken": "−",
+       "gegeven": true
+      },
+      {
+       "label": "Nettoresultaat",
+       "bedrag": "8.000",
+       "gegeven": true
+      }
+     ]
+    }
+   ],
+   "vakken": {
+    "r0": {
+     "goed": [
+      "Omzet"
+     ]
+    },
+    "r1": {
+     "goed": [
+      "Inkoopwaarde"
+     ]
+    },
+    "r2": {
+     "goed": [
+      "Brutowinst"
+     ]
+    },
+    "r3": {
+     "goed": [
+      "Bedrijfskosten"
+     ]
+    },
+    "r4": {
+     "goed": [
+      "Nettoresultaat"
+     ]
+    },
+    "v0-0": {
+     "goed": [
+      "60.000"
+     ]
+    },
+    "v0-1": {
+     "goed": [
+      "36.000"
+     ]
+    },
+    "v0-2": {
+     "goed": [
+      "24.000"
+     ]
+    },
+    "v0-4": {
+     "goed": [
+      "9.000"
+     ]
+    },
+    "v1-0": {
+     "goed": [
+      "80.000"
+     ]
+    },
+    "v1-2": {
+     "goed": [
+      "30.000"
+     ]
+    }
+   }
+  }
+ ],
+ "tabellen": [
+  {
+   "id": "marktvormen-4m",
+   "na_hoofdstuk": 3,
+   "na_paragraaf": "3.4",
+   "titel": "Overzicht marktvormen",
+   "kort": "Sleep het type product en het aantal aanbieders naar de juiste marktvorm.",
+   "rijkop": "Marktvorm",
+   "uitleg": "De marktvorm en een voorbeeld staan er al. Sleep het type product en het aantal aanbieders naar het goede vakje. Je kunt ook op een kaartje klikken en daarna op een vakje.",
+   "kolommen": [
+    "Voorbeeld",
+    "Type product",
+    "Aantal aanbieders"
+   ],
+   "gegeven": [
+    0
+   ],
+   "rijen": [
+    {
+     "kop": "Volkomen concurrentie",
+     "cellen": [
+      "Graan",
+      "Homogeen",
+      "Veel"
+     ]
+    },
+    {
+     "kop": "Monopolistische concurrentie",
+     "cellen": [
+      "Restaurants",
+      "Heterogeen",
+      "Veel"
+     ]
+    },
+    {
+     "kop": "Oligopolie",
+     "cellen": [
+      "Smartphones",
+      "Heterogeen",
+      "Weinig"
+     ]
+    },
+    {
+     "kop": "Oligopolie",
+     "cellen": [
+      "Elektriciteit",
+      "Homogeen",
+      "Weinig"
+     ]
+    },
+    {
+     "kop": "Monopolie",
+     "cellen": [
+      "Spoorlijnen",
+      "Geen keuze uit andere aanbieders",
+      "Eén"
+     ]
+    }
+   ]
+  }
+ ]
 }

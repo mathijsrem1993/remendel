@@ -245,7 +245,7 @@
         '<div class="bt-balk dun"><b style="width:' + (p / lijst.length * 100) + '%"></b><i style="width:' + (half / lijst.length * 100) + '%"></i></div>' +
         '<div class="bt-zacht klein">' + p + " van " + lijst.length + ' <button class="bt-woord" data-uitleg="geleerd">geleerd</button>' +
         (half ? " · " + half + ' <button class="bt-woord" data-uitleg="bijna">bijna</button>' : "") +
-        (sch ? ' · <button class="bt-link klein" data-schema="' + e + '">' + (schBezig ? "Schema: ga verder" : "Schema" + (schKlaar ? " ✓" : "")) + "</button>" : "") + "</div></div>" + knop + "</div>";
+        (sch ? ' · <button class="bt-link klein" data-schema="' + e + '">' + (function (w) { return schBezig ? w + ": ga verder" : w + (schKlaar ? " ✓" : ""); })(sch && sch.type === "berekening" ? "Berekening" : "Schema") + "</button>" : "") + "</div></div>" + knop + "</div>";
     }
     // Sleeptabellen (bijv. overzicht marktvormen) staan direct na hun hoofdstuk
     function tabellenNa(nr) { return (DATA.tabellen || []).filter(function (t) { return t.na_hoofdstuk === nr && !(perPar() && t.na_paragraaf); }).map(tabelRij).join(""); }
@@ -313,7 +313,7 @@
   // Gelijke teksten (bijv. "Homogeen") zijn uitwisselbaar: een kenmerk is goed als de tekst in die cel hoort.
   function tabelRij(t) {
     var gedaan = st.tabel && st.tabel[t.id];
-    var bezig = Object.keys((st.tabelStand || {})[t.id] || {}).length, totaal = t.rijen.length * t.kolommen.length;
+    var bezig = Object.keys((st.tabelStand || {})[t.id] || {}).length, totaal = t.rijen.length * (t.kolommen.length - (t.gegeven || []).length);
     var tekst = bezig ? "Je bent al begonnen: " + bezig + " van de " + totaal + " vakjes ingevuld." :
       gedaan ? "Helemaal goed gedaan. Oefen hem gerust nog een keer." : (t.kort || "Sleep de kenmerken naar de juiste marktvorm.");
     return '<div class="bt-hfst bt-tabelrij"><div class="bt-hfst-tekst"><div class="bt-hfst-naam">' + esc(t.titel) + "</div>" +
@@ -323,9 +323,10 @@
   }
   function tabelOefening(t) {
     s = null; actie = vink = null; sluitKnop(false);
-    var kaartjes = [];
-    t.rijen.forEach(function (r) { r.cellen.forEach(function (c) { kaartjes.push(c); }); });
-    kaartjes = schud(kaartjes.map(function (c, i) { return { id: i, tekst: c }; }));
+    // Kolommen in t.gegeven (bijv. een voorbeeld) staan er al: daar komen geen kaartjes voor.
+    var gegeven = t.gegeven || [], kaartjes = [], nr = 0;
+    t.rijen.forEach(function (r) { r.cellen.forEach(function (c, ci) { if (gegeven.indexOf(ci) < 0) kaartjes.push({ id: nr, tekst: c }); nr++; }); });
+    kaartjes = schud(kaartjes);
     // Eerder (deels) ingevulde tabel? Die komt terug. Per vakje "r-c": [kaartje-id, tekst]
     st.tabelStand = st.tabelStand || {};
     var stand = st.tabelStand[t.id] || {};
@@ -337,7 +338,10 @@
       st.tabelStand[t.id] = x; bewaar(); tabelVuil = true;
     };
     var gekozen = null;
-    var cel = function (ri, ci) { return '<div class="bt-cel" data-r="' + ri + '" data-c="' + ci + '"></div>'; };
+    var cel = function (ri, ci) {
+      if (gegeven.indexOf(ci) >= 0) return '<div class="bt-gcel">' + esc(t.rijen[ri].cellen[ci]) + "</div>";
+      return '<div class="bt-cel" data-r="' + ri + '" data-c="' + ci + '"></div>';
+    };
     doos.innerHTML = '<div class="bt-sleep">' +
       '<div class="bt-sessiebalk"><button class="bt-link" id="btTabelTerug">Stoppen</button><span class="bt-zacht klein"><span id="btTabelTeller"></span>' +
       (Object.keys(stand).length ? ' · <button class="bt-link" id="btTabelOpnieuw">Opnieuw beginnen</button>' : "") + "</span></div>" +
@@ -846,6 +850,8 @@
     if (window.ResizeObserver) new ResizeObserver(teken).observe(boom); else window.addEventListener("resize", teken);
   }
   function toonSchema(sc, daarna) {
+    if (sc.type === "keten") return toonKeten(sc, daarna);
+    if (sc.type === "berekening") return toonBerekening(sc, daarna);
     actie = vink = null; sluitKnop(false);
     var sleutels = Object.keys(sc.vakken), goedVak = {}, eersteKeer = null, bank = null, laatste = null;
     // Eerder (deels) ingevuld? Dan komt dat terug: getypte tekst, goede vakken en de woordenbank.
@@ -951,6 +957,281 @@
   }
 
   /* ---------------- foutmelding ---------------- */
+  /* ---------------- keten met keuzes (bijv. §2.4: wat gebeurt er als de rente daalt?) ---------------- */
+  // Zelfde opbouw als het boek: vakken met pijlen ertussen; in elk vak kiest de leerling meer/minder of stijgen/dalen.
+  // De stand gaat via st.schemaStand (vakken = gekozen woord, goed = goede vakken), net als bij de andere schema's.
+  function schemaBegin(sc, daarna, uitleg) {
+    actie = vink = null; sluitKnop(false);
+    st.schemaStand = st.schemaStand || {};
+    var stand = st.schemaStand[sc.id] || null;
+    return '<div class="bt-sessiebalk"><button class="bt-link" id="btStop">' + (daarna ? "Overslaan" : "Stoppen") + "</button>" +
+      (stand ? '<span class="bt-zacht klein"><button class="bt-link" id="btSchOpnieuw">Opnieuw beginnen</button></span>' : "") + "</div>" +
+      '<div class="bt-kaart bt-schema">' +
+      '<div class="bt-kaartkop"><span class="bt-typ">' + (sc.type === "berekening" ? "Berekening" : "Schema") + " · §" + esc(sc.paragraaf) + "</span></div>" +
+      '<div class="bt-begrip klein">' + esc(sc.titel) + "</div>" +
+      '<p class="bt-zacht">' + esc(sc.opdracht) + (uitleg ? " " + uitleg : "") + "</p>";
+  }
+  function schemaKnoppen(sc, daarna, opnieuwFn) {
+    document.getElementById("btStop").onclick = function () { if (daarna) daarna(); else { stuurStand(); overzicht(); } };
+    var opnieuw = document.getElementById("btSchOpnieuw");
+    if (opnieuw) opnieuw.onclick = function () { delete st.schemaStand[sc.id]; bewaar(); tabelVuil = true; opnieuwFn(); };
+  }
+  function schemaStandOpslaan(sc, x) {
+    if (!x.goed.length && !Object.keys(x.vakken).length) delete st.schemaStand[sc.id]; else st.schemaStand[sc.id] = x;
+    bewaar(); tabelVuil = true;
+  }
+  function schemaAf(sc, daarna, eersteKeer, totaal, tekst) {
+    st.schema = st.schema || {};
+    st.schema[sc.id] = { dag: vandaag(), eersteKeer: eersteKeer, van: totaal };
+    delete st.schemaStand[sc.id];
+    bewaar();
+    if (!daarna) stuurStand();
+    document.getElementById("btSchMelding").textContent = "";
+    var knopEl = document.getElementById("btVerder");
+    knopEl.insertAdjacentHTML("beforebegin", '<div class="bt-goed"><i></i>' + (tekst || "Schema compleet") + '</div><p class="bt-zacht">' +
+      (eersteKeer === totaal ? "Alles in één keer goed." : eersteKeer + " van de " + totaal + " vakken had je in één keer goed.") + "</p>");
+    knopEl.textContent = "Verder";
+    knopEl.onclick = function () { if (daarna) daarna(); else overzicht(); };
+    knopEl.focus();
+  }
+  // Pijlen van de rechterkant van het ene vak naar de linkerkant van het andere (opnieuw getekend als de breedte verandert).
+  function pijlenOpzij(doosEl, paren) {
+    var svg = doosEl.querySelector(".bt-kt-pijlen");
+    var teken = function () {
+      if (!document.body.contains(doosEl)) return;
+      var r0 = doosEl.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + r0.width + " " + r0.height);
+      svg.innerHTML = '<defs><marker id="ktPunt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#1C3A5E"/></marker></defs>' +
+        paren.map(function (p) {
+          var a = document.getElementById(p[0]).getBoundingClientRect(), b = document.getElementById(p[1]).getBoundingClientRect();
+          var x1 = a.right - r0.left + 3, y1 = a.top + a.height / 2 - r0.top, x2 = b.left - r0.left - 4, y2 = b.top + b.height / 2 - r0.top;
+          return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#1C3A5E" stroke-width="1.5" marker-end="url(#ktPunt)"/>';
+        }).join("");
+    };
+    teken();
+    if (window.ResizeObserver) new ResizeObserver(teken).observe(doosEl); else window.addEventListener("resize", teken);
+  }
+  function toonKeten(sc, daarna) {
+    var stand = (st.schemaStand || {})[sc.id] || null;
+    var keuze = function (k, a, b, hoofd) {
+      var w = function (x) { return hoofd ? x.charAt(0).toUpperCase() + x.slice(1) : x; };
+      return '<span class="bt-kz" data-v="' + k + '"><button type="button" data-w="' + a + '">' + w(a) + '</button><span aria-hidden="true">/</span>' +
+        '<button type="button" data-w="' + b + '">' + w(b) + "</button></span>";
+    };
+    var vakje = function (id, html, pos) { return '<div class="bt-kt-vak" id="' + id + '" style="' + pos + '">' + html + "</div>"; };
+    doos.innerHTML = schemaBegin(sc, daarna) +
+      '<div class="bt-kt-wrap"><div class="bt-kt" id="btKeten">' +
+      vakje("ktRente", "<b>Rente daalt</b>", "grid-column:1;grid-row:1/3") +
+      vakje("ktSpA", "Sparen wordt " + keuze("sparenAantr", "meer", "minder") + " aantrekkelijk", "grid-column:2;grid-row:1") +
+      vakje("ktLeA", "Lenen wordt " + keuze("lenenAantr", "meer", "minder") + " aantrekkelijk", "grid-column:2;grid-row:2") +
+      vakje("ktSp", keuze("sparen", "meer", "minder", true) + " sparen", "grid-column:3;grid-row:1") +
+      vakje("ktLe", keuze("lenen", "meer", "minder", true) + " lenen", "grid-column:3;grid-row:2") +
+      vakje("ktBest", keuze("besteden", "meer", "minder", true) + " besteden", "grid-column:4;grid-row:1/3") +
+      vakje("ktVraag", keuze("vraag", "meer", "minder", true) + " vraag naar producten", "grid-column:5;grid-row:1/3") +
+      vakje("ktPrijs", "Prijzen van producten " + keuze("prijzen", "stijgen", "dalen"), "grid-column:6;grid-row:1/3") +
+      '<svg class="bt-kt-pijlen" aria-hidden="true"></svg></div></div>' +
+      '<div class="bt-melding" id="btSchMelding"></div>' + knop("Controleer", "btVerder") + "</div>";
+    schemaKnoppen(sc, daarna, function () { toonKeten(sc, daarna); });
+    pijlenOpzij(document.getElementById("btKeten"), [["ktRente", "ktSpA"], ["ktRente", "ktLeA"], ["ktSpA", "ktSp"], ["ktLeA", "ktLe"],
+      ["ktSp", "ktBest"], ["ktLe", "ktBest"], ["ktBest", "ktVraag"], ["ktVraag", "ktPrijs"]]);
+    var sleutels = Object.keys(sc.vakken), gekozen = {}, goed = {}, eersteKeer = stand && typeof stand.eersteKeer === "number" ? stand.eersteKeer : null;
+    var groepen = [].slice.call(doos.querySelectorAll(".bt-kz"));
+    var toon = function (g) {
+      var k = g.dataset.v;
+      g.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("aan", gekozen[k] === b.dataset.w);
+        b.setAttribute("aria-pressed", gekozen[k] === b.dataset.w ? "true" : "false");
+        b.disabled = !!goed[k];
+      });
+      g.classList.toggle("goed", !!goed[k]);
+    };
+    var opslaan = function () { schemaStandOpslaan(sc, { vakken: gekozen, goed: Object.keys(goed), eersteKeer: eersteKeer }); };
+    if (stand) {
+      (stand.goed || []).forEach(function (k) { if (sc.vakken[k]) { goed[k] = true; gekozen[k] = sc.vakken[k].goed[0]; } });
+      Object.keys(stand.vakken || {}).forEach(function (k) { if (!goed[k]) gekozen[k] = stand.vakken[k]; });
+    }
+    groepen.forEach(function (g) {
+      toon(g);
+      g.querySelectorAll("button").forEach(function (b) {
+        b.onclick = function () { gekozen[g.dataset.v] = b.dataset.w; g.classList.remove("fout"); toon(g); opslaan(); };
+      });
+    });
+    document.getElementById("btVerder").onclick = function () {
+      var m = document.getElementById("btSchMelding");
+      var open = sleutels.filter(function (k) { return !gekozen[k]; });
+      if (open.length === sleutels.length) { m.textContent = "Kies eerst in elk vak een woord."; return; }
+      groepen.forEach(function (g) {
+        var k = g.dataset.v; if (goed[k]) return;
+        if (gekozen[k] === sc.vakken[k].goed[0]) goed[k] = true; else g.classList.add("fout");
+        toon(g);
+      });
+      var n = Object.keys(goed).length;
+      if (eersteKeer === null) eersteKeer = n;
+      if (n < sleutels.length) {
+        var nog = sleutels.length - n;
+        m.textContent = nog + (nog === 1 ? " vak klopt nog niet." : " vakken kloppen nog niet.") + " Verbeter de rode vakken. Volg de pijlen: wat is het gevolg van het vorige vak?";
+        opslaan(); return;
+      }
+      schemaAf(sc, daarna, eersteKeer, sleutels.length, "Schema compleet");
+    };
+  }
+
+  /* ---------------- berekening slepen en daarna uitrekenen (bijv. §3.1 consumentenprijs, §3.2 nettoresultaat) ---------------- */
+  // Stap 1: de leerling sleept de begrippen in de goede volgorde (de + en − staan er al bij, zoals in het boek).
+  // Stap 2 (pas als de volgorde klopt): twee rekenvoorbeelden. Bedragen typen zonder €-teken; 1.250 en 1250 zijn allebei goed.
+  function bedrag(t) {
+    var s = String(t || "").replace(/[€\s]/g, "").replace(/,-+$/, "").replace(/,$/, "");
+    if (!s) return NaN;
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");      // 1.250 of 1.250,50
+    s = s.replace(",", ".");
+    return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function toonBerekening(sc, daarna) {
+    var stand = (st.schemaStand || {})[sc.id] || null;
+    var regelKeys = sc.regels.map(function (r, i) { return "r" + i; });
+    var sleutels = Object.keys(sc.vakken), goed = {}, ingevuld = {}, eersteKeer = stand && typeof stand.eersteKeer === "number" ? stand.eersteKeer : null;
+    // In één keer goed telt per stap: de volgorde bij de eerste controle, de bedragen bij de eerste controle van de voorbeelden.
+    var rekenEerst = stand && typeof stand.rekenEerst === "number" ? stand.rekenEerst : null;
+    if (stand) {
+      (stand.goed || []).forEach(function (k) { if (sc.vakken[k]) goed[k] = true; });
+      Object.keys(stand.vakken || {}).forEach(function (k) { if (!goed[k]) ingevuld[k] = stand.vakken[k]; });
+    }
+    var volgordeGoed = function () { return regelKeys.every(function (k) { return goed[k]; }); };
+    doos.innerHTML = schemaBegin(sc, daarna) +
+      '<div class="bt-bk">' + sc.regels.map(function (r, i) {
+        return '<div class="bt-bk-regel' + (r.teken ? " streep" : "") + '"><div class="bt-bk-slot" data-v="r' + i + '"></div><span class="bt-bk-teken">' + (r.teken || "") + "</span></div>";
+      }).join("") + "</div>" +
+      '<div class="bt-bak bt-bk-bak" id="btBkBak"></div>' +
+      '<div id="btBkVb"></div>' +
+      '<div class="bt-melding" id="btSchMelding"></div>' + knop("Controleer", "btVerder") + "</div>";
+    schemaKnoppen(sc, daarna, function () { toonBerekening(sc, daarna); });
+    var bak = document.getElementById("btBkBak"), gekozenK = null;
+    var opslaan = function () {
+      var x = { vakken: {}, goed: Object.keys(goed), eersteKeer: eersteKeer, rekenEerst: rekenEerst };
+      doos.querySelectorAll(".bt-bk-slot").forEach(function (s) { var k = s.querySelector(".bt-kaartje"); if (k && !goed[s.dataset.v]) x.vakken[s.dataset.v] = k.textContent; });
+      doos.querySelectorAll(".bt-bk-in").forEach(function (v) { if (v.value.trim() && !goed[v.dataset.v]) x.vakken[v.dataset.v] = v.value; });
+      schemaStandOpslaan(sc, x);
+    };
+    var maak = function (tekst) {
+      var el = document.createElement("button");
+      el.type = "button"; el.className = "bt-kaartje"; el.textContent = tekst; el.draggable = true;
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", tekst); el.classList.add("sleept"); });
+      el.addEventListener("dragend", function () { el.classList.remove("sleept"); });
+      el.addEventListener("click", function (e) {
+        e.stopPropagation(); if (el.disabled) return;
+        if (el.parentNode !== bak) { naarBak(el); return; }
+        if (gekozenK === el) { el.classList.remove("gekozen"); gekozenK = null; return; }
+        if (gekozenK) gekozenK.classList.remove("gekozen");
+        gekozenK = el; el.classList.add("gekozen");
+      });
+      return el;
+    };
+    var naarBak = function (el) { var s = el.parentNode; el.classList.remove("gekozen"); bak.appendChild(el); if (s && s.classList) s.classList.remove("fout"); opslaan(); };
+    var zet = function (el, slot) {
+      if (goed[slot.dataset.v]) return;
+      var oud = slot.querySelector(".bt-kaartje"); if (oud && oud !== el) naarBak(oud);
+      var van = el.parentNode; if (van && van.classList) van.classList.remove("fout");
+      el.classList.remove("gekozen"); slot.classList.remove("fout"); slot.appendChild(el); gekozenK = null;
+      document.getElementById("btSchMelding").textContent = ""; opslaan();
+    };
+    var slots = [].slice.call(doos.querySelectorAll(".bt-bk-slot"));
+    schud(sc.regels.map(function (r) { return r.tekst; })).forEach(function (w) { bak.appendChild(maak(w)); });
+    // terugzetten: goede vakken vast, andere kaartjes op de plek waar ze lagen
+    slots.forEach(function (s) {
+      var k = s.dataset.v, w = goed[k] ? sc.vakken[k].goed[0] : ingevuld[k];
+      if (!w) return;
+      var el = [].slice.call(bak.querySelectorAll(".bt-kaartje")).filter(function (x) { return x.textContent === w; })[0];
+      if (!el) return;
+      s.appendChild(el);
+      if (goed[k]) { s.classList.add("goed"); el.disabled = true; el.draggable = false; }
+    });
+    slots.forEach(function (s) {
+      s.addEventListener("dragover", function (e) { e.preventDefault(); s.classList.add("over"); });
+      s.addEventListener("dragleave", function () { s.classList.remove("over"); });
+      s.addEventListener("drop", function (e) {
+        e.preventDefault(); s.classList.remove("over");
+        var w = e.dataTransfer.getData("text/plain");
+        var el = [].slice.call(doos.querySelectorAll(".bt-bk .bt-kaartje, .bt-bk-bak .bt-kaartje")).filter(function (x) { return x.textContent === w && !x.disabled; })[0];
+        if (el) zet(el, s);
+      });
+      s.addEventListener("click", function () { if (gekozenK) zet(gekozenK, s); });
+    });
+    bak.addEventListener("dragover", function (e) { e.preventDefault(); });
+    bak.addEventListener("drop", function (e) {
+      e.preventDefault(); var w = e.dataTransfer.getData("text/plain");
+      var el = [].slice.call(doos.querySelectorAll(".bt-bk .bt-kaartje")).filter(function (x) { return x.textContent === w && !x.disabled; })[0]; if (el) naarBak(el);
+    });
+    var toonVoorbeelden = function () {
+      bak.style.display = "none";
+      var vb = document.getElementById("btBkVb");
+      vb.innerHTML = '<p class="bt-zacht bt-bk-intro">De volgorde klopt. Reken nu deze twee voorbeelden uit. Het €-teken hoef je niet te typen.</p>' +
+        sc.voorbeelden.map(function (v, vi) {
+          return '<div class="bt-bk-vb"><div class="bt-bk-vbtitel">' + esc(v.titel) + '</div><p class="bt-bk-uitleg">' + esc(v.uitleg) + "</p>" +
+            '<div class="bt-bk-tabel">' + v.regels.map(function (r, ri) {
+              var k = "v" + vi + "-" + ri;
+              var waarde = r.gegeven ? '<span class="bt-bk-gegeven">' + esc(r.bedrag) + "</span>" :
+                '<input class="bt-bk-in" data-v="' + k + '" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + esc(r.label) + '">';
+              return '<div class="bt-bk-rij' + (r.teken ? " streep" : "") + '"><span class="bt-bk-label">' + esc(r.label) + '</span><span class="bt-bk-euro">€</span>' +
+                waarde + '<span class="bt-bk-teken">' + (r.teken || "") + "</span></div>";
+            }).join("") + "</div></div>";
+        }).join("");
+      var velden = [].slice.call(vb.querySelectorAll(".bt-bk-in"));
+      velden.forEach(function (v, i) {
+        var k = v.dataset.v;
+        if (goed[k]) { v.value = sc.vakken[k].goed[0]; v.disabled = true; v.classList.add("goed"); }
+        else if (ingevuld[k]) v.value = ingevuld[k];
+        v.addEventListener("input", function () { v.classList.remove("fout"); opslaan(); });
+        v.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter") return; e.preventDefault();
+          var volgend = velden.slice(i + 1).filter(function (x) { return !x.disabled; })[0];
+          if (volgend) volgend.focus(); else document.getElementById("btVerder").click();
+        });
+      });
+      var eerste = velden.filter(function (x) { return !x.disabled && !x.value.trim(); })[0];
+      if (eerste) eerste.focus();
+    };
+    if (volgordeGoed()) toonVoorbeelden();
+    document.getElementById("btVerder").onclick = function () {
+      var m = document.getElementById("btSchMelding");
+      if (!volgordeGoed()) {
+        var vol = slots.filter(function (s) { return s.querySelector(".bt-kaartje"); });
+        if (!vol.length) { m.textContent = "Sleep eerst de begrippen naar de vakken."; return; }
+        slots.forEach(function (s) {
+          var k = s.dataset.v, el = s.querySelector(".bt-kaartje"); if (goed[k] || !el) return;
+          if (el.textContent === sc.vakken[k].goed[0]) { goed[k] = true; s.classList.add("goed"); el.disabled = true; el.draggable = false; }
+          else s.classList.add("fout");
+        });
+        if (eersteKeer === null) eersteKeer = regelKeys.filter(function (k) { return goed[k]; }).length;
+        opslaan();
+        if (!volgordeGoed()) {
+          var nog = regelKeys.filter(function (k) { return !goed[k]; }).length;
+          m.textContent = nog + (nog === 1 ? " vak klopt nog niet." : " vakken kloppen nog niet.") + " Klik op een rood vak om het begrip terug te zetten.";
+          return;
+        }
+        m.textContent = ""; toonVoorbeelden(); return;
+      }
+      var velden = [].slice.call(doos.querySelectorAll(".bt-bk-in"));
+      var leeg = velden.filter(function (v) { return !v.disabled && !v.value.trim(); });
+      if (leeg.length === velden.filter(function (v) { return !v.disabled; }).length && leeg.length) { m.textContent = "Vul eerst de bedragen in."; leeg[0].focus(); return; }
+      velden.forEach(function (v) {
+        var k = v.dataset.v; if (goed[k]) return;
+        if (Math.abs(bedrag(v.value) - bedrag(sc.vakken[k].goed[0])) < 0.005) { goed[k] = true; v.value = sc.vakken[k].goed[0]; v.disabled = true; v.classList.add("goed"); v.classList.remove("fout"); }
+        else if (v.value.trim()) v.classList.add("fout");
+      });
+      var n = Object.keys(goed).length;
+      if (eersteKeer === null) eersteKeer = regelKeys.length;
+      if (rekenEerst === null) rekenEerst = n - regelKeys.length;
+      if (n < sleutels.length) {
+        var nog = sleutels.length - n;
+        m.textContent = nog + (nog === 1 ? " bedrag klopt nog niet of is nog leeg." : " bedragen kloppen nog niet of zijn nog leeg.") + " Kijk naar de + en de −: tel je op of trek je af?";
+        opslaan();
+        var f = velden.filter(function (v) { return !v.disabled; })[0]; if (f) f.focus();
+        return;
+      }
+      schemaAf(sc, daarna, eersteKeer + rekenEerst, sleutels.length, "Berekening compleet");
+    };
+  }
   function koppelMeld(b, getypt) {
     var k = doos.querySelector("[data-meld]"); if (!k) return;
     k.onclick = function () {

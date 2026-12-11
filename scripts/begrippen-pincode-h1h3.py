@@ -1,6 +1,7 @@
 # Bouwt begrippen-PIN-H1.json, begrippen-PIN-H2.json en begrippen-PIN-H3.json (Pincode 4, 4 mavo) voor de begrippentrainer.
 # Draaien vanuit de hoofdmap van de repo: python3 scripts/begrippen-pincode-h1h3.py
 # Bron: Leerdoelen en begrippen 4 mavo (begrippenlijst). Paragraafindeling volgens onderwerpen-PIN.json (gekoppeld aan het boek).
+# Voorkennis (Weet je het nog?) en de paragraafindeling zijn gecontroleerd met de begrippenpagina's van het boek (p. 27, 61 en 95).
 # Groen gemarkeerd in de lijst = staat niet als begrip in het boek (nietInBoek).
 # Waar de definitie in de lijst rondliep, een tikfout had of te vaag was, is hij herschreven (zie de lijst met wijzigingen in de PR).
 import json, sys, re
@@ -191,7 +192,7 @@ H1 = [
     "Hoe meer behoeften je kunt vervullen, hoe hoger je welvaart."),
   B("1.3", "Brede welvaart", "Welvaart waarbij ook wordt gekeken naar de kwaliteit van leven.",
     [E("kwaliteit van leven", ["kwaliteit", "geluk", "gezond", "veilig", "vrije tijd", "milieu", "welzijn", "tevreden", "liefde", "niet alleen geld", "meer dan geld"])],
-    "Ook zaken als gezondheid, veiligheid, vrije tijd en een schoon milieu tellen mee."),
+    "Ook je welzijn telt mee: gezondheid, veiligheid, vrije tijd en een schoon milieu."),
   B("1.3", "Indexcijfer", "Getal dat de verandering laat zien ten opzichte van een basisjaar, dat altijd 100 is.",
     [E("verandering", ["verander", "stijging", "daling", "ontwikkeling", "procent", "vergelijk"]),
      E("basisjaar", ["basisjaar", "basis", "100", "vorig jaar", "beginjaar"])],
@@ -582,10 +583,96 @@ H3 = [
     "Bijvoorbeeld: samen de prijs hoog houden. De ACM kan dan een boete geven."),
 ]
 
+# Voorkennis: begrippen die het boek op "Weet je het nog?" uitlegt (p. 8, 42 en 76) en niet in de begrippenlijst van een paragraaf zet.
+# Die komen in een eigen blok "Voorkennis" (paragraaf x.0), net als bij H4, H5 en H6.
+VOORKENNIS = {
+  1: ["Behoeften", "Primaire behoeften", "Secundaire behoeften", "Commerciële beïnvloeding", "Sociale beïnvloeding", "Marketing",
+      "Commerciële reclame", "Informatieve reclame", "Merkreclame", "Ideële reclame", "Zelfvoorziening"],
+  2: ["Sparen", "Lenen", "Krediet", "Aflossen", "Kredietkosten", "Directe ruil", "Indirecte ruil", "Chartaal geld", "Giraal geld",
+      "Elektronisch betalen", "Saldo", "Debetsaldo", "Creditsaldo"],
+  3: ["Produceren", "Brutowinstopslag", "Btw", "Consumentenprijs", "Afzet", "Nettoresultaat", "Concrete markt", "Abstracte markt", "Vraag", "Aanbod"],
+}
+for nr, lijst in ((1, H1), (2, H2), (3, H3)):
+    namen = [b["begrip"] for b in lijst]
+    for v in VOORKENNIS[nr]:
+        assert v in namen, v
+    for b in lijst:
+        if b["begrip"] in VOORKENNIS[nr]:
+            b["paragraaf"] = "%d.0" % nr
+
+# Invulopdrachten aan het eind van een paragraaf. "vakken" bevat alle antwoorden (ook voor de voortgangscode).
+def keten():
+    k = {}
+    for sleutel, goed in (("sparenAantr", "minder"), ("sparen", "minder"), ("lenenAantr", "meer"), ("lenen", "meer"),
+                          ("besteden", "meer"), ("vraag", "meer"), ("prijzen", "stijgen")):
+        k[sleutel] = {"goed": [goed]}
+    return k
+
+def berekening(id, par, titel, regels, voorbeelden, opdracht):
+    vakken = {}
+    for i, r in enumerate(regels):
+        vakken["r%d" % i] = {"goed": [r["tekst"]]}
+    for vi, v in enumerate(voorbeelden):
+        for ri, r in enumerate(v["regels"]):
+            if not r.get("gegeven"):
+                vakken["v%d-%d" % (vi, ri)] = {"goed": [r["bedrag"]]}
+    return {"id": id, "paragraaf": par, "type": "berekening", "titel": titel, "opdracht": opdracht,
+            "regels": regels, "voorbeelden": voorbeelden, "vakken": vakken}
+
+def check(v, stappen):
+    # controleer de rekenvoorbeelden: elke regel met teken volgt uit de vorige
+    bedragen = [float(r["bedrag"].replace(".", "").replace(",", ".")) for r in v["regels"]]
+    for i, op in stappen:
+        verwacht = bedragen[i - 2] + bedragen[i - 1] if op == "+" else bedragen[i - 2] - bedragen[i - 1]
+        assert abs(verwacht - bedragen[i]) < 0.005, (v["titel"], i, verwacht, bedragen[i])
+
+SCHEMAS = {
+  2: [{"id": "schema-2-4", "paragraaf": "2.4", "type": "keten", "titel": "Wat gebeurt er als de rente daalt?",
+       "opdracht": "Kies in elk vak het goede woord.", "vakken": keten()}],
+  3: [
+    berekening("schema-3-1", "3.1", "Van inkoopprijs naar consumentenprijs",
+      [{"tekst": "Inkoopprijs"}, {"tekst": "Brutowinstopslag", "teken": "+"}, {"tekst": "Verkoopprijs"}, {"tekst": "Btw", "teken": "+"}, {"tekst": "Consumentenprijs"}],
+      [{"titel": "Voorbeeld 1: een winkel verkoopt koptelefoons", "uitleg": "De inkoopprijs is € 200. De brutowinstopslag is 50% van de inkoopprijs. Het btw-tarief is 21%.",
+        "regels": [{"label": "Inkoopprijs", "bedrag": "200", "gegeven": True}, {"label": "Brutowinstopslag (50%)", "bedrag": "100", "teken": "+"},
+                   {"label": "Verkoopprijs", "bedrag": "300"}, {"label": "Btw (21%)", "bedrag": "63", "teken": "+"}, {"label": "Consumentenprijs", "bedrag": "363"}]},
+       {"titel": "Voorbeeld 2: een cateraar levert het eten voor een feest", "uitleg": "De klant betaalt € 2.180. Het btw-tarief is 9%. De brutowinstopslag is 60% van de inkoopprijs. Reken terug van onder naar boven.",
+        "regels": [{"label": "Inkoopprijs", "bedrag": "1.250"}, {"label": "Brutowinstopslag (60%)", "bedrag": "750", "teken": "+"},
+                   {"label": "Verkoopprijs", "bedrag": "2.000"}, {"label": "Btw (9%)", "bedrag": "180", "teken": "+"}, {"label": "Consumentenprijs", "bedrag": "2.180", "gegeven": True}]}],
+      "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit."),
+    berekening("schema-3-2", "3.2", "Van omzet naar nettoresultaat",
+      [{"tekst": "Omzet"}, {"tekst": "Inkoopwaarde", "teken": "−"}, {"tekst": "Brutowinst"}, {"tekst": "Bedrijfskosten", "teken": "−"}, {"tekst": "Nettoresultaat"}],
+      [{"titel": "Voorbeeld 1: een fietsenwinkel", "uitleg": "De winkel verkoopt dit jaar 120 fietsen voor € 500 per stuk (zonder btw). De inkoopprijs is € 300 per fiets. De bedrijfskosten zijn € 15.000.",
+        "regels": [{"label": "Omzet", "bedrag": "60.000"}, {"label": "Inkoopwaarde", "bedrag": "36.000", "teken": "−"},
+                   {"label": "Brutowinst", "bedrag": "24.000"}, {"label": "Bedrijfskosten", "bedrag": "15.000", "teken": "−", "gegeven": True}, {"label": "Nettoresultaat", "bedrag": "9.000"}]},
+       {"titel": "Voorbeeld 2: een kledingwinkel", "uitleg": "Het nettoresultaat is € 8.000. De bedrijfskosten zijn € 22.000 en de inkoopwaarde is € 50.000. Reken terug van onder naar boven.",
+        "regels": [{"label": "Omzet", "bedrag": "80.000"}, {"label": "Inkoopwaarde", "bedrag": "50.000", "teken": "−", "gegeven": True},
+                   {"label": "Brutowinst", "bedrag": "30.000"}, {"label": "Bedrijfskosten", "bedrag": "22.000", "teken": "−", "gegeven": True}, {"label": "Nettoresultaat", "bedrag": "8.000", "gegeven": True}]}],
+      "Sleep de begrippen in de goede volgorde. Daarna reken je twee voorbeelden uit."),
+  ],
+}
+for sc in SCHEMAS[3]:
+    for v in sc["voorbeelden"]:
+        check(v, [(2, sc["regels"][1]["teken"].replace("−", "-")), (4, sc["regels"][3]["teken"].replace("−", "-"))])
+
+TABELLEN = {3: [{
+  "id": "marktvormen-4m", "na_hoofdstuk": 3, "na_paragraaf": "3.4",
+  "titel": "Overzicht marktvormen",
+  "kort": "Sleep het type product en het aantal aanbieders naar de juiste marktvorm.", "rijkop": "Marktvorm",
+  "uitleg": "De marktvorm en een voorbeeld staan er al. Sleep het type product en het aantal aanbieders naar het goede vakje. Je kunt ook op een kaartje klikken en daarna op een vakje.",
+  "kolommen": ["Voorbeeld", "Type product", "Aantal aanbieders"], "gegeven": [0],
+  "rijen": [
+    {"kop": "Volkomen concurrentie", "cellen": ["Graan", "Homogeen", "Veel"]},
+    {"kop": "Monopolistische concurrentie", "cellen": ["Restaurants", "Heterogeen", "Veel"]},
+    {"kop": "Oligopolie", "cellen": ["Smartphones", "Heterogeen", "Weinig"]},
+    {"kop": "Oligopolie", "cellen": ["Elektriciteit", "Homogeen", "Weinig"]},
+    {"kop": "Monopolie", "cellen": ["Spoorlijnen", "Geen keuze uit andere aanbieders", "Eén"]},
+  ],
+}]}
+
 HOOFDSTUKKEN = {
-  1: ("Inkomen en welvaart", [("1.1", "Hoe besteed jij je geld?"), ("1.2", "Niet ieder inkomen is hetzelfde"), ("1.3", "Wat bepaalt je welvaart?"), ("1.4", "Help, de prijzen stijgen!")], H1),
-  2: ("Geld genoeg?", [("2.1", "Hoe geef jij je geld uit?"), ("2.2", "Ga je sparen of beleggen?"), ("2.3", "Wie leent maakt schulden"), ("2.4", "Geld moet rollen!")], H2),
-  3: ("Ben jij ondernemend?", [("3.1", "Wat zijn de kosten?"), ("3.2", "Wat levert het op?"), ("3.3", "Vraag en aanbod"), ("3.4", "Macht op de markt?")], H3),
+  1: ("Inkomen en welvaart", [("1.0", "Weet je het nog?"), ("1.1", "Hoe besteed jij je geld?"), ("1.2", "Niet ieder inkomen is hetzelfde"), ("1.3", "Wat bepaalt je welvaart?"), ("1.4", "Help, de prijzen stijgen!")], H1),
+  2: ("Geld genoeg?", [("2.0", "Weet je het nog?"), ("2.1", "Hoe geef jij je geld uit?"), ("2.2", "Ga je sparen of beleggen?"), ("2.3", "Wie leent maakt schulden"), ("2.4", "Geld moet rollen!")], H2),
+  3: ("Ben jij ondernemend?", [("3.0", "Weet je het nog?"), ("3.1", "Wat zijn de kosten?"), ("3.2", "Wat levert het op?"), ("3.3", "Vraag en aanbod"), ("3.4", "Macht op de markt?")], H3),
 }
 
 from collections import Counter
@@ -598,9 +685,9 @@ for nr, (titel, pars, lijst) in HOOFDSTUKKEN.items():
     assert len(ids) == len(set(ids)), ("dubbele id", [x for x in ids if ids.count(x) > 1])
     data = {
       "module": "PIN-H%d" % nr, "titel": titel, "label": "Hoofdstuk %d" % nr, "klas": "4 mavo", "typfouten": "ruim",
-      "hoofdstukken": [{"nr": nr, "titel": titel, "paragrafen": [{"nr": p, "titel": t} for p, t in pars]}],
+      "hoofdstukken": [{"nr": nr, "titel": titel, "paragrafen": [dict({"nr": p, "titel": t}, **({"voorkennis": True} if p.endswith(".0") else {})) for p, t in pars]}],
       "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
-      "begrippen": lijst, "tabellen": [],
+      "begrippen": lijst, "schemas": SCHEMAS.get(nr, []), "tabellen": TABELLEN.get(nr, []),
     }
     out = "begrippen-PIN-H%d.json" % nr
     json.dump(data, open(out, "w"), ensure_ascii=False, indent=1)

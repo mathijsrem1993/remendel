@@ -990,3 +990,43 @@ textarea.bt-invoer { min-height: 96px; }
 .bt-cel.fout .bt-kaartje { color: #8a3d22; }
 .bt-kaartje:disabled { cursor: default; }
 .bt-door-knop { display: block; margin-top: 10px; }
+.bt-gcel { font-size: 14px; color: var(--inkt); background: #FBF4C6; border-radius: 12px; padding: 10px; display: flex; align-items: center; }
+/* Keten met keuzes (zoals het boek: vakken met pijlen ertussen) */
+.bt-kt-wrap { overflow-x: auto; margin: 16px 0 14px; }
+.bt-kt { position: relative; display: grid; grid-template-columns: 0.62fr repeat(5, 1fr); grid-template-rows: auto auto; column-gap: 24px; row-gap: 28px; align-items: center; min-width: 760px; padding: 6px 4px; }
+.bt-kt-vak { position: relative; z-index: 1; background: #fff; border: 1.5px solid var(--mist-rand-hover); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 14px; line-height: 1.55; color: var(--inkt); }
+#ktRente { background: var(--mist); border-color: var(--mist); font-size: 15.5px; }
+.bt-kt-pijlen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.bt-kz { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; border-radius: 9px; padding: 1px 2px; }
+.bt-kz > span { color: var(--tekst); font-size: 13px; }
+.bt-kz button { font: inherit; font-size: 13.5px; font-style: italic; color: var(--inkt); background: #FFF8F4; border: 1.5px dashed var(--terra); border-radius: 8px; padding: 1px 6px; cursor: pointer; }
+.bt-kz button:hover { border-style: solid; }
+.bt-kz button.aan { background: var(--inkt); color: #fff; border: 1.5px solid var(--inkt); font-style: normal; }
+.bt-kz.fout button.aan { background: var(--terra); border-color: var(--terra); }
+.bt-kz.goed button { border-color: transparent; background: transparent; cursor: default; color: var(--tekst); opacity: .55; }
+.bt-kz.goed button.aan { background: #E3F1E9; color: #24573F; border: 1.5px solid #3C8A65; opacity: 1; }
+/* Berekening slepen en uitrekenen (geel kader zoals in het boek) */
+.bt-bk { background: #FBF4C6; border-radius: 14px; padding: 12px 16px; max-width: 360px; margin: 16px 0 12px; }
+.bt-bk-regel { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+.bt-bk-regel.streep { border-bottom: 2px solid var(--inkt); margin-bottom: 4px; }
+.bt-bk-slot { flex: 1; min-height: 40px; border: 1.5px dashed #B9A85A; border-radius: 10px; background: rgba(255,255,255,.65); display: flex; align-items: stretch; cursor: pointer; }
+.bt-bk-slot.over { background: #fff; border-color: var(--inkt); }
+.bt-bk-slot.goed { border: 1.5px solid #3d7a52; background: #eef6f0; }
+.bt-bk-slot.fout { border: 1.5px solid var(--terra); background: #fbeee8; }
+.bt-bk-slot .bt-kaartje { width: 100%; box-shadow: none; border: none; background: transparent; font-weight: 600; font-size: 14.5px; }
+.bt-bk-slot.goed .bt-kaartje { color: #2c5a3c; }
+.bt-bk-teken { width: 14px; font-size: 18px; font-weight: 700; color: var(--inkt); text-align: center; }
+.bt-bk-bak:empty::before { content: "Alle begrippen staan in het kader. Klik op Controleer."; }
+.bt-bk-intro { margin: 4px 0 10px; }
+.bt-bk-vb { background: var(--mist); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.bt-bk-vbtitel { font-weight: 600; color: var(--inkt); font-size: 15px; }
+.bt-bk-uitleg { font-size: 14.5px; color: var(--tekst); margin: 4px 0 10px; }
+.bt-bk-tabel { background: #fff; border-radius: 12px; padding: 8px 14px; max-width: 430px; }
+.bt-bk-rij { display: grid; grid-template-columns: 1fr 16px 120px 16px; align-items: center; gap: 6px; padding: 4px 0; font-size: 14.5px; color: var(--inkt); }
+.bt-bk-rij.streep { border-bottom: 1.5px solid var(--inkt); }
+.bt-bk-euro { color: var(--tekst); text-align: right; }
+.bt-bk-gegeven { font-weight: 600; padding: 6px 8px; text-align: right; }
+.bt-bk-in { font: inherit; font-weight: 600; color: var(--inkt); width: 100%; text-align: right; border: 1.5px dashed var(--terra); border-radius: 8px; background: #FFF8F4; padding: 5px 8px; outline: none; }
+.bt-bk-in:focus { border-style: solid; border-color: var(--inkt); background: #fff; }
+.bt-bk-in.goed { border: 1.5px solid #3C8A65; background: #E3F1E9; color: #24573F; }
+.bt-bk-in.fout { border: 1.5px solid var(--terra); background: #FBE9E1; }
