@@ -259,21 +259,24 @@
       (nogNiets ? "" : '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>')) :
       '<button class="bt-link" id="btMeeKnop">Voortgang meenemen</button>';
     doos.innerHTML =
-      '<p class="bt-zacht bt-stap1">Begrippen kennen is stap 1. In de toets gebruik je ze in een nieuwe situatie.</p>' +
-      (nogNiets ? '<p class="bt-zacht bt-intro">Je ziet een begrip, zegt de definitie en kijkt of je hem goed had. Een begrip is geleerd als je het op twee dagen goed hebt.</p>' : "") +
+      // Bovenaan: waarom oefenen met opdrachten belangrijk is, met de knop Opdrachten op één lijn met de knoppen Oefenen.
+      '<div class="bt-stap1"><p class="bt-zacht">Hier met de begrippen oefenen is de eerste stap. Tijdens de toets moet je ze in een nieuwe situatie gebruiken. ' +
+      "Maak vooral ook opdrachten met de begrippen " + (heeftOefenboekje() || DATA.begrippen.some(function (x) { return aanb(x).some(function (o) { return /^Oefenboekje/.test(o.ref); }); }) ? "in het oefenboekje en het boek" : "in het boek") +
+      '. Klik op de knop om te zien welke opdrachten je kunt maken.</p>' +
+      '<button class="rm-cta bt-licht" id="btOpgKnop">Opdrachten <span class="rm-arrow" aria-hidden="true">→</span></button></div>' +
       (balk ? '<div class="bt-ophaal"><label for="btNrIn">Al eerder geoefend? Vul je nummer in.</label>' +
         '<input class="bt-invoer bt-codeveld" id="btNrIn" placeholder="12345" inputmode="numeric" autocomplete="off" maxlength="5">' +
         '<button class="rm-cta bt-licht" id="btNrOphalen">Ophalen</button><div class="bt-melding" id="btNrInMelding"></div></div>' : "") +
       '<div class="bt-hfsten">' + rijen + "</div>" +
-      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button><button class="bt-link" id="btOpgKnop">Opgaven bij de begrippen</button>' + nrLink + "</div>" +
+      '<div class="bt-links"><button class="bt-link" id="btUitlegKnop">Hoe werkt het?</button>' + nrLink + "</div>" +
       '<div class="bt-uitleg" id="btUitleg" hidden>' +
       "<p><b>Zo werkt het.</b> Je ziet een begrip en zegt de definitie in je hoofd of hardop. Daarna vink je aan welke onderdelen je wist. Soms typ je de definitie.</p>" +
       "<p><b>Iets gemist?</b> Dan schrijf je de definitie over uit je hoofd. Het begrip komt later nog een keer terug.</p>" +
       "<p><b>Geleerd.</b> Heb je een begrip op twee verschillende dagen direct goed, dan heb je het geleerd. Daarna oefen je het in de opgaven.</p>" +
-      "<p><b>Opgaven bij de begrippen.</b> Hier staan per begrip een paar opgaven waarin je het begrip toepast. Het is geen overzicht van alle stof: maak ook de andere opgaven die je docent opgeeft.</p>" +
+      "<p><b>Opdrachten.</b> Met de knop Opdrachten zie je per begrip een paar opgaven waarin je het begrip toepast. Het is geen overzicht van alle stof: maak ook de andere opgaven die je docent opgeeft.</p>" +
       (perPar() && DATA.hoofdstukken.some(function (h) { return (h.paragrafen || []).some(function (p) { return p.voorkennis; }); }) ?
         "<p><b>Voorkennis.</b> Deze begrippen ken je al uit klas 2 of 3. Weet je ze nog goed? Dan kun je dit blok overslaan.</p>" : "") +
-      (perPar() && (DATA.schemas || []).length ? "<p><b>Schema.</b> Bij sommige paragrafen vul je aan het eind een schema in. Zo zie je hoe de begrippen samenhangen.</p>" : "") +
+      (perPar() && (DATA.schemas || []).length ? "<p><b>Extra opdrachten.</b> Na sommige paragrafen staat een extra opdracht, zoals een schema of een berekening. Zo zie je hoe de begrippen samenhangen.</p>" : "") +
       (DATA.begrippen.some(function (b) { return b.nietInBoek; }) ? "<p><b>Niet in je boek.</b> Sommige begrippen staan niet in je boek. Je moet ze wel kennen voor de SE's en het examen.</p>" : "") +
       (online() ? "<p><b>Andere computer?</b> Na je eerste oefenronde krijg je een nummer. Vul dat in op een andere computer, dan gaat je voortgang mee.</p>" :
         "<p><b>Andere computer?</b> Klik op Voortgang meenemen. Je krijgt een code die je op een andere computer invult.</p>") +
@@ -461,7 +464,7 @@
   function heeftOefenboekje() { return DATA.begrippen.some(function (b) { return b.opgaven && b.opgaven.oefenboekje && b.opgaven.oefenboekje.length; }); }
   // Welke opgaven horen bij de begrippen die je nog niet hebt geleerd?
   function opgavenDialoog() {
-    if (!window.jspdf) return dialoog("<h3>Opgaven bij de begrippen</h3><p>De pdf kan nu niet worden gemaakt. Probeer het later opnieuw.</p>", [["Sluiten", "", null]]);
+    if (!window.jspdf) return dialoog("<h3>Opdrachten bij de begrippen</h3><p>De pdf kan nu niet worden gemaakt. Probeer het later opnieuw.</p>", [["Sluiten", "", null]]);
     opgavenPdf();
   }
   // Pdf: per hoofdstuk of paragraaf alle begrippen, met bij elk begrip 2 à 3 opgaven om het toe te passen
@@ -469,7 +472,7 @@
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     var L = 20, B = 170, y = 24;
     function ruimte(h) { if (y + h > 282) { doc.addPage(); y = 22; } }
-    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Opgaven bij de begrippen", L, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text("Opdrachten bij de begrippen", L, y); y += 7;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(70);
     doc.text("Economie " + (DATA.klas || "4 havo") + " · " + moduleNr() + ": " + titelNu(), L, y); y += 9;
     doc.setTextColor(0); doc.setFontSize(10.5);
@@ -747,7 +750,6 @@
   function einde() {
     if (!s) return overzicht();
     // Hele paragraaf geoefend en is er een schema? Dan eerst het schema, daarna het eindscherm.
-    if (!s.schemaGehad && s.klaar.length === s.totaal && schemaVan(s.h)) { s.schemaGehad = true; return toonSchema(schemaVan(s.h), einde); }
     var nieuwNr = online() && !st.nummer;
     if (online() && st.nummer) stuurStand();
     var h = s.h, lijst = inEenheid(h);
