@@ -2073,14 +2073,15 @@
     },
     {
      "titel": "Voorbeeld 2: een cateraar levert het eten voor een feest",
-     "uitleg": "De klant betaalt € 2.180. Het btw-tarief is 9%. De brutowinstopslag is 60% van de inkoopprijs. Reken terug van onder naar boven.",
+     "uitleg": "De klant betaalt € 2.180. Het btw-tarief is 9%. De cateraar kocht het eten in voor € 1.250. Reken eerst terug naar de verkoopprijs.",
      "regels": [
       {
        "label": "Inkoopprijs",
-       "bedrag": "1.250"
+       "bedrag": "1.250",
+       "gegeven": true
       },
       {
-       "label": "Brutowinstopslag (60%)",
+       "label": "Brutowinstopslag",
        "bedrag": "750",
        "teken": "+"
       },
@@ -2145,11 +2146,6 @@
     "v0-4": {
      "goed": [
       "363"
-     ]
-    },
-    "v1-0": {
-     "goed": [
-      "1.250"
      ]
     },
     "v1-1": {
