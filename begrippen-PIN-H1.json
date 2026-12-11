@@ -1,0 +1,2400 @@
+{
+ "module": "PIN-H1",
+ "titel": "Inkomen en welvaart",
+ "label": "Hoofdstuk 1",
+ "klas": "4 mavo",
+ "typfouten": "ruim",
+ "hoofdstukken": [
+  {
+   "nr": 1,
+   "titel": "Inkomen en welvaart",
+   "paragrafen": [
+    {
+     "nr": "1.1",
+     "titel": "Hoe besteed jij je geld?"
+    },
+    {
+     "nr": "1.2",
+     "titel": "Niet ieder inkomen is hetzelfde"
+    },
+    {
+     "nr": "1.3",
+     "titel": "Wat bepaalt je welvaart?"
+    },
+    {
+     "nr": "1.4",
+     "titel": "Help, de prijzen stijgen!"
+    }
+   ]
+  }
+ ],
+ "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
+ "begrippen": [
+  {
+   "id": "behoeften",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Behoeften",
+   "definitie": "Wensen die mensen hebben.",
+   "weetje": "Hoe belangrijk een behoefte is, verschilt per persoon. Behoeften zijn oneindig: er is altijd wel iets wat je nog wilt.",
+   "elementen": [
+    {
+     "tekst": "Wensen",
+     "goed": [
+      "wens",
+      "wil",
+      "willen",
+      "verlang",
+      "nodig"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "bestedingen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Bestedingen",
+   "definitie": "Uitgaven aan goederen en diensten.",
+   "weetje": "Wat je besteedt, hangt af van je behoeften en je inkomen.",
+   "elementen": [
+    {
+     "tekst": "Uitgaven",
+     "goed": [
+      "uitgave",
+      "uitgeven",
+      "besteden",
+      "kopen",
+      "geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "goederen en diensten",
+     "goed": [
+      "goed",
+      "dienst",
+      "product",
+      "spullen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "primaire-behoeften",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Primaire behoeften",
+   "definitie": "Eerste levensbehoeften: wat je echt nodig hebt om te leven, zoals voedsel en kleding.",
+   "weetje": "Worden ook basisbehoeften genoemd. Die vervul je als eerste.",
+   "elementen": [
+    {
+     "tekst": "Eerste levensbehoeften",
+     "goed": [
+      "eerste",
+      "levensbehoefte",
+      "basis",
+      "noodzakelijk",
+      "nodig",
+      "echt nodig",
+      "overleven",
+      "levensbelang"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "om te leven",
+     "goed": [
+      "leven",
+      "overleven",
+      "eten",
+      "voedsel",
+      "kleding",
+      "drinken",
+      "wonen",
+      "dak"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "secundaire-behoeften",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Secundaire behoeften",
+   "definitie": "Behoeften die minder noodzakelijk zijn, zoals internet of een vakantie.",
+   "weetje": "Worden ook overige behoeften genoemd. Hoe hoger je inkomen, hoe meer van deze behoeften je kunt vervullen.",
+   "elementen": [
+    {
+     "tekst": "minder noodzakelijk",
+     "goed": [
+      "minder noodzakelijk",
+      "niet noodzakelijk",
+      "minder nodig",
+      "niet nodig",
+      "luxe",
+      "extra",
+      "niet echt nodig",
+      "overig"
+     ],
+     "tegendeel": [
+      "eerste levensbehoefte"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "producten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Producten",
+   "definitie": "Tastbare goederen die een behoefte vervullen.",
+   "weetje": "Bijvoorbeeld: een blikje drinken of een hockeystick.",
+   "elementen": [
+    {
+     "tekst": "Tastbare",
+     "goed": [
+      "tastba",
+      "aanraken",
+      "vastpakken",
+      "voelen",
+      "fysiek",
+      "vast te pakken"
+     ],
+     "tegendeel": [
+      "ontastb",
+      "niet tastba",
+      "niet aanraken",
+      "niet vastpakken"
+     ]
+    },
+    {
+     "tekst": "behoefte vervullen",
+     "goed": [
+      "behoefte",
+      "wens",
+      "nodig",
+      "vervul",
+      "voorzien"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "diensten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Diensten",
+   "definitie": "Ontastbare goederen die een behoefte vervullen: je koopt iets wat iemand voor je doet.",
+   "weetje": "Bijvoorbeeld: een vliegreis of een knipbeurt. Van diensten kun je geen voorraad aanleggen.",
+   "elementen": [
+    {
+     "tekst": "Ontastbare",
+     "goed": [
+      "ontastbaar",
+      "niet tastbaar",
+      "niet aanraken",
+      "niet vastpakken",
+      "kun je niet vasthouden",
+      "niet vast te pakken",
+      "voor je doet",
+      "voor je gedaan",
+      "handeling"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "behoefte vervullen",
+     "goed": [
+      "behoefte",
+      "wens",
+      "nodig",
+      "vervul",
+      "voorzien"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "gebruiksgoederen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Gebruiksgoederen",
+   "definitie": "Producten die je na aankoop vaker dan één keer gebruikt.",
+   "weetje": "Bijvoorbeeld: een fiets. Worden ook duurzame consumptiegoederen genoemd.",
+   "elementen": [
+    {
+     "tekst": "vaker dan één keer",
+     "goed": [
+      "vaker",
+      "meerdere keren",
+      "meer dan een keer",
+      "meer dan 1 keer",
+      "lang",
+      "langere tijd",
+      "vaak",
+      "steeds weer",
+      "herhaaldelijk"
+     ],
+     "tegendeel": [
+      "maar een keer",
+      "maar 1 keer",
+      "eenmalig",
+      "maar eenmaal"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "verbruiksgoederen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Verbruiksgoederen",
+   "definitie": "Producten die je na aankoop maar één keer kunt gebruiken.",
+   "weetje": "Bijvoorbeeld: benzine of een broodje.",
+   "elementen": [
+    {
+     "tekst": "maar één keer",
+     "goed": [
+      "een keer",
+      "1 keer",
+      "eenmalig",
+      "op is",
+      "opgebruik",
+      "op gaat",
+      "verbruik",
+      "weg is"
+     ],
+     "tegendeel": [
+      "vaker",
+      "meerdere keren",
+      "meer dan een keer"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "zelfvoorziening",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Zelfvoorziening",
+   "definitie": "Zelf produceren om in je eigen behoeften te voorzien.",
+   "weetje": "Bijvoorbeeld: zelf groente verbouwen in een moestuin.",
+   "elementen": [
+    {
+     "tekst": "Zelf produceren",
+     "goed": [
+      "zelf",
+      "eigen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "eigen behoeften",
+     "goed": [
+      "behoefte",
+      "nodig",
+      "voor jezelf",
+      "eigen gebruik",
+      "voorzien"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "doelgroep",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Doelgroep",
+   "definitie": "Een groep mensen aan wie een bedrijf zijn goederen wil verkopen.",
+   "weetje": "Een bedrijf stemt zijn reclame af op de doelgroep.",
+   "elementen": [
+    {
+     "tekst": "groep mensen",
+     "goed": [
+      "groep",
+      "mensen",
+      "klanten",
+      "consumenten",
+      "personen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "wil verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "richt",
+      "bereiken",
+      "kopen",
+      "klant"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "koopgedrag",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Koopgedrag",
+   "definitie": "De manier waarop consumenten beslissen wat, waar en hoeveel ze kopen.",
+   "weetje": "Het koopgedrag van consumenten bepaalt hoeveel een producent kan verkopen.",
+   "elementen": [
+    {
+     "tekst": "De manier waarop",
+     "goed": [
+      "manier",
+      "hoe",
+      "gedrag",
+      "wijze"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "beslissen",
+     "goed": [
+      "beslis",
+      "kiez",
+      "keuze",
+      "kies",
+      "denken",
+      "overweg",
+      "zoeken"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kopen",
+     "goed": [
+      "kopen",
+      "koop",
+      "aankoop",
+      "aanschaf",
+      "besteden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "commerciele-beinvloeding",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Commerciële beïnvloeding",
+   "definitie": "Invloed van bedrijven op het koopgedrag van consumenten.",
+   "weetje": "Bijvoorbeeld: reclame, aanbiedingen of de plek van een product in de winkel.",
+   "elementen": [
+    {
+     "tekst": "bedrijven",
+     "goed": [
+      "bedrijf",
+      "onderneming",
+      "producent",
+      "winkel",
+      "verkoper",
+      "aanbieder",
+      "reclame",
+      "commercie"
+     ],
+     "tegendeel": [
+      "personen",
+      "vrienden"
+     ]
+    },
+    {
+     "tekst": "koopgedrag",
+     "goed": [
+      "koopgedrag",
+      "kopen",
+      "koop",
+      "aankoop",
+      "keuze"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "sociale-beinvloeding",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Sociale beïnvloeding",
+   "definitie": "Invloed van andere mensen op het koopgedrag van consumenten.",
+   "weetje": "Bijvoorbeeld: dezelfde schoenen willen als je vrienden.",
+   "elementen": [
+    {
+     "tekst": "andere mensen",
+     "goed": [
+      "mensen",
+      "personen",
+      "vrienden",
+      "familie",
+      "omgeving",
+      "anderen",
+      "influencer",
+      "klasgenoten",
+      "ouders"
+     ],
+     "tegendeel": [
+      "bedrijven",
+      "reclame"
+     ]
+    },
+    {
+     "tekst": "koopgedrag",
+     "goed": [
+      "koopgedrag",
+      "kopen",
+      "koop",
+      "aankoop",
+      "keuze"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 13
+  },
+  {
+   "id": "commerciele-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Commerciële reclame",
+   "definitie": "Reclame van bedrijven om het koopgedrag te beïnvloeden.",
+   "weetje": "Informatieve reclame en merkreclame zijn allebei commerciële reclame.",
+   "elementen": [
+    {
+     "tekst": "bedrijven",
+     "goed": [
+      "bedrijf",
+      "onderneming",
+      "producent",
+      "winkel",
+      "verkoper",
+      "aanbieder",
+      "merk"
+     ],
+     "tegendeel": [
+      "overheid",
+      "staat",
+      "regering"
+     ]
+    },
+    {
+     "tekst": "koopgedrag te beïnvloeden",
+     "goed": [
+      "koop",
+      "verkoop",
+      "beinvloed",
+      "verleid",
+      "overhalen",
+      "aanzetten",
+      "omzet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 14
+  },
+  {
+   "id": "informatieve-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Informatieve reclame",
+   "definitie": "Reclame die consumenten informatie geeft over een product of bedrijf.",
+   "weetje": "Bijvoorbeeld: een folder met de prijzen en eigenschappen van een nieuwe telefoon.",
+   "elementen": [
+    {
+     "tekst": "informatie",
+     "goed": [
+      "informatie",
+      "informeer",
+      "kennis",
+      "uitleg",
+      "vertel",
+      "weten",
+      "eigenschap"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "product of bedrijf",
+     "goed": [
+      "product",
+      "bedrijf",
+      "dienst",
+      "goed",
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 15
+  },
+  {
+   "id": "merkreclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Merkreclame",
+   "definitie": "Reclame waarbij het merk centraal staat.",
+   "weetje": "Het doel is dat je het merk onthoudt en er een goed gevoel bij krijgt.",
+   "elementen": [
+    {
+     "tekst": "merk",
+     "goed": [
+      "merk",
+      "naam",
+      "logo",
+      "imago"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 16
+  },
+  {
+   "id": "ideele-reclame",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Ideële reclame",
+   "definitie": "Reclame, meestal van de overheid, om schadelijk gedrag te veranderen.",
+   "weetje": "Bijvoorbeeld: de campagne Rookvrije Generatie. Ideële reclame wil je niets verkopen.",
+   "elementen": [
+    {
+     "tekst": "schadelijk gedrag te veranderen",
+     "goed": [
+      "gedrag",
+      "schadelijk",
+      "ongezond",
+      "gezond",
+      "veranderen",
+      "stoppen",
+      "veilig",
+      "maatschappij",
+      "goed doel",
+      "ideaal"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 17
+  },
+  {
+   "id": "technologische-ontwikkeling",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Technologische ontwikkeling",
+   "definitie": "Verbeteren van bestaande en opzetten van nieuwe productieprocessen.",
+   "weetje": "Bijvoorbeeld: robots in een fabriek of bestellen via een app.",
+   "elementen": [
+    {
+     "tekst": "Verbeteren",
+     "goed": [
+      "verbeter",
+      "beter",
+      "nieuw",
+      "uitvind",
+      "vernieuw"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "productieprocessen",
+     "goed": [
+      "produc",
+      "techniek",
+      "machine",
+      "manier van maken",
+      "maken"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 18
+  },
+  {
+   "id": "marketing",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Marketing",
+   "definitie": "Alle activiteiten die een bedrijf uitvoert om zijn goederen te verkopen.",
+   "weetje": "Daarvoor zet een bedrijf de marketinginstrumenten in.",
+   "elementen": [
+    {
+     "tekst": "Alle activiteiten",
+     "goed": [
+      "activiteit",
+      "alles",
+      "dingen",
+      "acties",
+      "maatregel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "afzet",
+      "klanten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 19
+  },
+  {
+   "id": "marketinginstrumenten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Marketinginstrumenten",
+   "definitie": "De zes p's die een bedrijf inzet om goederen te verkopen: product, prijs, plaats, promotie, personeel en presentatie.",
+   "weetje": "Samen heten ze de marketingmix: de combinatie die een bedrijf tegelijk inzet.",
+   "elementen": [
+    {
+     "tekst": "zes p's",
+     "goed": [
+      "6 p",
+      "zes p",
+      "product",
+      "prijs",
+      "plaats",
+      "promotie",
+      "personeel",
+      "presentatie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "afzet",
+      "klanten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 20
+  },
+  {
+   "id": "productbeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Productbeleid",
+   "definitie": "Keuzes over het product zelf, zoals de kwaliteit, het merk en de garantie.",
+   "weetje": "Bijvoorbeeld: is het product een A-merk, een B-merk of een huismerk?",
+   "elementen": [
+    {
+     "tekst": "product zelf",
+     "goed": [
+      "product",
+      "artikel",
+      "goed"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kwaliteit, het merk en de garantie",
+     "goed": [
+      "kwaliteit",
+      "merk",
+      "garantie",
+      "verpakking",
+      "ontwerp",
+      "assortiment",
+      "huismerk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 21
+  },
+  {
+   "id": "prijsbeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Prijsbeleid",
+   "definitie": "Vaststellen van de prijs op basis van de kosten, de concurrentie en de vraag.",
+   "weetje": "Ook korting en aanbiedingen vallen onder prijsbeleid.",
+   "elementen": [
+    {
+     "tekst": "prijs",
+     "goed": [
+      "prijs",
+      "prijzen",
+      "korting"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kosten, de concurrentie en de vraag",
+     "goed": [
+      "kosten",
+      "concurrent",
+      "vraag",
+      "andere winkels",
+      "klanten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 22
+  },
+  {
+   "id": "plaatsbeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Plaatsbeleid",
+   "definitie": "Keuzes over hoe het product van de fabriek naar de consument komt.",
+   "weetje": "Bijvoorbeeld: verkoop je via winkels, via een webshop of allebei?",
+   "elementen": [
+    {
+     "tekst": "van de fabriek naar de consument",
+     "goed": [
+      "fabriek",
+      "consument",
+      "klant",
+      "distributie",
+      "vervoer",
+      "waar",
+      "verkooppunt",
+      "winkel",
+      "webshop",
+      "plaats"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 23
+  },
+  {
+   "id": "promotiebeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Promotiebeleid",
+   "definitie": "De manier waarop een bedrijf de doelgroep bereikt en met hen communiceert.",
+   "weetje": "Reclame en social media vallen onder promotiebeleid.",
+   "elementen": [
+    {
+     "tekst": "doelgroep bereikt",
+     "goed": [
+      "doelgroep",
+      "klant",
+      "consument",
+      "bereik"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "communiceert",
+     "goed": [
+      "communic",
+      "reclame",
+      "promotie",
+      "bekend",
+      "aandacht",
+      "social media",
+      "advertent"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 24
+  },
+  {
+   "id": "personeelsbeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Personeelsbeleid",
+   "definitie": "Keuzes over personeel dat past bij het bedrijf.",
+   "weetje": "Extra belangrijk bij bedrijven die een dienst leveren.",
+   "elementen": [
+    {
+     "tekst": "personeel",
+     "goed": [
+      "personeel",
+      "medewerker",
+      "werknemer",
+      "verkoper",
+      "mensen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 25
+  },
+  {
+   "id": "presentatiebeleid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Presentatiebeleid",
+   "definitie": "De manier waarop de producten aan de klant worden gepresenteerd.",
+   "weetje": "Bijvoorbeeld: de inrichting van de winkel of de etalage.",
+   "elementen": [
+    {
+     "tekst": "gepresenteerd",
+     "goed": [
+      "presentat",
+      "presenteer",
+      "uitstal",
+      "inricht",
+      "etalage",
+      "schap",
+      "laten zien",
+      "toon",
+      "neerzet",
+      "winkel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 26
+  },
+  {
+   "id": "vergelijkend-warenonderzoek",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Vergelijkend warenonderzoek",
+   "definitie": "Onderzoek waarbij producten van verschillende merken op prijs en kwaliteit worden vergeleken.",
+   "weetje": "Bijvoorbeeld door de Consumentenbond.",
+   "elementen": [
+    {
+     "tekst": "Onderzoek",
+     "goed": [
+      "onderzoek",
+      "test",
+      "getest"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verschillende merken",
+     "goed": [
+      "merken",
+      "producten",
+      "verschillende",
+      "elkaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "prijs en kwaliteit",
+     "goed": [
+      "prijs",
+      "kwaliteit",
+      "vergelijk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 27
+  },
+  {
+   "id": "keurmerk",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Keurmerk",
+   "definitie": "Een logo op een product dat laat zien dat het aan bepaalde eisen voldoet.",
+   "weetje": "Bijvoorbeeld: Fairtrade of Beter Leven.",
+   "elementen": [
+    {
+     "tekst": "logo",
+     "goed": [
+      "logo",
+      "teken",
+      "symbool",
+      "label",
+      "stempel",
+      "plaatje",
+      "keur"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "eisen voldoet",
+     "goed": [
+      "eis",
+      "voldoet",
+      "regels",
+      "afspraken",
+      "gecontroleerd",
+      "goedgekeurd",
+      "kwaliteit",
+      "duurzaam"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 28
+  },
+  {
+   "id": "productaansprakelijkheid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Productaansprakelijkheid",
+   "definitie": "De producent is verantwoordelijk voor schade door een gebrek aan zijn product.",
+   "weetje": "Dit beschermt de consument.",
+   "elementen": [
+    {
+     "tekst": "producent",
+     "goed": [
+      "producent",
+      "fabrikant",
+      "maker",
+      "bedrijf"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verantwoordelijk",
+     "goed": [
+      "verantwoordelijk",
+      "aansprakelijk",
+      "betalen",
+      "vergoed",
+      "opdraaien"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "schade",
+     "goed": [
+      "schade",
+      "gebrek",
+      "kapot",
+      "fout",
+      "letsel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 29
+  },
+  {
+   "id": "duurzaam-consumeren",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Duurzaam consumeren",
+   "definitie": "Bij je aankopen rekening houden met de gevolgen voor mens, dier en milieu.",
+   "weetje": "Bijvoorbeeld: fairtrade koffie of tweedehands kleding.",
+   "elementen": [
+    {
+     "tekst": "aankopen",
+     "goed": [
+      "aankoop",
+      "kopen",
+      "consum",
+      "koop",
+      "besteding"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "gevolgen voor mens, dier en milieu",
+     "goed": [
+      "milieu",
+      "natuur",
+      "mens",
+      "dier",
+      "klimaat",
+      "aarde",
+      "toekomst",
+      "planeet",
+      "co2"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 30
+  },
+  {
+   "id": "maatschappelijke-kosten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Maatschappelijke kosten",
+   "definitie": "Kosten van productie of consumptie die de samenleving betaalt en niet de producent of consument.",
+   "weetje": "Het gevolg van een negatief extern effect, bijvoorbeeld luchtvervuiling.",
+   "elementen": [
+    {
+     "tekst": "Kosten",
+     "goed": [
+      "kosten",
+      "schade",
+      "nadeel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "de samenleving betaalt",
+     "goed": [
+      "samenleving",
+      "maatschappij",
+      "anderen",
+      "iedereen",
+      "omgeving",
+      "derden",
+      "land"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet de producent of consument",
+     "goed": [
+      "niet de producent",
+      "niet de consument",
+      "niet door de producent",
+      "niet door de consument",
+      "niet de veroorzaker",
+      "niet degene",
+      "niet zelf"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 31
+  },
+  {
+   "id": "maatschappelijke-opbrengsten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.1",
+   "begrip": "Maatschappelijke opbrengsten",
+   "definitie": "Opbrengsten van productie of consumptie voor de samenleving en niet voor de producent of consument.",
+   "weetje": "Het gevolg van een positief extern effect, bijvoorbeeld een mooi park.",
+   "elementen": [
+    {
+     "tekst": "Opbrengsten",
+     "goed": [
+      "opbrengst",
+      "voordeel",
+      "voordelen",
+      "positief",
+      "baat"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "voor de samenleving",
+     "goed": [
+      "samenleving",
+      "maatschappij",
+      "anderen",
+      "iedereen",
+      "omgeving",
+      "derden",
+      "land"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet voor de producent of consument",
+     "goed": [
+      "niet voor de producent",
+      "niet voor de consument",
+      "niet de producent",
+      "niet de consument",
+      "niet alleen",
+      "niet degene",
+      "niet zelf"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 32
+  },
+  {
+   "id": "inkomen-uit-arbeid",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Inkomen uit arbeid",
+   "definitie": "Inkomen dat je krijgt als beloning voor werk.",
+   "weetje": "Bijvoorbeeld: loon, vakantiegeld of de winst van een zelfstandige.",
+   "elementen": [
+    {
+     "tekst": "beloning voor werk",
+     "goed": [
+      "werk",
+      "arbeid",
+      "werken",
+      "baan",
+      "loon",
+      "salaris"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 33
+  },
+  {
+   "id": "inkomen-uit-bezit",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Inkomen uit bezit",
+   "definitie": "Inkomen dat je verdient met je bezittingen.",
+   "weetje": "Bijvoorbeeld: rente, dividend, huur of pacht.",
+   "elementen": [
+    {
+     "tekst": "bezittingen",
+     "goed": [
+      "bezit",
+      "eigendom",
+      "vermogen",
+      "spaargeld",
+      "huis",
+      "aandelen",
+      "geld dat je hebt"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 34
+  },
+  {
+   "id": "inkomen-uit-overdracht",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Inkomen uit overdracht",
+   "definitie": "Geld dat je krijgt zonder dat je er direct iets voor terug hoeft te doen.",
+   "weetje": "Bijvoorbeeld: kinderbijslag, toeslagen, een uitkering of studiefinanciering.",
+   "elementen": [
+    {
+     "tekst": "zonder dat je er direct iets voor terug hoeft te doen",
+     "goed": [
+      "zonder tegenprestatie",
+      "geen tegenprestatie",
+      "niets voor terug",
+      "niks voor terug",
+      "niets voor doen",
+      "niks voor doen",
+      "zonder iets",
+      "gratis",
+      "zonder te werken",
+      "niet voor werkt",
+      "uitkering",
+      "toeslag"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 35
+  },
+  {
+   "id": "primair-inkomen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Primair inkomen",
+   "definitie": "Inkomen uit arbeid en bezit, vóór aftrek van belasting.",
+   "weetje": "Wordt ook bruto inkomen genoemd.",
+   "elementen": [
+    {
+     "tekst": "arbeid en bezit",
+     "goed": [
+      "arbeid",
+      "bezit",
+      "werk",
+      "loon"
+     ],
+     "tegendeel": [
+      "overdracht"
+     ]
+    },
+    {
+     "tekst": "vóór aftrek van belasting",
+     "goed": [
+      "voor aftrek",
+      "voor belasting",
+      "bruto",
+      "voordat",
+      "zonder aftrek",
+      "niets ingehouden",
+      "voor de belasting"
+     ],
+     "tegendeel": [
+      "na aftrek",
+      "netto",
+      "na belasting"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 36
+  },
+  {
+   "id": "loonheffing",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Loonheffing",
+   "definitie": "Loonbelasting en premies volksverzekeringen die je werkgever elke maand inhoudt op je brutoloon.",
+   "weetje": "Wordt berekend met de schijventarieven. Is een voorschot op de inkomstenbelasting.",
+   "elementen": [
+    {
+     "tekst": "Loonbelasting en premies volksverzekeringen",
+     "goed": [
+      "loonbelasting",
+      "belasting",
+      "premie",
+      "volksverzekering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "werkgever",
+     "goed": [
+      "werkgever",
+      "baas",
+      "bedrijf"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inhoudt op je brutoloon",
+     "goed": [
+      "inhoud",
+      "ingehouden",
+      "af van",
+      "eraf",
+      "brutoloon",
+      "loon",
+      "aftrek"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 37
+  },
+  {
+   "id": "secundair-inkomen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Secundair inkomen",
+   "definitie": "Netto inkomen plus inkomen uit overdracht.",
+   "weetje": "Het inkomen na de herverdeling door de overheid.",
+   "elementen": [
+    {
+     "tekst": "Netto inkomen",
+     "goed": [
+      "netto",
+      "na belasting",
+      "na aftrek",
+      "primair inkomen min"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomen uit overdracht",
+     "goed": [
+      "overdracht",
+      "uitkering",
+      "toeslag",
+      "kinderbijslag",
+      "subsidie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 38
+  },
+  {
+   "id": "besteedbaar-inkomen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Besteedbaar inkomen",
+   "definitie": "Het inkomen dat je echt kunt uitgeven: netto inkomen plus toeslagen.",
+   "weetje": "Daarmee betaal je je uitgaven of je spaart het.",
+   "elementen": [
+    {
+     "tekst": "kunt uitgeven",
+     "goed": [
+      "uitgeven",
+      "besteden",
+      "consum",
+      "uitgaven",
+      "kopen",
+      "sparen",
+      "te besteden",
+      "gebruiken"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "netto inkomen plus toeslagen",
+     "goed": [
+      "netto",
+      "toeslag",
+      "na belasting",
+      "na aftrek",
+      "overblijft"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 39
+  },
+  {
+   "id": "lorenzcurve",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Lorenzcurve",
+   "definitie": "Grafiek die laat zien hoe gelijk het inkomen in een land over de inwoners verdeeld is.",
+   "weetje": "Hoe verder de curve van de diagonaal af ligt, hoe ongelijker de inkomens. Gaat over de personele inkomensverdeling.",
+   "elementen": [
+    {
+     "tekst": "Grafiek",
+     "goed": [
+      "grafiek",
+      "lijn",
+      "curve",
+      "figuur",
+      "diagram"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "hoe gelijk",
+     "goed": [
+      "gelijk",
+      "ongelijk",
+      "verdeel",
+      "verdeling",
+      "inkomensverschil"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomen",
+     "goed": [
+      "inkomen",
+      "inkomens",
+      "geld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 40
+  },
+  {
+   "id": "nationaal-inkomen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Nationaal inkomen",
+   "definitie": "Het totale inkomen dat alle inwoners van een land samen verdienen.",
+   "weetje": "Gedeeld door het aantal inwoners krijg je het inkomen per hoofd van de bevolking.",
+   "elementen": [
+    {
+     "tekst": "totale inkomen",
+     "goed": [
+      "totaal",
+      "totale",
+      "alle inkomen",
+      "samen",
+      "bij elkaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inwoners van een land",
+     "goed": [
+      "land",
+      "inwoners",
+      "nederland",
+      "bevolking",
+      "mensen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 41
+  },
+  {
+   "id": "modaal-inkomen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.2",
+   "begrip": "Modaal inkomen",
+   "definitie": "Het inkomen dat in Nederland het meest voorkomt.",
+   "weetje": "Is iets anders dan het gemiddelde inkomen.",
+   "elementen": [
+    {
+     "tekst": "het meest voorkomt",
+     "goed": [
+      "meest voorkom",
+      "vaakst",
+      "meeste mensen",
+      "meest verdiend",
+      "meest gangbaar",
+      "veel voorkom"
+     ],
+     "tegendeel": [
+      "gemiddeld"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 42
+  },
+  {
+   "id": "middelen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Middelen",
+   "definitie": "Geld, vrije tijd en spullen die je gebruikt om je behoeften te vervullen.",
+   "weetje": "Middelen zijn beperkt. Daardoor ontstaat schaarste.",
+   "elementen": [
+    {
+     "tekst": "Geld, vrije tijd en spullen",
+     "goed": [
+      "geld",
+      "tijd",
+      "spullen",
+      "inkomen",
+      "producten",
+      "bezit"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "behoeften te vervullen",
+     "goed": [
+      "behoefte",
+      "wens",
+      "nodig",
+      "vervul",
+      "voorzien"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 43
+  },
+  {
+   "id": "schaarste",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Schaarste",
+   "definitie": "Je hebt meer behoeften dan middelen om ze te vervullen.",
+   "weetje": "Schaars is niet hetzelfde als zeldzaam: leidingwater is schaars, maar niet zeldzaam.",
+   "elementen": [
+    {
+     "tekst": "meer behoeften",
+     "goed": [
+      "behoefte",
+      "wens",
+      "oneindig",
+      "onbeperkt",
+      "veel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "middelen",
+     "goed": [
+      "middel",
+      "geld",
+      "beperkt",
+      "te weinig",
+      "niet genoeg",
+      "tijd"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 44
+  },
+  {
+   "id": "prioriteiten",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Prioriteiten",
+   "definitie": "Keuzes over welke behoeften je het eerst vervult.",
+   "weetje": "Door schaarste moet je prioriteiten stellen.",
+   "elementen": [
+    {
+     "tekst": "Keuzes",
+     "goed": [
+      "keuze",
+      "kiez",
+      "kies",
+      "beslis",
+      "voorrang",
+      "belangrijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "het eerst",
+     "goed": [
+      "eerst",
+      "voorrang",
+      "belangrijkst",
+      "volgorde",
+      "voorop"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 45
+  },
+  {
+   "id": "vrije-goederen",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Vrije goederen",
+   "definitie": "Goederen die je kunt gebruiken zonder dat het je middelen kost.",
+   "weetje": "Bijvoorbeeld: zonlicht en wind.",
+   "elementen": [
+    {
+     "tekst": "zonder dat het je middelen kost",
+     "goed": [
+      "gratis",
+      "niets kost",
+      "niks kost",
+      "geen geld",
+      "geen middelen",
+      "zonder middelen",
+      "kost niets",
+      "kost niks",
+      "onbeperkt",
+      "niet schaars"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 46
+  },
+  {
+   "id": "welvaart",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Welvaart",
+   "definitie": "De mate waarin je in je behoeften kunt voorzien.",
+   "weetje": "Hoe meer behoeften je kunt vervullen, hoe hoger je welvaart.",
+   "elementen": [
+    {
+     "tekst": "De mate",
+     "goed": [
+      "mate",
+      "hoeveel",
+      "hoe goed",
+      "in hoeverre",
+      "hoe veel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "behoeften",
+     "goed": [
+      "behoefte",
+      "wens",
+      "nodig"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 47
+  },
+  {
+   "id": "brede-welvaart",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Brede welvaart",
+   "definitie": "Welvaart waarbij ook wordt gekeken naar de kwaliteit van leven.",
+   "weetje": "Ook zaken als gezondheid, veiligheid, vrije tijd en een schoon milieu tellen mee.",
+   "elementen": [
+    {
+     "tekst": "kwaliteit van leven",
+     "goed": [
+      "kwaliteit",
+      "geluk",
+      "gezond",
+      "veilig",
+      "vrije tijd",
+      "milieu",
+      "welzijn",
+      "tevreden",
+      "liefde",
+      "niet alleen geld",
+      "meer dan geld"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 48
+  },
+  {
+   "id": "indexcijfer",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Indexcijfer",
+   "definitie": "Getal dat de verandering laat zien ten opzichte van een basisjaar, dat altijd 100 is.",
+   "weetje": "Indexcijfer = nieuw getal ÷ getal basisjaar × 100. Zet er geen %-teken achter.",
+   "elementen": [
+    {
+     "tekst": "verandering",
+     "goed": [
+      "verander",
+      "stijging",
+      "daling",
+      "ontwikkeling",
+      "procent",
+      "vergelijk"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "basisjaar",
+     "goed": [
+      "basisjaar",
+      "basis",
+      "100",
+      "vorig jaar",
+      "beginjaar"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 49
+  },
+  {
+   "id": "cbs",
+   "hoofdstuk": 1,
+   "paragraaf": "1.3",
+   "begrip": "Centraal Bureau voor de Statistiek (CBS)",
+   "definitie": "Een onafhankelijke organisatie die gegevens verzamelt over de Nederlandse samenleving.",
+   "weetje": "Het CBS berekent bijvoorbeeld de inflatie.",
+   "elementen": [
+    {
+     "tekst": "onafhankelijke organisatie",
+     "goed": [
+      "organisatie",
+      "instantie",
+      "bureau",
+      "instelling",
+      "onafhankelijk",
+      "bedrijf"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "gegevens verzamelt",
+     "goed": [
+      "gegevens",
+      "data",
+      "cijfers",
+      "statistiek",
+      "onderzoek",
+      "verzamel",
+      "meet",
+      "informatie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 50
+  },
+  {
+   "id": "inflatie",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Inflatie",
+   "definitie": "De algemene stijging van de prijzen van goederen en diensten.",
+   "weetje": "Oorzaken: duurdere grondstoffen, de vraag stijgt harder dan het aanbod, of hogere belastingen.",
+   "elementen": [
+    {
+     "tekst": "algemene",
+     "goed": [
+      "algemeen",
+      "algemene",
+      "gemiddeld",
+      "alle",
+      "meeste",
+      "overal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "stijging van de prijzen",
+     "goed": [
+      "prijsstijging",
+      "prijzen stijgen",
+      "prijzen omhoog",
+      "duurder",
+      "stijging",
+      "stijgen"
+     ],
+     "tegendeel": [
+      "daling",
+      "dalen",
+      "goedkoper",
+      "omlaag"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 51
+  },
+  {
+   "id": "deflatie",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Deflatie",
+   "definitie": "De algemene daling van de prijzen van goederen en diensten.",
+   "weetje": "Het tegenovergestelde van inflatie.",
+   "elementen": [
+    {
+     "tekst": "algemene",
+     "goed": [
+      "algemeen",
+      "algemene",
+      "gemiddeld",
+      "alle",
+      "meeste",
+      "overal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "daling van de prijzen",
+     "goed": [
+      "prijsdaling",
+      "prijzen dalen",
+      "prijzen omlaag",
+      "goedkoper",
+      "daling",
+      "dalen",
+      "lager"
+     ],
+     "tegendeel": [
+      "stijging",
+      "stijgen",
+      "duurder",
+      "omhoog"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 52
+  },
+  {
+   "id": "koopkracht",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Koopkracht",
+   "definitie": "De hoeveelheid goederen en diensten die je met je inkomen kunt kopen.",
+   "weetje": "Stijgen de prijzen harder dan je inkomen, dan daalt je koopkracht.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "hoeveel",
+      "aantal",
+      "wat je"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inkomen",
+     "goed": [
+      "inkomen",
+      "geld",
+      "loon",
+      "salaris"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kopen",
+     "goed": [
+      "kopen",
+      "koop",
+      "aanschaf",
+      "besteden"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 53
+  },
+  {
+   "id": "geldontwaarding",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Geldontwaarding",
+   "definitie": "Je geld wordt minder waard door inflatie.",
+   "weetje": "Met hetzelfde bedrag kun je dan minder kopen.",
+   "elementen": [
+    {
+     "tekst": "minder waard",
+     "goed": [
+      "minder waard",
+      "waarde daalt",
+      "waardedaling",
+      "minder kopen",
+      "minder voor kopen",
+      "minder voor je geld"
+     ],
+     "tegendeel": [
+      "meer waard"
+     ]
+    },
+    {
+     "tekst": "inflatie",
+     "goed": [
+      "inflatie",
+      "prijsstijging",
+      "prijzen stijgen",
+      "duurder"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 54
+  },
+  {
+   "id": "cpi",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Consumentenprijsindexcijfer (cpi)",
+   "definitie": "Indexcijfer waarmee de inflatie wordt gemeten; elke bestedingscategorie telt mee volgens haar weging.",
+   "weetje": "Een samengesteld gewogen indexcijfer. Wordt berekend door het CBS.",
+   "elementen": [
+    {
+     "tekst": "inflatie",
+     "goed": [
+      "inflatie",
+      "prijsstijging",
+      "prijzen",
+      "prijsontwikkeling"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "weging",
+     "goed": [
+      "weging",
+      "gewogen",
+      "wegingsfactor",
+      "zwaarder",
+      "belangrijk",
+      "aandeel"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 55
+  },
+  {
+   "id": "samengesteld-ongewogen-indexcijfer",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Samengesteld ongewogen indexcijfer",
+   "definitie": "Indexcijfer van meer categorieën die allemaal even zwaar meetellen.",
+   "weetje": "Bij een gewogen indexcijfer, zoals de cpi, tellen de categorieën niet even zwaar mee.",
+   "elementen": [
+    {
+     "tekst": "meer categorieën",
+     "goed": [
+      "categorie",
+      "meerdere",
+      "meer",
+      "verschillende",
+      "samengesteld",
+      "producten"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "even zwaar",
+     "goed": [
+      "even zwaar",
+      "even belangrijk",
+      "zelfde weging",
+      "dezelfde weging",
+      "gelijke weging",
+      "ongewogen",
+      "geen weging",
+      "gelijk"
+     ],
+     "tegendeel": [
+      "verschillende weging",
+      "gewogen"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 56
+  },
+  {
+   "id": "nominale-loonstijging",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Nominale loonstijging",
+   "definitie": "De stijging van je loon in euro's.",
+   "weetje": "Er is nog geen rekening gehouden met inflatie.",
+   "elementen": [
+    {
+     "tekst": "loon",
+     "goed": [
+      "loon",
+      "inkomen",
+      "salaris"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "in euro's",
+     "goed": [
+      "euro",
+      "bedrag",
+      "geld",
+      "procent",
+      "zonder rekening",
+      "niet gecorrigeerd"
+     ],
+     "tegendeel": [
+      "koopkracht",
+      "inflatie eraf"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 57
+  },
+  {
+   "id": "reele-loonverandering",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Reële verandering van het loon",
+   "definitie": "De verandering van wat je met je loon kunt kopen: nominale loonstijging min inflatie.",
+   "weetje": "Wordt ook de verandering van de koopkracht genoemd.",
+   "elementen": [
+    {
+     "tekst": "wat je met je loon kunt kopen",
+     "goed": [
+      "kopen",
+      "koopkracht",
+      "producten",
+      "kan kopen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "nominale loonstijging min inflatie",
+     "goed": [
+      "min inflatie",
+      "minus inflatie",
+      "inflatie eraf",
+      "inflatie aftrekken",
+      "gecorrigeerd",
+      "rekening met inflatie",
+      "inflatie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 58
+  },
+  {
+   "id": "prijscompensatie",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Prijscompensatie",
+   "definitie": "De cao-lonen stijgen net zo hard als de prijzen, zodat de koopkracht gelijk blijft.",
+   "weetje": "De vakbonden zetten zich in voor prijscompensatie.",
+   "elementen": [
+    {
+     "tekst": "lonen stijgen",
+     "goed": [
+      "loon",
+      "lonen",
+      "cao",
+      "salaris"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "net zo hard als de prijzen",
+     "goed": [
+      "net zo hard",
+      "evenveel",
+      "gelijk met",
+      "net zoveel",
+      "inflatie",
+      "prijzen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "koopkracht gelijk blijft",
+     "goed": [
+      "koopkracht",
+      "gelijk",
+      "hetzelfde",
+      "niet minder"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 59
+  },
+  {
+   "id": "loon-prijsspiraal",
+   "hoofdstuk": 1,
+   "paragraaf": "1.4",
+   "begrip": "Loon-prijsspiraal",
+   "definitie": "Hogere lonen maken producten duurder, waarna werknemers weer meer loon eisen, enzovoort.",
+   "weetje": "Een vicieuze cirkel: lonen en prijzen jagen elkaar op.",
+   "elementen": [
+    {
+     "tekst": "Hogere lonen",
+     "goed": [
+      "loon",
+      "lonen",
+      "salaris"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "producten duurder",
+     "goed": [
+      "duurder",
+      "prijs",
+      "prijzen",
+      "inflatie"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "weer meer loon eisen",
+     "goed": [
+      "weer",
+      "opnieuw",
+      "eisen",
+      "steeds",
+      "enzovoort",
+      "cirkel",
+      "spiraal",
+      "loonsverhoging"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 60
+  }
+ ],
+ "tabellen": []
+}

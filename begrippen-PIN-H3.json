@@ -1,0 +1,2013 @@
+{
+ "module": "PIN-H3",
+ "titel": "Ben jij ondernemend?",
+ "label": "Hoofdstuk 3",
+ "klas": "4 mavo",
+ "typfouten": "ruim",
+ "hoofdstukken": [
+  {
+   "nr": 3,
+   "titel": "Ben jij ondernemend?",
+   "paragrafen": [
+    {
+     "nr": "3.1",
+     "titel": "Wat zijn de kosten?"
+    },
+    {
+     "nr": "3.2",
+     "titel": "Wat levert het op?"
+    },
+    {
+     "nr": "3.3",
+     "titel": "Vraag en aanbod"
+    },
+    {
+     "nr": "3.4",
+     "titel": "Macht op de markt?"
+    }
+   ]
+  }
+ ],
+ "nietInBoekTekst": "Staat niet als begrip in je boek: wel kennen voor SE en examen",
+ "begrippen": [
+  {
+   "id": "produceren",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Produceren",
+   "definitie": "Het maken van goederen of het leveren van diensten.",
+   "weetje": "Daarvoor zijn productiefactoren nodig.",
+   "elementen": [
+    {
+     "tekst": "maken van goederen",
+     "goed": [
+      "maken",
+      "goed",
+      "product",
+      "vervaardig"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "leveren van diensten",
+     "goed": [
+      "dienst",
+      "leveren"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 1
+  },
+  {
+   "id": "productiefactoren",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Productiefactoren",
+   "definitie": "Wat je nodig hebt om te produceren: natuur, arbeid, kapitaal en ondernemerschap.",
+   "weetje": "Elke productiefactor krijgt een beloning: pacht, loon, rente of huur, en winst.",
+   "elementen": [
+    {
+     "tekst": "nodig hebt om te produceren",
+     "goed": [
+      "nodig",
+      "produc",
+      "maken",
+      "middelen",
+      "natuur",
+      "arbeid",
+      "kapitaal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "natuur, arbeid, kapitaal en ondernemerschap",
+     "goed": [
+      "natuur",
+      "arbeid",
+      "kapitaal",
+      "ondernemer"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 2
+  },
+  {
+   "id": "natuur",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Natuur",
+   "definitie": "De grond waarop wordt geproduceerd en de grondstoffen die daarvoor nodig zijn.",
+   "weetje": "De beloning voor natuur is pacht.",
+   "elementen": [
+    {
+     "tekst": "grond",
+     "goed": [
+      "grond",
+      "land",
+      "terrein",
+      "plek"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "grondstoffen",
+     "goed": [
+      "grondstof",
+      "hout",
+      "olie",
+      "water",
+      "materiaal",
+      "delfstof"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 3
+  },
+  {
+   "id": "arbeid",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Arbeid",
+   "definitie": "Het werk dat mensen doen om goederen of diensten te produceren.",
+   "weetje": "De beloning voor arbeid is loon.",
+   "elementen": [
+    {
+     "tekst": "werk",
+     "goed": [
+      "werk",
+      "arbeid",
+      "inspanning",
+      "werknemer",
+      "personeel",
+      "medewerker",
+      "mensen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 4
+  },
+  {
+   "id": "kapitaal",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Kapitaal",
+   "definitie": "Kapitaalgoederen die je gebruikt bij het produceren, zoals machines en gebouwen.",
+   "weetje": "De beloning voor kapitaal is rente of huur.",
+   "elementen": [
+    {
+     "tekst": "Kapitaalgoederen",
+     "goed": [
+      "kapitaalgoed",
+      "machine",
+      "gebouw",
+      "apparat",
+      "gereedschap",
+      "computer",
+      "geld"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "produceren",
+     "goed": [
+      "produc",
+      "maken",
+      "gebruik",
+      "bedrijf"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 5
+  },
+  {
+   "id": "ondernemerschap",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Ondernemerschap",
+   "definitie": "De ondernemer combineert natuur, arbeid en kapitaal en neemt daarbij risico.",
+   "weetje": "De beloning voor ondernemerschap is winst.",
+   "elementen": [
+    {
+     "tekst": "combineert",
+     "goed": [
+      "combine",
+      "samenvoeg",
+      "samen",
+      "organiseer",
+      "regel",
+      "inzet",
+      "bij elkaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "natuur, arbeid en kapitaal",
+     "goed": [
+      "natuur",
+      "arbeid",
+      "kapitaal",
+      "productiefactor"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "risico",
+     "goed": [
+      "risico",
+      "wint of verlies",
+      "winst",
+      "verlies",
+      "gok"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 6
+  },
+  {
+   "id": "toegevoegde-waarde",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Toegevoegde waarde",
+   "definitie": "De extra waarde die ontstaat doordat een bedrijf een product bewerkt.",
+   "weetje": "Toegevoegde waarde = verkoopwaarde min de ingekochte grondstoffen en diensten.",
+   "elementen": [
+    {
+     "tekst": "extra waarde",
+     "goed": [
+      "extra waarde",
+      "meer waard",
+      "waarde",
+      "toegevoegd",
+      "verschil"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "bewerkt",
+     "goed": [
+      "bewerk",
+      "maken",
+      "produc",
+      "verander",
+      "verwerk"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 7
+  },
+  {
+   "id": "vaste-kosten",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Vaste kosten",
+   "definitie": "Kosten die niet veranderen als je meer of minder produceert.",
+   "weetje": "Bijvoorbeeld: huur van het gebouw.",
+   "elementen": [
+    {
+     "tekst": "niet veranderen",
+     "goed": [
+      "niet verander",
+      "gelijk",
+      "hetzelfde",
+      "constant",
+      "altijd",
+      "vast"
+     ],
+     "tegendeel": [
+      "veranderen als",
+      "meer kosten"
+     ]
+    },
+    {
+     "tekst": "meer of minder produceert",
+     "goed": [
+      "produc",
+      "productie",
+      "maken",
+      "verkoop",
+      "hoeveelheid"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 8
+  },
+  {
+   "id": "variabele-kosten",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Variabele kosten",
+   "definitie": "Kosten die veranderen als je meer of minder produceert.",
+   "weetje": "Bijvoorbeeld: de kosten van grondstoffen.",
+   "elementen": [
+    {
+     "tekst": "veranderen",
+     "goed": [
+      "verander",
+      "stijgen",
+      "dalen",
+      "meer kosten",
+      "afhankelijk",
+      "hoger",
+      "anders"
+     ],
+     "tegendeel": [
+      "niet verander",
+      "gelijk blijven",
+      "hetzelfde blijven"
+     ]
+    },
+    {
+     "tekst": "meer of minder produceert",
+     "goed": [
+      "produc",
+      "productie",
+      "maken",
+      "verkoop",
+      "hoeveelheid"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 9
+  },
+  {
+   "id": "investeren",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Investeren",
+   "definitie": "Geld uitgeven aan kapitaalgoederen, zoals machines.",
+   "weetje": "Een bedrijf investeert om (meer of beter) te kunnen produceren.",
+   "elementen": [
+    {
+     "tekst": "Geld uitgeven",
+     "goed": [
+      "geld",
+      "uitgeven",
+      "kopen",
+      "besteden",
+      "aanschaf"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kapitaalgoederen",
+     "goed": [
+      "kapitaalgoed",
+      "machine",
+      "gebouw",
+      "productiemiddel",
+      "bedrijf",
+      "computer"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 10
+  },
+  {
+   "id": "afschrijving",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Afschrijving",
+   "definitie": "De waardedaling van kapitaalgoederen, die een bedrijf elk jaar als kosten rekent.",
+   "weetje": "Je schrijft af op duurzame productiemiddelen: goederen die langer meegaan.",
+   "elementen": [
+    {
+     "tekst": "waardedaling",
+     "goed": [
+      "waardedaling",
+      "minder waard",
+      "waarde daalt",
+      "waardevermindering",
+      "slijt",
+      "oud"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "kapitaalgoederen",
+     "goed": [
+      "kapitaalgoed",
+      "machine",
+      "gebouw",
+      "productiemiddel",
+      "computer",
+      "auto",
+      "apparat"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 11
+  },
+  {
+   "id": "kostprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Kostprijs",
+   "definitie": "De kosten om één product te maken.",
+   "weetje": "Kostprijs = totale kosten ÷ aantal producten.",
+   "elementen": [
+    {
+     "tekst": "één product",
+     "goed": [
+      "een product",
+      "1 product",
+      "per product",
+      "per stuk",
+      "elk product"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 12
+  },
+  {
+   "id": "inkoopprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Inkoopprijs",
+   "definitie": "De prijs waarvoor een bedrijf zijn producten inkoopt.",
+   "weetje": "Daar komt de brutowinstopslag bovenop.",
+   "elementen": [
+    {
+     "tekst": "inkoopt",
+     "goed": [
+      "inkoop",
+      "inkopen",
+      "koopt",
+      "betaalt",
+      "leverancier",
+      "groothandel",
+      "ingekocht"
+     ],
+     "tegendeel": [
+      "verkoopt"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 13
+  },
+  {
+   "id": "brutowinstopslag",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Brutowinstopslag",
+   "definitie": "Het bedrag dat een bedrijf bovenop de inkoopprijs rekent.",
+   "weetje": "Inkoopprijs + brutowinstopslag = verkoopprijs. Wordt ook brutowinstmarge genoemd.",
+   "elementen": [
+    {
+     "tekst": "bovenop de inkoopprijs",
+     "goed": [
+      "bovenop",
+      "erbij",
+      "extra",
+      "verschil",
+      "opslag",
+      "inkoopprijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 14
+  },
+  {
+   "id": "verkoopprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Verkoopprijs",
+   "definitie": "De prijs die een bedrijf voor een product ontvangt, zonder btw.",
+   "weetje": "Is altijd 100% in een btw-berekening.",
+   "elementen": [
+    {
+     "tekst": "ontvangt",
+     "goed": [
+      "ontvang",
+      "krijgt",
+      "vraagt",
+      "verkoop"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zonder btw",
+     "goed": [
+      "zonder btw",
+      "exclusief",
+      "excl",
+      "geen btw",
+      "voor btw"
+     ],
+     "tegendeel": [
+      "inclusief",
+      "met btw"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 15
+  },
+  {
+   "id": "btw",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Btw",
+   "definitie": "Belasting die over de verkoopprijs wordt geheven en die de consument uiteindelijk betaalt.",
+   "weetje": "Het tarief is 9% of 21%. Btw staat voor belasting over de toegevoegde waarde.",
+   "elementen": [
+    {
+     "tekst": "Belasting",
+     "goed": [
+      "belasting",
+      "heffing",
+      "overheid"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkoopprijs",
+     "goed": [
+      "verkoopprijs",
+      "prijs",
+      "product",
+      "aankoop",
+      "koop"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 16
+  },
+  {
+   "id": "consumentenprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.1",
+   "begrip": "Consumentenprijs",
+   "definitie": "De prijs die de consument betaalt, inclusief btw.",
+   "weetje": "Is 109% of 121% van de verkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "consument betaalt",
+     "goed": [
+      "consument",
+      "klant",
+      "koper",
+      "betaalt",
+      "jij"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "inclusief btw",
+     "goed": [
+      "inclusief",
+      "incl",
+      "met btw",
+      "btw erbij",
+      "plus btw"
+     ],
+     "tegendeel": [
+      "zonder btw",
+      "excl",
+      "geen btw"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 17
+  },
+  {
+   "id": "afzet",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Afzet",
+   "definitie": "Het aantal verkochte producten.",
+   "weetje": "Omzet = afzet × verkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "aantal",
+     "goed": [
+      "aantal",
+      "hoeveel",
+      "hoeveelheid",
+      "stuks"
+     ],
+     "tegendeel": [
+      "geld",
+      "euro"
+     ]
+    },
+    {
+     "tekst": "verkochte",
+     "goed": [
+      "verkocht",
+      "verkoop",
+      "verkopen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 18
+  },
+  {
+   "id": "omzet",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Omzet",
+   "definitie": "Het geld dat een bedrijf ontvangt door producten te verkopen.",
+   "weetje": "Omzet = afzet × verkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "geld",
+     "goed": [
+      "geld",
+      "euro",
+      "bedrag",
+      "opbrengst",
+      "inkomsten"
+     ],
+     "tegendeel": [
+      "aantal"
+     ]
+    },
+    {
+     "tekst": "verkopen",
+     "goed": [
+      "verkoop",
+      "verkopen",
+      "verkocht"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 19
+  },
+  {
+   "id": "inkoopwaarde",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Inkoopwaarde",
+   "definitie": "De inkoopprijs van alle verkochte producten samen.",
+   "weetje": "Inkoopwaarde = afzet × inkoopprijs.",
+   "elementen": [
+    {
+     "tekst": "inkoopprijs",
+     "goed": [
+      "inkoop",
+      "ingekocht",
+      "inkopen"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "verkochte producten",
+     "goed": [
+      "verkocht",
+      "verkoop",
+      "afzet"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 20
+  },
+  {
+   "id": "brutowinst",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Brutowinst",
+   "definitie": "Omzet min de inkoopwaarde.",
+   "weetje": "Daarvan moeten nog de bedrijfskosten worden betaald.",
+   "elementen": [
+    {
+     "tekst": "Omzet",
+     "goed": [
+      "omzet",
+      "opbrengst",
+      "verkoop"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "min de inkoopwaarde",
+     "goed": [
+      "inkoopwaarde",
+      "inkoop",
+      "inkopen",
+      "min",
+      "verschil"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 21
+  },
+  {
+   "id": "bedrijfskosten",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Bedrijfskosten",
+   "definitie": "Alle kosten van een bedrijf, behalve de inkoop van producten.",
+   "weetje": "Bijvoorbeeld: loon, huur, energie en afschrijving.",
+   "elementen": [
+    {
+     "tekst": "Alle kosten",
+     "goed": [
+      "kosten",
+      "uitgaven"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "behalve de inkoop",
+     "goed": [
+      "behalve",
+      "zonder",
+      "niet de inkoop",
+      "naast de inkoop",
+      "geen inkoop",
+      "andere kosten"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 22
+  },
+  {
+   "id": "nettoresultaat",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Nettoresultaat",
+   "definitie": "Brutowinst min bedrijfskosten: de winst of het verlies van een bedrijf.",
+   "weetje": "Positief = nettowinst, negatief = verlies.",
+   "elementen": [
+    {
+     "tekst": "Brutowinst min bedrijfskosten",
+     "goed": [
+      "brutowinst",
+      "bedrijfskosten",
+      "min",
+      "kosten eraf",
+      "alle kosten"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "winst of het verlies",
+     "goed": [
+      "winst",
+      "verlies",
+      "wat overblijft",
+      "resultaat"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 23
+  },
+  {
+   "id": "arbeidsproductiviteit",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Arbeidsproductiviteit",
+   "definitie": "De productie per werknemer per tijdseenheid, bijvoorbeeld per uur.",
+   "weetje": "Stijgt door technologische ontwikkeling, automatisering, scholing en arbeidsdeling.",
+   "elementen": [
+    {
+     "tekst": "productie",
+     "goed": [
+      "productie",
+      "produc",
+      "hoeveel",
+      "maken",
+      "gemaakt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "per werknemer",
+     "goed": [
+      "per werknemer",
+      "per persoon",
+      "per medewerker",
+      "per arbeider",
+      "per man",
+      "werknemer"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 24
+  },
+  {
+   "id": "productiecapaciteit",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Productiecapaciteit",
+   "definitie": "De maximale hoeveelheid die een bedrijf kan produceren.",
+   "weetje": "Is niet hetzelfde als wat een bedrijf echt produceert.",
+   "elementen": [
+    {
+     "tekst": "maximale",
+     "goed": [
+      "maximaal",
+      "maximum",
+      "meest",
+      "hoogst",
+      "zoveel mogelijk",
+      "kan maken",
+      "kan produceren",
+      "max"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 25
+  },
+  {
+   "id": "bezettingsgraad",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Bezettingsgraad",
+   "definitie": "Het deel van de productiecapaciteit dat echt wordt gebruikt, in procenten.",
+   "weetje": "Bezettingsgraad = werkelijke productie ÷ productiecapaciteit × 100%.",
+   "elementen": [
+    {
+     "tekst": "productiecapaciteit",
+     "goed": [
+      "capaciteit",
+      "maximaal",
+      "maximum",
+      "kan produceren"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "echt wordt gebruikt",
+     "goed": [
+      "echt",
+      "werkelijk",
+      "gebruikt",
+      "benut",
+      "bezet",
+      "geproduceerd"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 26
+  },
+  {
+   "id": "maatschappelijk-verantwoord-ondernemen",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Maatschappelijk verantwoord ondernemen",
+   "definitie": "Een bedrijf houdt bij het produceren zoveel mogelijk rekening met de gevolgen voor mens en milieu.",
+   "weetje": "Wordt afgekort als mvo.",
+   "elementen": [
+    {
+     "tekst": "rekening met de gevolgen",
+     "goed": [
+      "rekening",
+      "gevolg",
+      "verantwoord",
+      "zorgen voor",
+      "let op"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "mens en milieu",
+     "goed": [
+      "mens",
+      "milieu",
+      "natuur",
+      "klimaat",
+      "dier",
+      "samenleving",
+      "maatschappij",
+      "duurzaam"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 27
+  },
+  {
+   "id": "positieve-externe-effecten",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Positieve externe effecten",
+   "definitie": "Productie of consumptie heeft een onbedoeld positief gevolg voor anderen.",
+   "weetje": "Bijvoorbeeld: je laat je vaccineren voor je eigen gezondheid, maar anderen zijn daardoor ook beter beschermd.",
+   "elementen": [
+    {
+     "tekst": "onbedoeld",
+     "goed": [
+      "onbedoeld",
+      "niet bedoeld",
+      "per ongeluk",
+      "bijeffect",
+      "niet de bedoeling",
+      "extern"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "positief",
+     "goed": [
+      "positief",
+      "voordeel",
+      "goed",
+      "gunstig"
+     ],
+     "tegendeel": [
+      "negatief",
+      "nadeel",
+      "schadelijk"
+     ]
+    },
+    {
+     "tekst": "anderen",
+     "goed": [
+      "anderen",
+      "omgeving",
+      "samenleving",
+      "maatschappij",
+      "derden",
+      "welvaart"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 28
+  },
+  {
+   "id": "negatieve-externe-effecten",
+   "hoofdstuk": 3,
+   "paragraaf": "3.2",
+   "begrip": "Negatieve externe effecten",
+   "definitie": "Productie of consumptie heeft een onbedoeld negatief gevolg voor anderen.",
+   "weetje": "Bijvoorbeeld: bij de productie van vlees komen schadelijke stoffen vrij.",
+   "elementen": [
+    {
+     "tekst": "onbedoeld",
+     "goed": [
+      "onbedoeld",
+      "niet bedoeld",
+      "per ongeluk",
+      "bijeffect",
+      "niet de bedoeling",
+      "extern"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "negatief",
+     "goed": [
+      "negatief",
+      "nadeel",
+      "schade",
+      "slecht",
+      "schadelijk",
+      "vervuil"
+     ],
+     "tegendeel": [
+      "positief",
+      "voordeel"
+     ]
+    },
+    {
+     "tekst": "anderen",
+     "goed": [
+      "anderen",
+      "omgeving",
+      "samenleving",
+      "maatschappij",
+      "derden",
+      "welvaart",
+      "milieu"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 29
+  },
+  {
+   "id": "concrete-markt",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Concrete markt",
+   "definitie": "Markt waar vragers en aanbieders elkaar echt ontmoeten.",
+   "weetje": "Bijvoorbeeld: een veemarkt of een weekmarkt.",
+   "elementen": [
+    {
+     "tekst": "vragers en aanbieders",
+     "goed": [
+      "vrager",
+      "aanbieder",
+      "kopers",
+      "verkopers",
+      "klant"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "echt ontmoeten",
+     "goed": [
+      "echt",
+      "fysiek",
+      "aanwezig",
+      "ontmoet",
+      "op een plek",
+      "bij elkaar",
+      "zichtbaar"
+     ],
+     "tegendeel": [
+      "geheel van"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 30
+  },
+  {
+   "id": "abstracte-markt",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Abstracte markt",
+   "definitie": "Het geheel van vraag naar en aanbod van een product.",
+   "weetje": "Bijvoorbeeld: de huizenmarkt.",
+   "elementen": [
+    {
+     "tekst": "geheel",
+     "goed": [
+      "geheel",
+      "alle",
+      "totaal",
+      "samen",
+      "overal",
+      "niet op een plek",
+      "niet echt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vraag naar en aanbod",
+     "goed": [
+      "vraag",
+      "aanbod",
+      "vragers",
+      "aanbieders",
+      "kopers",
+      "verkopers"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 31
+  },
+  {
+   "id": "vraag",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Vraag",
+   "definitie": "De hoeveelheid die vragers willen kopen bij een bepaalde prijs.",
+   "weetje": "Hoe hoger de prijs, hoe kleiner de vraag.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "hoeveel",
+      "aantal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "willen kopen",
+     "goed": [
+      "kopen",
+      "koop",
+      "vragers",
+      "consumenten",
+      "afnemen"
+     ],
+     "tegendeel": [
+      "verkopen",
+      "aanbieders"
+     ]
+    },
+    {
+     "tekst": "bij een bepaalde prijs",
+     "goed": [
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 32
+  },
+  {
+   "id": "aanbod",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Aanbod",
+   "definitie": "De hoeveelheid die aanbieders willen verkopen bij een bepaalde prijs.",
+   "weetje": "Hoe hoger de prijs, hoe groter het aanbod.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "hoeveel",
+      "aantal"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "willen verkopen",
+     "goed": [
+      "verkopen",
+      "verkoop",
+      "aanbieders",
+      "producenten",
+      "aanbieden",
+      "leveren"
+     ],
+     "tegendeel": [
+      "kopen",
+      "vragers"
+     ]
+    },
+    {
+     "tekst": "bij een bepaalde prijs",
+     "goed": [
+      "prijs"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 33
+  },
+  {
+   "id": "evenwichtsprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Evenwichtsprijs",
+   "definitie": "De prijs waarbij de vraag en het aanbod even groot zijn.",
+   "weetje": "In een grafiek: het snijpunt van de vraaglijn en de aanbodlijn.",
+   "elementen": [
+    {
+     "tekst": "prijs",
+     "goed": [
+      "prijs"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "vraag en het aanbod even groot",
+     "goed": [
+      "gelijk",
+      "even groot",
+      "evenveel",
+      "snijpunt",
+      "kruisen",
+      "evenwicht"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 34
+  },
+  {
+   "id": "evenwichtshoeveelheid",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Evenwichtshoeveelheid",
+   "definitie": "De hoeveelheid die wordt gevraagd en aangeboden bij de evenwichtsprijs.",
+   "weetje": "Dit is de hoeveelheid die echt wordt verhandeld.",
+   "elementen": [
+    {
+     "tekst": "hoeveelheid",
+     "goed": [
+      "hoeveelheid",
+      "aantal",
+      "hoeveel"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "evenwichtsprijs",
+     "goed": [
+      "evenwicht",
+      "gelijk",
+      "snijpunt",
+      "vraag en aanbod"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 35
+  },
+  {
+   "id": "vrije-marktwerking",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Vrije marktwerking",
+   "definitie": "De prijs ontstaat door vraag en aanbod, zonder bemoeienis van de overheid.",
+   "weetje": "Grijpt de overheid in, bijvoorbeeld met een maximumprijs, dan is er geen vrije marktwerking meer.",
+   "elementen": [
+    {
+     "tekst": "vraag en aanbod",
+     "goed": [
+      "vraag",
+      "aanbod",
+      "markt"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "zonder bemoeienis van de overheid",
+     "goed": [
+      "zonder overheid",
+      "zonder de overheid",
+      "geen overheid",
+      "niet de overheid",
+      "overheid niet",
+      "overheid bemoeit zich niet",
+      "zonder bemoeienis",
+      "geen invloed",
+      "zonder ingrijpen",
+      "vrij"
+     ],
+     "tegendeel": [
+      "overheid bepaalt"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 36
+  },
+  {
+   "id": "maximumprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Maximumprijs",
+   "definitie": "Een prijs die de overheid vaststelt en waar bedrijven niet boven mogen gaan.",
+   "weetje": "Beschermt consumenten tegen een te hoge prijs. Bijvoorbeeld: een maximumhuur.",
+   "elementen": [
+    {
+     "tekst": "overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet boven",
+     "goed": [
+      "niet boven",
+      "niet hoger",
+      "maximaal",
+      "hoogste",
+      "hooguit",
+      "niet meer dan",
+      "niet duurder"
+     ],
+     "tegendeel": [
+      "niet onder",
+      "minimaal",
+      "niet lager"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 37
+  },
+  {
+   "id": "minimumprijs",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Minimumprijs",
+   "definitie": "Een prijs die de overheid vaststelt en waar bedrijven niet onder mogen gaan.",
+   "weetje": "Beschermt producenten tegen een te lage prijs. Het minimumloon werkt hetzelfde.",
+   "elementen": [
+    {
+     "tekst": "overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "niet onder",
+     "goed": [
+      "niet onder",
+      "niet lager",
+      "minimaal",
+      "laagste",
+      "minstens",
+      "niet minder dan",
+      "niet goedkoper"
+     ],
+     "tegendeel": [
+      "niet boven",
+      "maximaal",
+      "niet hoger"
+     ]
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 38
+  },
+  {
+   "id": "transparante-markt",
+   "hoofdstuk": 3,
+   "paragraaf": "3.3",
+   "begrip": "Transparante markt",
+   "definitie": "Een markt waarop je de producten en prijzen goed kunt vergelijken.",
+   "weetje": "Vergelijkingssites maken een markt transparanter.",
+   "elementen": [
+    {
+     "tekst": "goed kunt vergelijken",
+     "goed": [
+      "vergelijk",
+      "overzicht",
+      "doorzichtig",
+      "inzicht",
+      "zien",
+      "weten",
+      "informatie"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 39
+  },
+  {
+   "id": "marktaandeel",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Marktaandeel",
+   "definitie": "De afzet of omzet van één bedrijf als percentage van de totale afzet of omzet op de markt.",
+   "weetje": "Marktaandeel = afzet (of omzet) bedrijf ÷ totale afzet (of omzet) × 100%.",
+   "elementen": [
+    {
+     "tekst": "één bedrijf",
+     "goed": [
+      "een bedrijf",
+      "1 bedrijf",
+      "bedrijf",
+      "onderneming"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "percentage",
+     "goed": [
+      "percentage",
+      "procent",
+      "%",
+      "deel",
+      "aandeel",
+      "gedeelte"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "totale",
+     "goed": [
+      "totaal",
+      "totale",
+      "hele markt",
+      "alle",
+      "markt"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 40
+  },
+  {
+   "id": "fusie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Fusie",
+   "definitie": "Twee of meer bedrijven gaan samen verder als één nieuw bedrijf.",
+   "weetje": "Bij een overname koopt het ene bedrijf het andere op.",
+   "elementen": [
+    {
+     "tekst": "samen verder als één nieuw bedrijf",
+     "goed": [
+      "samen",
+      "een bedrijf",
+      "1 bedrijf",
+      "nieuw bedrijf",
+      "samengaan",
+      "samenvoeg",
+      "fuse"
+     ],
+     "tegendeel": [
+      "overnemen",
+      "opkopen"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 41
+  },
+  {
+   "id": "homogeen-product",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Homogeen product",
+   "definitie": "Producten van verschillende aanbieders zijn voor consumenten precies hetzelfde.",
+   "weetje": "Bijvoorbeeld: maïs of stroom.",
+   "elementen": [
+    {
+     "tekst": "precies hetzelfde",
+     "goed": [
+      "hetzelfde",
+      "gelijk",
+      "identiek",
+      "geen verschil",
+      "zelfde",
+      "niet te onderscheiden"
+     ],
+     "tegendeel": [
+      "zijn verschillend",
+      "zijn anders",
+      "niet hetzelfde",
+      "niet gelijk"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 42
+  },
+  {
+   "id": "heterogeen-product",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Heterogeen product",
+   "definitie": "Producten van verschillende aanbieders zijn voor consumenten verschillend.",
+   "weetje": "Bijvoorbeeld: kleding of sneakers van verschillende merken.",
+   "elementen": [
+    {
+     "tekst": "verschillend",
+     "goed": [
+      "verschil",
+      "anders",
+      "niet hetzelfde",
+      "niet gelijk",
+      "uniek",
+      "merk"
+     ],
+     "tegendeel": [
+      "hetzelfde",
+      "identiek",
+      "geen verschil"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 43
+  },
+  {
+   "id": "volkomen-concurrentie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Volkomen concurrentie",
+   "definitie": "Marktvorm met heel veel aanbieders van homogene producten.",
+   "weetje": "Een aanbieder heeft geen invloed op de prijs.",
+   "elementen": [
+    {
+     "tekst": "heel veel aanbieders",
+     "goed": [
+      "veel aanbieders",
+      "heel veel",
+      "veel bedrijven",
+      "veel verkopers",
+      "veel"
+     ],
+     "tegendeel": [
+      "een aanbieder",
+      "weinig",
+      "paar"
+     ]
+    },
+    {
+     "tekst": "homogene",
+     "goed": [
+      "homogeen",
+      "homogene",
+      "hetzelfde",
+      "gelijk",
+      "identiek"
+     ],
+     "tegendeel": [
+      "heterogeen"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 44
+  },
+  {
+   "id": "monopolistische-concurrentie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Monopolistische concurrentie",
+   "definitie": "Marktvorm met veel aanbieders van heterogene producten.",
+   "weetje": "Bijvoorbeeld: kappers of restaurants.",
+   "elementen": [
+    {
+     "tekst": "veel aanbieders",
+     "goed": [
+      "veel aanbieders",
+      "veel bedrijven",
+      "veel verkopers",
+      "veel"
+     ],
+     "tegendeel": [
+      "een aanbieder",
+      "weinig",
+      "paar"
+     ]
+    },
+    {
+     "tekst": "heterogene",
+     "goed": [
+      "heterogeen",
+      "heterogene",
+      "verschillend",
+      "anders",
+      "merk"
+     ],
+     "tegendeel": [
+      "homogeen"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 45
+  },
+  {
+   "id": "oligopolie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Oligopolie",
+   "definitie": "Marktvorm met een klein aantal grote aanbieders, van homogene of heterogene producten.",
+   "weetje": "De aanbieders letten goed op elkaar. Bijvoorbeeld: telecomaanbieders.",
+   "elementen": [
+    {
+     "tekst": "klein aantal",
+     "goed": [
+      "klein aantal",
+      "weinig",
+      "paar",
+      "enkele",
+      "beperkt aantal",
+      "een aantal",
+      "groot"
+     ],
+     "tegendeel": [
+      "een aanbieder",
+      "veel aanbieders"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 46
+  },
+  {
+   "id": "monopolie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Monopolie",
+   "definitie": "Marktvorm met maar één aanbieder.",
+   "weetje": "Een monopolist kan zelf de prijs bepalen.",
+   "elementen": [
+    {
+     "tekst": "één aanbieder",
+     "goed": [
+      "een aanbieder",
+      "1 aanbieder",
+      "een bedrijf",
+      "1 bedrijf",
+      "enige",
+      "een verkoper",
+      "geen concurrent"
+     ],
+     "tegendeel": [
+      "veel",
+      "weinig",
+      "paar"
+     ]
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 47
+  },
+  {
+   "id": "natuurlijk-monopolie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Natuurlijk monopolie",
+   "definitie": "Monopolie doordat één aanbieder als enige over een plek of grondstof beschikt.",
+   "weetje": "Bijvoorbeeld: het enige strandpaviljoen op een strand.",
+   "elementen": [
+    {
+     "tekst": "plek of grondstof",
+     "goed": [
+      "plek",
+      "grondstof",
+      "locatie",
+      "natuur",
+      "plaats",
+      "bron",
+      "ligging"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 48
+  },
+  {
+   "id": "overheidsmonopolie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Overheidsmonopolie",
+   "definitie": "Monopolie dat de overheid zelf heeft of bij wet aan één aanbieder geeft.",
+   "weetje": "Bijvoorbeeld: het spoornet.",
+   "elementen": [
+    {
+     "tekst": "overheid",
+     "goed": [
+      "overheid",
+      "staat",
+      "regering",
+      "wet",
+      "vergunning"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 49
+  },
+  {
+   "id": "economisch-monopolie",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Economisch monopolie",
+   "definitie": "Monopolie doordat een bedrijf de concurrentie heeft weggedrukt of een octrooi heeft.",
+   "weetje": "Bijvoorbeeld: een octrooi (patent) op een medicijn.",
+   "elementen": [
+    {
+     "tekst": "concurrentie heeft weggedrukt",
+     "goed": [
+      "concurren",
+      "weggedrukt",
+      "verdrongen",
+      "overgenomen",
+      "uit de markt",
+      "opgekocht",
+      "octrooi",
+      "patent"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": true,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 50
+  },
+  {
+   "id": "prijzenoorlog",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Prijzenoorlog",
+   "definitie": "Bedrijven verlagen steeds hun prijzen om marktaandeel te winnen.",
+   "weetje": "Goed voor de consument, maar slecht voor de winst van de bedrijven.",
+   "elementen": [
+    {
+     "tekst": "verlagen steeds hun prijzen",
+     "goed": [
+      "prijs",
+      "goedkoper",
+      "verlag",
+      "lager",
+      "omlaag",
+      "onderbied"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "marktaandeel te winnen",
+     "goed": [
+      "marktaandeel",
+      "klanten",
+      "concurrent",
+      "afzet",
+      "meer verkopen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 51
+  },
+  {
+   "id": "kartel",
+   "hoofdstuk": 3,
+   "paragraaf": "3.4",
+   "begrip": "Kartel",
+   "definitie": "Verboden afspraken tussen bedrijven om de concurrentie te beperken.",
+   "weetje": "Bijvoorbeeld: samen de prijs hoog houden. De ACM kan dan een boete geven.",
+   "elementen": [
+    {
+     "tekst": "Verboden afspraken",
+     "goed": [
+      "verboden",
+      "illegaal",
+      "afspra",
+      "geheim",
+      "niet mag",
+      "strafbaar"
+     ],
+     "tegendeel": []
+    },
+    {
+     "tekst": "concurrentie te beperken",
+     "goed": [
+      "concurren",
+      "prijs",
+      "prijzen",
+      "samen",
+      "markt verdelen"
+     ],
+     "tegendeel": []
+    }
+   ],
+   "nietInBoek": false,
+   "opgaven": {
+    "oefenboekje": [],
+    "boek": []
+   },
+   "volgorde": 52
+  }
+ ],
+ "tabellen": []
+}
